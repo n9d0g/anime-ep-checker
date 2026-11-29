@@ -119,10 +119,20 @@
         "reason": "airing"
       }
     },
-    "planToWatchCheckedAt": "2026-11-28T07:15:40.051Z",
+    "planToWatchCheckedAt": "2026-11-29T07:20:35.321Z",
     "planToWatch": {
-      "updatedAt": "2026-11-22T06:45:47.565Z",
+      "updatedAt": "2026-11-29T07:20:35.321Z",
       "entries": [
+        {
+          "malId": 63794,
+          "title": "[Oshi no Ko] 4th Season",
+          "titleEnglish": "[Oshi No Ko] Season 4",
+          "status": "not_yet_aired",
+          "startDate": null,
+          "broadcast": null,
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1052/159561l.jpg",
+          "numEpisodes": null
+        },
         {
           "malId": 59675,
           "title": "Apocalypse Hotel",
@@ -133,7 +143,7 @@
             "dayOfWeek": "wednesday",
             "startTime": "01:34"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1511/148642l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1511/148642l.jpg",
           "numEpisodes": 12
         },
         {
@@ -146,7 +156,7 @@
             "dayOfWeek": "friday",
             "startTime": "00:55"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1190/93472l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1190/93472l.jpg",
           "numEpisodes": 24
         },
         {
@@ -178,7 +188,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1142/148003l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1142/148003l.jpg",
           "numEpisodes": null
         },
         {
@@ -200,7 +210,7 @@
             "dayOfWeek": "friday",
             "startTime": "00:55"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/10/77957l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/10/77957l.jpg",
           "numEpisodes": 12
         },
         {
@@ -282,7 +292,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1915/159776l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1915/159776l.webp",
           "numEpisodes": null
         },
         {
@@ -290,9 +300,9 @@
           "title": "Kage no Jitsuryokusha ni Naritakute! Movie: Zankyou-hen",
           "titleEnglish": "The Eminence in Shadow: Lost Echoes",
           "status": "not_yet_aired",
-          "startDate": "2027",
+          "startDate": "2027-05",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1797/156362l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1068/161422l.jpg",
           "numEpisodes": 1
         },
         {
@@ -315,7 +325,7 @@
             "dayOfWeek": "saturday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1160/122627l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1160/122627l.jpg",
           "numEpisodes": 13
         },
         {
@@ -325,7 +335,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1477/160682l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1477/160682l.webp",
           "numEpisodes": 1
         },
         {
@@ -374,7 +384,7 @@
             "dayOfWeek": "sunday",
             "startTime": "22:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1755/159708l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1755/159708l.jpg",
           "numEpisodes": 12
         },
         {
@@ -397,7 +407,7 @@
           "status": "finished_airing",
           "startDate": "2025-04-25",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1482/146928l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1482/146928l.webp",
           "numEpisodes": 2
         },
         {
@@ -407,7 +417,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1353/159201l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1353/159201l.jpg",
           "numEpisodes": null
         },
         {
@@ -437,7 +447,7 @@
           "status": "not_yet_aired",
           "startDate": "2026-12-11",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1751/160650l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1751/160650l.webp",
           "numEpisodes": 1
         },
         {
@@ -500,7 +510,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1170/159705l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1170/159705l.webp",
           "numEpisodes": 1
         },
         {
@@ -523,7 +533,7 @@
             "dayOfWeek": "monday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1415/102477l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1415/102477l.webp",
           "numEpisodes": 13
         },
         {
@@ -533,7 +543,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1775/158856l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1775/158856l.jpg",
           "numEpisodes": 1
         },
         {
@@ -556,7 +566,7 @@
             "dayOfWeek": "tuesday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1376/161216l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1376/161216l.jpg",
           "numEpisodes": null
         },
         {
@@ -607,7 +617,7 @@
             "dayOfWeek": "saturday",
             "startTime": "22:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1121/133132l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1121/133132l.jpg",
           "numEpisodes": 13
         },
         {
@@ -630,7 +640,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-07",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1803/154473l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1803/154473l.jpg",
           "numEpisodes": null
         },
         {
@@ -683,7 +693,7 @@
             "dayOfWeek": "sunday",
             "startTime": "16:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1626/148097l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1626/148097l.jpg",
           "numEpisodes": 13
         },
         {
@@ -696,7 +706,7 @@
             "dayOfWeek": "sunday",
             "startTime": "16:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1120/152280l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1120/152280l.webp",
           "numEpisodes": 10
         },
         {
@@ -706,7 +716,7 @@
           "status": "finished_airing",
           "startDate": "2020-09-18",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1825/110716l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1825/110716l.jpg",
           "numEpisodes": 1
         },
         {
@@ -719,7 +729,7 @@
             "dayOfWeek": "friday",
             "startTime": "00:55"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1864/93518l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1864/93518l.jpg",
           "numEpisodes": 11
         },
         {
@@ -741,21 +751,11 @@
           "broadcast": null,
           "coverUrl": "https://cdn.myanimelist.net/images/anime/1936/161304l.jpg",
           "numEpisodes": null
-        },
-        {
-          "malId": 63794,
-          "title": "[Oshi no Ko] 4th Season",
-          "titleEnglish": "[Oshi No Ko] Season 4",
-          "status": "not_yet_aired",
-          "startDate": null,
-          "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1052/159561l.webp",
-          "numEpisodes": null
         }
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "e60dcdb054a9fe5b1458a2d942b4957104366aec",
+      "kusuriya-no-hitorigoto-3rd-season": "99962fa1c0cb7c9ec4483602b65022f463810ff6",
       "ao-no-hako-season-2": "fa2e05cab1a308d7942d1143009a5d6c67a2b82c"
     },
     "onHold": {
