@@ -20,3 +20,7 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 - Admin UI uses shadcn/ui on Tailwind v4 (preflight on): primitives in `admin/components/ui`, styled with Tailwind classes. `admin/app/styles.css` is the one stylesheet: the tokens (`--bg`, `--panel`, `--accent`, …), their shadcn mappings, the `page-column` utility and a few element rules. Style new UI with classes, not new CSS there.
 - Check UI changes at phone (375px), tablet (820px) and desktop (1280px) widths. Below 900px is "phone or tablet" (the floating tab bar, drawers).
+
+## Node
+
+- The Node version lives only in `engines.node` in `package.json` and `admin/package.json`; the workflows read it from there with `node-version-file`. To bump Node, change both and nothing else. Keep it an exact version: `setup-node` resolves a range to the newest match at run time.
