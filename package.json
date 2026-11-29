@@ -23,7 +23,7 @@
   "author": "n9d0g",
   "license": "ISC",
   "engines": {
-    "node": "26.13.0"
+    "node": "26.13.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
