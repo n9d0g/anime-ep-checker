@@ -33,7 +33,7 @@ jobs:
           # Branch tip, like the check job: state.json from the last cron push.
           ref: ${{ github.ref_name }}
           sparse-checkout: |
-            /package.json
+            /.node-version
             /shows.json
             /state.json
             /src/
@@ -41,12 +41,11 @@ jobs:
           sparse-checkout-cone-mode: false
 
       # The gate runs TypeScript via Node's type stripping; use the same Node
-      # as the checker (engines.node in package.json) rather than the runner
-      # image's default.
+      # as the checker (.node-version) rather than the runner image's default.
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version-file: package.json
+          node-version-file: .node-version
 
       - name: Decide if full check is needed
         id: gate
@@ -75,7 +74,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version-file: package.json
+          node-version-file: .node-version
           cache: 'pnpm'
 
       - name: Install dependencies
