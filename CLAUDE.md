@@ -23,4 +23,4 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 
 ## Node
 
-- The Node version lives only in `engines.node` in `package.json` and `admin/package.json`; the workflows read it from there with `node-version-file`. To bump Node, change both and nothing else. Keep it an exact version: `setup-node` resolves a range to the newest match at run time.
+- The Node version lives only in `.node-version` at the repo root. vite-plus reads it in the root and in `admin/`, and the workflows read it with `node-version-file`. To bump Node, change that file and nothing else. Keep it an exact version: `setup-node` resolves a range to the newest match at run time.
