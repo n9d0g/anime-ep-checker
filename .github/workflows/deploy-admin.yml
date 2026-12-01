@@ -30,20 +30,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+      # Installs the whole workspace (root and admin/) from the root lockfile.
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          package_json_file: admin/package.json
-
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .node-version
-          cache: pnpm
-          cache-dependency-path: admin/pnpm-lock.yaml
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          node-version-file: '.node-version'
+          cache: true
 
       - name: Resolve deploy target
         id: target
@@ -103,7 +95,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ steps.version.outputs.new }}
           RELEASE_NOTES: ${{ steps.version.outputs.notes }}
-        run: pnpm exec vinext-cloudflare deploy
+        run: vp exec vinext-cloudflare deploy
 
       # Only once the deploy is live, so a version always means "this ran".
       # The tag goes on the deployed commit; the package.json bump goes on top
