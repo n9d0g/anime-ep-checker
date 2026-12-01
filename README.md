@@ -159,7 +159,7 @@ Success messages include the version, branch, short commit SHA, commit subject, 
 
 **Releases** happen in the deploy, with nothing to merge (ADR 0004):
 
-- **The version** is the last `v*` tag, bumped as the merged PR's title asks (`admin/scripts/next-version.ts`): `feat` → minor; `fix`, `perf`, `refactor`, `build` → patch; `!` → minor while below 1.0. Other types (`chore`, `ci`, `docs`, `style`, `test`) deploy without a new version.
+- **The version** is the last `v*` tag, bumped as the merged PR's title asks (n9d0g/baseline's `version` action): `feat` → minor; `fix`, `perf`, `refactor`, `build` → patch; `!` → minor while below 1.0. Other types (`chore`, `ci`, `docs`, `style`, `test`) deploy without a new version.
 - **Once the deploy succeeds**, it creates the GitHub Release `vX.Y.Z` on the deployed commit (the PR title is its note), then pushes `chore: release X.Y.Z` to `main` to bump `admin/package.json`. That push doesn't start another deploy.
 - **In the admin**, the account menu shows the version and links to **Release notes** (`/releases`), built from the GitHub Releases. An open tab that's out of date shows a toast offering to update.
 - **Merging:** PRs are squash-merged only, so **PR titles must be conventional commits** (`feat: ✨ …`, `fix: 🐛 …`, `chore: …`).
