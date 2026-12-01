@@ -115,7 +115,7 @@ async function exchangeRefreshToken(
     ) {
       throw new DisneyAuthError(
         detail.includes('forbidden-location')
-          ? `Disney+ refresh token exchange blocked by geo/IP (${detail}). Disney shows are skipped for this run; run pnpm check from a residential IP to check Disney titles.`
+          ? `Disney+ refresh token exchange blocked by geo/IP (${detail}). Disney shows are skipped for this run; run pnpm episodes from a residential IP to check Disney titles.`
           : `Disney+ refresh token is invalid or expired: ${detail}`
       )
     }

@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 1. **GitHub Actions** is triggered every **5 minutes** by an external cron (see [Reliable polling](#reliable-polling) below). A cheap gate skips install and provider checks unless a show is in its **drop window** (5 minutes before expected drop through 90 minutes after; then about every 30 minutes if still missing).
-2. Inside the window, the checker runs about every **5 minutes** and calls `pnpm check`.
+2. Inside the window, the checker runs about every **5 minutes** and calls `pnpm episodes`.
 3. Each show uses **Crunchyroll, Netflix, or Disney+** (not multiple).
 4. On first run for a show (inside a window), it **baselines** the current episode (no alert).
 5. When the expected episode becomes available, it posts to **Discord** (notification-friendly message with MAL cover thumbnail, episode metadata, and Watch / r/anime / MAL link buttons) and updates [`state.json`](state.json).
@@ -99,7 +99,7 @@ Content-Type: application/json
 {"ref":"main"}
 ```
 
-4. Each dispatch runs the **gate** job first (shell only, no marketplace actions). Outside drop windows it exits in seconds and skips the full check. Inside a window, or when the plan-to-watch cadence is due, the **check** job runs `pnpm check`.
+4. Each dispatch runs the **gate** job first (shell only, no marketplace actions). Outside drop windows it exits in seconds and skips the full check. Inside a window, or when the plan-to-watch cadence is due, the **check** job runs `pnpm episodes`.
 
 If **Check anime episodes** is slow or fails at **Getting action download info** / **Service Unavailable**, that is a GitHub Actions marketplace outage—not the checker. Skip ticks on the gate job do not use marketplace actions and should still finish in seconds; full checks may retry on the next cron tick.
 
@@ -256,7 +256,7 @@ Disney **rotates** the refresh token on every exchange. The checker saves the ne
 
 **AniList fallback:** when Disney auth fails or returns no episodes, Disney-tracked shows with a `malId` fall back to [AniList](https://anilist.co) airing schedules (no API key). Alerts still respect your `shows.json` drop time — the fallback never fires before the scheduled Disney+ window. Episode timing in alerts shows as **unknown** (AniList reports JP broadcast, which can be ~1h before the US Disney+ drop).
 
-**GitHub Actions geo-block:** Disney often rejects refresh-token exchange from datacenter IPs (`forbidden-location` on hosted runners). In that case the checker uses the AniList fallback when possible and sends a one-time **Disney+ checks need attention** alert; Crunchyroll and Netflix continue. To verify Disney API data directly, run `pnpm check` (or `pnpm check -- --force`) from home with the env vars in `.env`.
+**GitHub Actions geo-block:** Disney often rejects refresh-token exchange from datacenter IPs (`forbidden-location` on hosted runners). In that case the checker uses the AniList fallback when possible and sends a one-time **Disney+ checks need attention** alert; Crunchyroll and Netflix continue. To verify Disney API data directly, run `pnpm episodes` (or `pnpm episodes -- --force`) from home with the env vars in `.env`.
 
 Optional: set `DISNEY_REGION` (default `US`) if your account is in another region.
 
@@ -266,8 +266,8 @@ Optional: set `DISNEY_REGION` (default `US`) if your account is in another regio
 # Root checker (Node 26.13.1)
 pnpm install
 node src/should-run.ts    # gate only (Actions runs it from a sparse checkout, no install)
-pnpm check -- --dry-run
-pnpm check -- --force        # bypass drop windows (debug)
+pnpm episodes -- --dry-run
+pnpm episodes -- --force        # bypass drop windows (debug)
 
 # Admin CMS
 cd admin
@@ -275,7 +275,7 @@ pnpm install
 pnpm dev
 ```
 
-Local secrets live in `.env` (root checker, see [`.env.example`](.env.example)) and `admin/.env` (admin, see [`admin/.env.example`](admin/.env.example)). `pnpm check` loads the root `.env` if present; vinext loads `admin/.env`. Both can be plain files or [1Password Environment](https://developer.1password.com/docs/environments/) local `.env` mounts. With mounts, the 1Password app must be running and unlocked for `.env` to be readable.
+Local secrets live in `.env` (root checker, see [`.env.example`](.env.example)) and `admin/.env` (admin, see [`admin/.env.example`](admin/.env.example)). `pnpm episodes` loads the root `.env` if present; vinext loads `admin/.env`. Both can be plain files or [1Password Environment](https://developer.1password.com/docs/environments/) local `.env` mounts. With mounts, the 1Password app must be running and unlocked for `.env` to be readable.
 
 r/anime discussion links resolve to the AutoLovepon thread permalink when available (via Reddit search RSS), otherwise fall back to an r/anime search URL. No Reddit API secrets required.
 

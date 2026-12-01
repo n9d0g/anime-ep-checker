@@ -112,7 +112,7 @@
       "url": "https://discord.com/api/v10/channels/channel-1/messages",
       "contentType": "application/json",
       "authorization": "Bot bot-token",
-      "body": "{\"embeds\":[{\"title\":\"Disney+ checks need attention\",\"description\":\"Disney+ episode checks failed (anonymous metadata was unavailable). Common causes:\\n\\n• **Geo-block** (`forbidden-location`) — GitHub Actions uses datacenter IPs. Disney shows are skipped for this run; run `pnpm check` from home when you need Disney baseline/alerts.\\n• **Expired refresh token** — Re-copy `context.refreshToken` from DevTools on disneyplus.com (see README §6) into `DISNEY_REFRESH_TOKEN`.\\n\\nOther providers continue normally.\",\"color\":15105570,\"footer\":{\"text\":\"Anime Episode Checker\"}}]}"
+      "body": "{\"embeds\":[{\"title\":\"Disney+ checks need attention\",\"description\":\"Disney+ episode checks failed (anonymous metadata was unavailable). Common causes:\\n\\n• **Geo-block** (`forbidden-location`) — GitHub Actions uses datacenter IPs. Disney shows are skipped for this run; run `pnpm episodes` from home when you need Disney baseline/alerts.\\n• **Expired refresh token** — Re-copy `context.refreshToken` from DevTools on disneyplus.com (see README §6) into `DISNEY_REFRESH_TOKEN`.\\n\\nOther providers continue normally.\",\"color\":15105570,\"footer\":{\"text\":\"Anime Episode Checker\"}}]}"
     }
   ],
   "episode alert, bare (bot)": [
