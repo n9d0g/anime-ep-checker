@@ -1,7 +1,5 @@
-import Link from 'next/link'
 import releases from 'virtual:release-notes'
 import type { Release } from '@/lib/release-notes'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 
@@ -23,16 +21,11 @@ const releaseDate = new Intl.DateTimeFormat('en-US', {
 export default function ReleasesPage() {
   return (
     <main className="page-column">
-      <header className="mb-5 flex items-start justify-between gap-4">
-        <div>
-          <h1>Release notes</h1>
-          <p className="mt-[0.35rem] text-[0.88rem] text-(--text-secondary)">
-            Running v{RUNNING}
-          </p>
-        </div>
-        <Button asChild variant="outline">
-          <Link href="/">Back</Link>
-        </Button>
+      <header className="mb-5">
+        <h1>Release notes</h1>
+        <p className="mt-[0.35rem] text-[0.88rem] text-(--text-secondary)">
+          Running v{RUNNING}
+        </p>
       </header>
 
       {releases.length === 0 ? (
