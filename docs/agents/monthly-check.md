@@ -2,7 +2,7 @@
 
 The repo-specific part of the monthly check. Read it alongside the shared checklist, which already covers Renovate PRs, runtime pins, free-plan headroom, secret expiry, docs drift, knip, stale branches and triage.
 
-Renovate here: the shared preset, plus `rebaseWhen: conflicted` (the checker pushes `state.json` every few minutes, and Renovate never touches it), a one-day `minimumReleaseAge` on npm (pnpm 12 refuses newer versions), and its own PR for `@cloudflare/vite-plugin` and `cf`.
+Renovate here: `github>n9d0g/baseline` (which carries the one-day `minimumReleaseAge` pnpm 12 needs), plus `rebaseWhen: conflicted` (the checker pushes `state.json` every few minutes, and Renovate never touches it), one group for vite-plus and its core, and its own PR for `@cloudflare/vite-plugin` and `cf`.
 
 ## Extra checks
 
@@ -54,11 +54,11 @@ Renovate here: the shared preset, plus `rebaseWhen: conflicted` (the checker pus
 
 6. **Secrets only this repo has** (the shared checklist covers expiry in general): `GH_SECRETS_TOKEN` (fine-grained PAT, Disney token rotation), the cron-job.org PAT (Actions: Write), the admin Worker's `GITHUB_TOKEN` PAT, and `MAL_REFRESH_TOKEN`. Report any that expire within 45 days if their expiry is visible; you can't read their values.
 
-7. **Exact pins.** `oxfmt` (pre-1.0) and the admin's `@cloudflare/vite-plugin` and `cf` (prereleases) stay exact, with no `^` (README Notes). After merging their PRs, run `pnpm format:check` in the root and `pnpm build` in `admin/`.
+7. **Exact pins.** vite-plus and its `vite` alias stay pinned together in the `pnpm-workspace.yaml` catalog, and the admin's `@cloudflare/vite-plugin` and `cf` (prereleases) stay exact, with no `^` (README Notes). After merging their PRs, run `pnpm check`, `pnpm test` and `pnpm build` at the root.
 
 ## Fixes the run may make itself
 
-- Push fixes onto a Renovate branch when an update breaks typecheck, lint, tests or the admin build (code changes for a new API, `pnpm format` after an `oxfmt` bump), then merge once CI is green.
+- Push fixes onto a Renovate branch when an update breaks typecheck, lint, tests or the admin build (code changes for a new API, `pnpm format` after a vite-plus bump), then merge once CI is green.
 - Re-run a check-episodes run that failed on a GitHub outage: `gh run rerun <id> --failed`.
 - Bump `.node-version` to a newer exact patch of the same major (the only place Node is pinned; CLAUDE.md "Node").
 - Fix docs that drifted from the code (README, GLOSSARY, ADRs) in a `docs:` PR.
