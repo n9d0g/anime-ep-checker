@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, type Plugin } from 'vite-plus'
 import vinext from 'vinext'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
@@ -9,6 +9,9 @@ import { loadReleaseNotes } from './scripts/release-notes.ts'
 const pkg = JSON.parse(
   readFileSync(new URL('./package.json', import.meta.url), 'utf8')
 ) as { version: string }
+
+// Unit tests need none of the build plugins (vinext, the Workers runtime).
+const isTest = process.env.VITEST !== undefined
 
 export default defineConfig(({ command }) => ({
   // The deploy sets package.json to the version it releases before building
@@ -22,19 +25,33 @@ export default defineConfig(({ command }) => ({
     // shared/ sits outside the admin root; let the dev server serve it.
     fs: { allow: ['.', '../shared'] },
   },
-  plugins: [
-    releaseNotes(),
-    tailwindcss(),
-    vinext({
-      images: { optimizer: imagesOptimizer() },
-    }),
-    cloudflare({
-      viteEnvironment: {
-        name: 'rsc',
-        childEnvironments: ['ssr'],
-      },
-    }),
-  ],
+  resolve: {
+    // "@/…" and "@shared/…" from tsconfig.json, for the unit tests.
+    tsconfigPaths: true,
+  },
+  plugins: isTest
+    ? []
+    : [
+        releaseNotes(),
+        tailwindcss(),
+        vinext({
+          images: { optimizer: imagesOptimizer() },
+        }),
+        cloudflare({
+          viteEnvironment: {
+            name: 'rsc',
+            childEnvironments: ['ssr'],
+          },
+        }),
+      ],
+  test: {
+    include: ['lib/**/*.test.ts'],
+  },
+  // Lint and types only: the root's vite.config.ts formats the whole repo.
+  lint: {
+    ignorePatterns: ['dist/**', 'next-env.d.ts', '.env'],
+    options: { typeAware: true, typeCheck: true },
+  },
 }))
 
 /**

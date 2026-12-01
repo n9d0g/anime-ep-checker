@@ -1,13 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "The checker pushes state.json every few minutes; Renovate never touches it, so rebase only on a real conflict.",
-  "extends": ["github>n9d0g/renovate-config"],
+  "extends": ["github>n9d0g/baseline"],
   "rebaseWhen": "conflicted",
   "packageRules": [
     {
-      "description": "pnpm 12 refuses versions published in the last day (README Notes), so don't propose them.",
-      "matchDatasources": ["npm"],
-      "minimumReleaseAge": "1 day"
+      "description": "vite-plus pins its own core (the vite alias in the pnpm catalog), so they move together, whatever the version numbers say.",
+      "matchPackageNames": [
+        "vite-plus",
+        "@voidzero-dev/vite-plus-core",
+        "voidzero-dev/setup-vp"
+      ],
+      "groupName": "vite-plus",
+      "groupSlug": "vite-plus"
     },
     {
       "description": "Exact-pinned prereleases (README Notes): their own PR, so a broken beta doesn't hold up the monthly group.",
