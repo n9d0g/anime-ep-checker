@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import {
   ANILIST_CACHE_TTL_MS,
   mergeAniListAnswers,

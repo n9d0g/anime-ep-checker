@@ -2,13 +2,12 @@
   "name": "anime-ep-checker-admin",
   "version": "0.15.0",
   "private": true,
-  "packageManager": "pnpm@12.17.0",
   "scripts": {
-    "dev": "vite dev --port 3001",
-    "build": "vite build",
-    "start": "vite preview",
-    "typecheck": "cf workers types --quiet && tsc --noEmit",
-    "test": "node --import tsx --test 'lib/**/*.test.ts'",
+    "dev": "vp dev --port 3001",
+    "build": "vp build",
+    "start": "vp preview",
+    "check": "cf workers types --quiet && vp lint",
+    "test": "vp test run",
     "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
@@ -36,9 +35,9 @@
     "@vitejs/plugin-rsc": "^0.5.38",
     "cf": "1.0.0-beta.26",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
-    "vite": "^8.3.5"
+    "typescript": "~7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   },
   "type": "module"
 }

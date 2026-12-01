@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { after, before, test } from 'node:test'
+import { afterAll, beforeAll, test } from 'vite-plus/test'
 import {
   fetchMalAnimeDetails,
   fetchMalAnimeSummary,
@@ -16,7 +16,7 @@ const realWarn = console.warn
 let respond: (url: string) => Response
 const requests: Array<{ url: string; auth: string | null }> = []
 
-before(() => {
+beforeAll(() => {
   process.env.MAL_CLIENT_ID = 'id'
   process.env.MAL_CLIENT_SECRET = 'secret'
   process.env.MAL_REFRESH_TOKEN = 'refresh'
@@ -37,7 +37,7 @@ before(() => {
   }) as typeof fetch
 })
 
-after(() => {
+afterAll(() => {
   globalThis.fetch = realFetch
   console.warn = realWarn
   delete process.env.MAL_CLIENT_ID

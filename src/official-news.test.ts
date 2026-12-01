@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { htmlToText } from './official-news.ts'
 
 test('official pages are reduced to their visible text, one line per block', () => {

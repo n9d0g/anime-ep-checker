@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import type { AnnouncedBreak, PlanToWatchSnapshotEntry } from '@shared/types'
+import type { ReturningShow } from './awaiting-return'
 import { buildInbox } from './inbox'
 import { emptyShowForm } from './show-form'
 import type { ShowFormValues, ShowStateSummary } from './types'
@@ -187,7 +188,10 @@ test('an announced return shows until put off, and again for a new date', () => 
       announcedAt: '',
     },
   }
-  const inbox = (dismissed: string[], returning = [onePiece]) =>
+  const inbox = (
+    dismissed: string[],
+    returning: ReturningShow[] = [onePiece]
+  ) =>
     buildInbox({
       shows: [],
       showStates: {},

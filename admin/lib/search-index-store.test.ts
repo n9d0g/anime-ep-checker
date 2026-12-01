@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { createSearchIndexStore } from './search-index-store'
 import type { SearchIndexItem } from './search'
 

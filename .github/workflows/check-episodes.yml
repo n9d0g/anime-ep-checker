@@ -68,17 +68,13 @@ jobs:
           # would otherwise merge against a base older than the last cron push.
           ref: ${{ github.ref_name }}
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-
+      # The checker imports only Node built-ins and runs its .ts files
+      # directly (ADR 0002), so like the gate it needs no package install.
+      # `node --run` runs the package.json scripts without pnpm.
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
 
       - name: Check for new episodes
         env:
@@ -99,7 +95,7 @@ jobs:
           REDDIT_FEED_CHECK: ${{ needs.gate.outputs.reddit_check == 'true' }}
           # App badge push: the admin Worker's drop trigger (ADR 0003).
           PUSH_TRIGGER_SECRET: ${{ secrets.PUSH_TRIGGER_SECRET }}
-        run: pnpm episodes ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+        run: node --run episodes ${{ github.event.inputs.force == 'true' && '-- --force' || '' }}
 
       - name: Update Disney refresh token secret
         # Runs even when the check step fails: Disney has already invalidated the
@@ -158,7 +154,7 @@ jobs:
           for attempt in 1 2 3; do
             git fetch --depth=1 origin "$BRANCH"
             git show "origin/$BRANCH:state.json" > "$THEIRS_STATE"
-            pnpm --silent merge-state "$BASE_STATE" "$OURS_STATE" "$THEIRS_STATE" state.json
+            node --run merge-state -- "$BASE_STATE" "$OURS_STATE" "$THEIRS_STATE" state.json
             # Mixed, not --soft: the index must match the remote, or files
             # changed during the run (an admin edit to shows.json) are
             # committed back to their checkout-time contents.

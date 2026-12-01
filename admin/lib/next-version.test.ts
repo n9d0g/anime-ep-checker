@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { bumpFor, nextVersion } from './next-version'
 
 test('bumpFor reads the conventional commit type, gitmoji and all', () => {

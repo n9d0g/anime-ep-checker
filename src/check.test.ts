@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, beforeEach, mock, test } from 'node:test'
+import { afterEach, beforeEach, test, vi } from 'vite-plus/test'
 import { checkShows, type CheckOptions } from './check.ts'
 import { resetDisneyAuthForRun } from './disney.ts'
 import { NetflixAuthError } from './netflix.ts'
@@ -59,12 +59,12 @@ beforeEach(() => {
 
 afterEach(() => {
   globalThis.fetch = realFetch
-  mock.timers.reset()
+  vi.useRealTimers()
 })
 
 /** Freezes `new Date()` for the run (timers stay real). */
 function freezeNow(iso: string) {
-  mock.timers.enable({ apis: ['Date'], now: new Date(iso) })
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(iso) })
 }
 
 function makeShow(id: string): Show {
@@ -505,12 +505,12 @@ test('an AniList break moves the drop window and is saved once', async () => {
 
   // Same times within the day: nothing to commit (a day-old schedule is
   // re-saved once, see shouldSaveAiringSchedule).
-  mock.timers.setTime(Date.parse('2026-09-16T03:00:00.000Z'))
+  vi.setSystemTime(Date.parse('2026-09-16T03:00:00.000Z'))
   const second = await run({ force: false, fetchEpisode: counter.fetchEpisode })
   assert.equal(second.stateChanged, false)
 
   // A week later, the shifted drop is looked up and alerted.
-  mock.timers.setTime(Date.parse('2026-09-22T15:00:00.000Z'))
+  vi.setSystemTime(Date.parse('2026-09-22T15:00:00.000Z'))
   await run({ force: false, fetchEpisode: counter.fetchEpisode })
   assert.deepEqual(counter.fetched, ['frieren'])
   assert.deepEqual(alerts, ['✅ frieren s1e3 out now — "Episode 3"'])

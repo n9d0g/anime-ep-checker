@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { afterEach, beforeEach, test } from 'node:test'
+import { afterEach, beforeEach, test } from 'vite-plus/test'
 import { installFakeGitHub } from './fake-github'
 import { fetchMalAnimeDetails, fetchPlanToWatchList } from './mal'
 import { syncShowsWithMal } from './sync-mal'

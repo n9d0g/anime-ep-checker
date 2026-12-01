@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { syncMalStatusAlerts } from './mal-status.ts'
 import type { MalHealth } from './mal.ts'
 import type { StateFile } from '../shared/types.ts'

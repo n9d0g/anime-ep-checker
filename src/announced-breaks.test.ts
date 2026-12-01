@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import type { AnnNewsItem } from './ann-feed.ts'
 import { applyBreakReading, syncAnnouncedBreaks } from './announced-breaks.ts'
 import type { Show, ShowState, StateFile } from '../shared/types.ts'

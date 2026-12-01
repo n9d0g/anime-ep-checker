@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { getOfficialNewsUrl } from './shows.ts'
 
 test("the official news URL override wins over AniList's link", () => {

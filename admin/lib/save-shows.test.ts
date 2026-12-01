@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { afterEach, beforeEach, test } from 'node:test'
+import { afterEach, beforeEach, test } from 'vite-plus/test'
 import { installFakeGitHub, type FakeGitHub } from './fake-github'
 import { removeShow, saveShow, ShowChangedError } from './save-shows'
 import { showToForm } from './show-form'

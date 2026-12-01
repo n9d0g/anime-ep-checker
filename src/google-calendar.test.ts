@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { generateKeyPairSync, verify } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
-import { after, before, beforeEach, test } from 'node:test'
+import { afterAll, beforeAll, beforeEach, test } from 'vite-plus/test'
 import {
   clearGoogleCalendarEventForEpisode,
   clearGoogleCalendarEventsForShow,
@@ -76,13 +76,13 @@ const realLog = console.log
 const realWarn = console.warn
 const RealDate = Date
 
-before(async () => {
+beforeAll(async () => {
   if (!UPDATE) {
     expected = JSON.parse(await readFile(SNAPSHOT_URL, 'utf8'))
   }
 })
 
-after(async () => {
+afterAll(async () => {
   globalThis.fetch = realFetch
   globalThis.Date = RealDate
   console.log = realLog

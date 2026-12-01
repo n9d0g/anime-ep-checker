@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { parseAnnFeed } from './ann-feed.ts'
 
 const FEED = `<?xml version="1.0"?><rss><channel>

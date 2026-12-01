@@ -2,15 +2,13 @@
   "name": "anime-ep-checker",
   "type": "module",
   "description": "Crunchyroll, Netflix, and Disney+ episode checker with Discord alerts",
-  "packageManager": "pnpm@12.17.0",
   "scripts": {
+    "check": "vp check && pnpm --filter ./admin check",
+    "format": "vp fmt",
+    "test": "vp test run && pnpm --filter ./admin test",
     "episodes": "node --env-file-if-exists=.env src/check.ts",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check",
-    "lint": "eslint .",
     "merge-state": "node src/state-merge.ts",
-    "test": "node --test 'src/**/*.test.ts' 'shared/**/*.test.ts'",
-    "typecheck": "tsc --noEmit"
+    "prepare": "vp config"
   },
   "keywords": [
     "crunchyroll",
@@ -23,12 +21,16 @@
   "author": "n9d0g",
   "license": "ISC",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.6",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
-    "oxfmt": "0.75.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.1"
+    "typescript": "~7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.18.0",
+      "onFail": "download"
+    }
   }
 }

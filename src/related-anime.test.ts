@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { onTestFinished, test, vi } from 'vite-plus/test'
 import type { MalRelatedAnime } from './mal.ts'
 import { diffRelatedAnime, syncRelatedAnimeAlerts } from './related-anime.ts'
 import { needsRelatedAnimeCheck } from '../shared/schedule.ts'
@@ -87,11 +87,11 @@ test('related anime check runs once per Sunday', () => {
   )
 })
 
-test('stops at the first MAL rate limit and alerts Discord once', async (t) => {
+test('stops at the first MAL rate limit and alerts Discord once', async () => {
   process.env.MAL_CLIENT_ID = 'id'
   process.env.MAL_CLIENT_SECRET = 'secret'
   process.env.MAL_REFRESH_TOKEN = 'refresh'
-  t.after(() => {
+  onTestFinished(() => {
     delete process.env.MAL_CLIENT_ID
     delete process.env.MAL_CLIENT_SECRET
     delete process.env.MAL_REFRESH_TOKEN
@@ -99,32 +99,32 @@ test('stops at the first MAL rate limit and alerts Discord once', async (t) => {
 
   const relatedCalls: string[] = []
   const webhookBodies: string[] = []
-  t.mock.method(
-    globalThis,
-    'fetch',
-    async (input: string, init?: RequestInit) => {
-      const url = String(input)
-      if (url.includes('oauth2/token')) {
-        return Response.json({ access_token: 'token' })
-      }
-      if (url.includes('/users/@me/animelist')) {
-        return Response.json({
-          data: [1, 2, 3].map((id) => ({ node: { id, title: `Anime ${id}` } })),
-        })
-      }
-      if (url.includes('fields=related_anime')) {
-        relatedCalls.push(url)
-        return relatedCalls.length === 1
-          ? Response.json({ related_anime: [] })
-          : new Response('Too Many Requests', { status: 429 })
-      }
-      if (url.startsWith('https://discord.test/')) {
-        webhookBodies.push(String(init?.body))
-        return new Response(null, { status: 204 })
-      }
-      throw new Error(`Unexpected fetch ${url}`)
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((async (
+    input: string,
+    init?: RequestInit
+  ) => {
+    const url = String(input)
+    if (url.includes('oauth2/token')) {
+      return Response.json({ access_token: 'token' })
     }
-  )
+    if (url.includes('/users/@me/animelist')) {
+      return Response.json({
+        data: [1, 2, 3].map((id) => ({ node: { id, title: `Anime ${id}` } })),
+      })
+    }
+    if (url.includes('fields=related_anime')) {
+      relatedCalls.push(url)
+      return relatedCalls.length === 1
+        ? Response.json({ related_anime: [] })
+        : new Response('Too Many Requests', { status: 429 })
+    }
+    if (url.startsWith('https://discord.test/')) {
+      webhookBodies.push(String(init?.body))
+      return new Response(null, { status: 204 })
+    }
+    throw new Error(`Unexpected fetch ${url}`)
+  }) as typeof fetch)
+  onTestFinished(() => fetchSpy.mockRestore())
 
   const state: StateFile = {
     shows: {},
