@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "The checker pushes state.json every few minutes; Renovate never touches it, so rebase only on a real conflict.",
+  "extends": ["github>n9d0g/renovate-config"],
+  "rebaseWhen": "conflicted",
+  "packageRules": [
+    {
+      "description": "pnpm 12 refuses versions published in the last day (README Notes), so don't propose them.",
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "1 day"
+    },
+    {
+      "description": "Exact-pinned prereleases (README Notes): their own PR, so a broken beta doesn't hold up the monthly group.",
+      "matchPackageNames": ["@cloudflare/vite-plugin", "cf"],
+      "groupName": "cloudflare prereleases",
+      "groupSlug": "cloudflare-prereleases"
+    }
+  ]
+}
