@@ -148,25 +148,16 @@ The workflow uses the default `GITHUB_TOKEN` to commit `state.json` updates.
 
 ### 2b. Discord deploy notifications
 
-Every push to `main` except data-only commits (`state.json`, `shows.json`) runs [`.github/workflows/deploy-admin.yml`](.github/workflows/deploy-admin.yml), which deploys the admin Worker, releases a version if the push asks for one (below), and posts success or failure to your deploy Discord channel. Deploys run one at a time and are never cancelled.
+The admin deploy ([CI, deploys and releases](#ci-deploys-and-releases)) posts success or failure to a deploy Discord channel.
 
 1. Create a webhook in your **deploy** Discord channel (not the episode-alerts channel).
 2. Add it as GitHub secret `DISCORD_DEPLOY_WEBHOOK_URL`.
 3. Add Cloudflare deploy secrets: `CLOUDFLARE_API_TOKEN` (Workers edit) and `CLOUDFLARE_ACCOUNT_ID`.
-4. Optional: `ADMIN_LIVE_URL` (full admin URL) so deploy messages link to the CMS. Defaults to `https://anime-ep-checker.dev/` when unset.
-
-Success messages include the version, branch, short commit SHA, commit subject, and the admin URL. Failure messages point at the GitHub Actions logs.
-
-**Releases** happen in the deploy, with nothing to merge (ADR 0004):
-
-- **The version** is the last `v*` tag, bumped as the merged PR's title asks (n9d0g/baseline's `version` action): `feat` → minor; `fix`, `perf`, `refactor`, `build` → patch; `!` → minor while below 1.0. Other types (`chore`, `ci`, `docs`, `style`, `test`) deploy without a new version.
-- **Once the deploy succeeds**, it creates the GitHub Release `vX.Y.Z` on the deployed commit (the PR title is its note), then pushes `chore: release X.Y.Z` to `main` to bump `admin/package.json`. That push doesn't start another deploy.
-- **In the admin**, the account menu shows the version and links to **Release notes** (`/releases`), built from the GitHub Releases. An open tab that's out of date shows a toast offering to update.
-- **Merging:** PRs are squash-merged only, so **PR titles must be conventional commits** (`feat: ✨ …`, `fix: 🐛 …`, `chore: …`).
+   Success messages include the version, branch, commit and a link to the admin. Failure messages name the step that failed and link to the run.
 
 ### 3. Cloudflare admin CMS
 
-The admin app lives in [`admin/`](admin/) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) via [vinext](https://github.com/cloudflare/vinext) (`vite dev` / `vite build`). Production is served at `https://anime-ep-checker.dev` (custom domain in [`admin/cloudflare.config.ts`](admin/cloudflare.config.ts); `workers.dev` is disabled).
+The admin app lives in [`admin/`](admin/) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) via [vinext](https://github.com/cloudflare/vinext) (`vp dev` / `vp build`). Production is served at `https://anime-ep-checker.dev` (custom domain in [`admin/cloudflare.config.ts`](admin/cloudflare.config.ts); `workers.dev` is disabled).
 
 **GitHub Actions (deploy):** set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets. Pushes to `main` deploy automatically via [`.github/workflows/deploy-admin.yml`](.github/workflows/deploy-admin.yml).
 
@@ -260,23 +251,6 @@ Disney **rotates** the refresh token on every exchange. The checker saves the ne
 
 Optional: set `DISNEY_REGION` (default `US`) if your account is in another region.
 
-### 6. Local development
-
-```bash
-# Root checker (Node 26.13.1)
-pnpm install
-node src/should-run.ts    # gate only (Actions runs it from a sparse checkout, no install)
-pnpm episodes -- --dry-run
-pnpm episodes -- --force        # bypass drop windows (debug)
-
-# Admin CMS
-cd admin
-pnpm install
-pnpm dev
-```
-
-Local secrets live in `.env` (root checker, see [`.env.example`](.env.example)) and `admin/.env` (admin, see [`admin/.env.example`](admin/.env.example)). `pnpm episodes` loads the root `.env` if present; vinext loads `admin/.env`. Both can be plain files or [1Password Environment](https://developer.1password.com/docs/environments/) local `.env` mounts. With mounts, the 1Password app must be running and unlocked for `.env` to be readable.
-
 r/anime discussion links resolve to the AutoLovepon thread permalink when available (via Reddit search RSS), otherwise fall back to an r/anime search URL. No Reddit API secrets required.
 
 ### Reddit user post alerts
@@ -360,6 +334,40 @@ The checker mirrors upcoming drops to a Google Calendar (your **Anime Drops** ca
 
 When an episode drops, its calendar event is removed. Use **Add break** in the admin (below) when a show pauses: later drops shift and Discord + Calendar events rebuild.
 
+## Everyday commands
+
+Node comes from `.node-version` and pnpm from `devEngines` in `package.json` (downloaded on first use). [vite-plus](https://viteplus.dev) (`vp`) runs formatting, lint and tests. The root and `admin/` are one pnpm workspace: `pnpm install` at the root installs both and sets up the pre-commit hook (`vp staged`, which fixes formatting and lint in staged files).
+
+| Command                      | Does                                                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                   | the admin's dev server (`admin/`, port 3001)                                                                             |
+| `pnpm build`                 | the admin's production build                                                                                             |
+| `pnpm check`                 | format check for the whole repo, then lint and types for the checker and the admin; changes nothing and talks to nothing |
+| `pnpm format`                | fixes formatting                                                                                                         |
+| `pnpm test`                  | the checker's and the admin's unit tests, once                                                                           |
+| `node src/should-run.ts`     | the cron gate only (Actions runs it from a sparse checkout, no install)                                                  |
+| `pnpm episodes -- --dry-run` | the real checker in dry-run mode: it still calls the live providers but skips the alerts                                 |
+| `pnpm episodes -- --force`   | the real checker, ignoring drop windows (debug)                                                                          |
+
+`pnpm check` and `pnpm test` are safe anywhere. **`pnpm episodes` is the live checker:** without `--dry-run` it sends real Discord alerts and writes `state.json`. Actions runs it as `node --run episodes` with no install (ADR 0002).
+
+Local secrets live in `.env` (root checker, see [`.env.example`](.env.example)) and `admin/.env` (admin, see [`admin/.env.example`](admin/.env.example)). `pnpm episodes` loads the root `.env` if present; vinext loads `admin/.env`. Both can be plain files or [1Password Environment](https://developer.1password.com/docs/environments/) local `.env` mounts. With mounts, the 1Password app must be running and unlocked for `.env` to be readable.
+
+## CI, deploys and releases
+
+- **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) calls [n9d0g/baseline](https://github.com/n9d0g/baseline)'s shared workflow on every pull request to `main` (not when only `state.json` changes): `pnpm check`, `pnpm test`, then it records the tested code.
+- **Deploys:** every push to `main` except data-only commits (`state.json`, `shows.json`) runs [`.github/workflows/deploy-admin.yml`](.github/workflows/deploy-admin.yml), one at a time and never cancelled: check and test (skipped when the PR's CI already tested the same code), version, build, `vinext-cloudflare deploy`, release, and a Discord message to `DISCORD_DEPLOY_WEBHOOK_URL`. The steps other than the build and the deploy are n9d0g/baseline's shared actions.
+- **The checker** has its own workflow, [`.github/workflows/check-episodes.yml`](.github/workflows/check-episodes.yml), dispatched by the external cron ([Reliable polling](#reliable-polling)).
+
+### Releases
+
+Releases happen in the deploy, with nothing to merge (ADR 0004):
+
+- **The version** is the last `v*` tag, bumped as the merged PR's title asks (n9d0g/baseline's `version` action): `feat` → minor; `fix`, `perf`, `refactor`, `build` → patch; `!` → minor while below 1.0. Other types (`chore`, `ci`, `docs`, `style`, `test`) deploy without a new version.
+- **Once the deploy succeeds**, it creates the GitHub Release `vX.Y.Z` on the deployed commit (the PR title is its note), then pushes `chore: release X.Y.Z` to `main` to bump `admin/package.json`. That push doesn't start another deploy.
+- **In the admin**, the account menu shows the version and links to **Release notes** (`/releases`), built from the GitHub Releases. An open tab that's out of date shows a toast offering to update.
+- **Merging:** PRs are squash-merged only, so **PR titles must be conventional commits with a gitmoji shortcode** (`feat: :sparkles: …`, `fix: :bug: …`, `chore: :wrench: …`).
+
 ## CMS usage
 
 1. Open your Cloudflare admin URL and sign in
@@ -415,7 +423,6 @@ Shows your MAL plan-to-watch list from `state.meta.planToWatch`, grouped into **
 - Episode availability uses premium/simulcast timing on CR, Shakti availability on Netflix, and release metadata on Disney+.
 - Schedule times are stored in UTC, entered as **JST** in the CMS, and shown as **Eastern** in Discord.
 - Requires **Node 26.13.1** (local and GitHub Actions).
-- Exact-pinned dev dependencies (no `^`), on purpose:
-  - `oxfmt`: pre-1.0, so formatting output can change between minors and break `format:check` in CI without a code change.
-  - `@cloudflare/vite-plugin` and `cf` (admin): prereleases; a caret range doesn't float sensibly between beta tags, so bump them by hand.
+- `vite-plus` and the `vite` alias to its core are pinned together in the `pnpm-workspace.yaml` catalog; Renovate moves them as one group. Formatting output can change between versions, so run `pnpm format` after a bump.
+- Exact-pinned admin dev dependencies (no `^`), on purpose: `@cloudflare/vite-plugin` and `cf` are prereleases; a caret range doesn't float sensibly between beta tags, so bump them by hand.
 - pnpm 12 keeps its default `minimumReleaseAge` of one day: a dependency version published in the last 24 hours fails install (`ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`). Wait it out rather than relaxing the policy.

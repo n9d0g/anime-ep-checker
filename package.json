@@ -3,6 +3,8 @@
   "type": "module",
   "description": "Crunchyroll, Netflix, and Disney+ episode checker with Discord alerts",
   "scripts": {
+    "dev": "pnpm --filter ./admin dev",
+    "build": "pnpm --filter ./admin build",
     "check": "vp check && pnpm --filter ./admin check",
     "format": "vp fmt",
     "test": "vp test run && pnpm --filter ./admin test",
