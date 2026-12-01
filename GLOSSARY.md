@@ -120,6 +120,10 @@ _Avoid_: Karma chart, Reddit ranking
 The admin's menu behind the avatar: MAL setup, the App badge, Log out and the running version. A dropdown on a computer; a full-height drawer on a phone or tablet.
 _Avoid_: User dropdown, profile menu
 
+**Header**:
+The bar at the top of every signed-in admin page: the app's name, search and the Account menu, with the list tabs on a computer. Shown on Release notes and MAL setup too.
+_Avoid_: Top bar, nav bar
+
 ### Releases
 
 **Release**:

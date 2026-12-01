@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 
@@ -7,17 +6,12 @@ export default function MalSetupPage() {
 
   return (
     <main className="page-column">
-      <header>
-        <div>
-          <h1>MyAnimeList setup</h1>
-          <p className="mt-[0.35rem] text-[0.88rem] text-(--text-secondary)">
-            Connect your MAL account so the admin CMS can sync list progress and
-            show MAL data on shows in Watching.
-          </p>
-        </div>
-        <Button asChild variant="outline">
-          <Link href="/">Back</Link>
-        </Button>
+      <header className="mb-5">
+        <h1>MyAnimeList setup</h1>
+        <p className="mt-[0.35rem] text-[0.88rem] text-(--text-secondary)">
+          Connect your MAL account so the admin CMS can sync list progress and
+          show MAL data on shows in Watching.
+        </p>
       </header>
 
       <Card asChild className="grid gap-[0.85rem]">
