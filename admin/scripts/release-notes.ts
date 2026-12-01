@@ -3,7 +3,7 @@
 // own. The deploy also passes the Release it's about to create, which GitHub
 // doesn't have yet:
 //
-//   RELEASE_VERSION=0.2.0 RELEASE_NOTES=$'- feat: …' vinext-cloudflare deploy
+//   RELEASE_VERSION=0.2.0 RELEASE_NOTES=$'- feat: …' vp build
 //
 // Without `gh` or a token (CI, or dev signed out) the app gets no Release
 // notes, and the build carries on.
