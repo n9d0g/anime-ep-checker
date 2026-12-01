@@ -115,9 +115,9 @@
         "reason": "airing"
       }
     },
-    "planToWatchCheckedAt": "2026-11-30T07:25:35.081Z",
+    "planToWatchCheckedAt": "2026-12-01T02:50:58.344Z",
     "planToWatch": {
-      "updatedAt": "2026-11-29T07:20:35.321Z",
+      "updatedAt": "2026-12-01T02:50:58.344Z",
       "entries": [
         {
           "malId": 63794,
@@ -139,7 +139,7 @@
             "dayOfWeek": "wednesday",
             "startTime": "01:34"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1511/148642l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1511/148642l.webp",
           "numEpisodes": 12
         },
         {
@@ -193,7 +193,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1613/160830l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1613/160830l.webp",
           "numEpisodes": 1
         },
         {
@@ -216,7 +216,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-04",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1245/160886l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1245/160886l.webp",
           "numEpisodes": null
         },
         {
@@ -269,6 +269,16 @@
           "numEpisodes": null
         },
         {
+          "malId": 64459,
+          "title": "Fool Night",
+          "titleEnglish": "Fool Night",
+          "status": "finished_airing",
+          "startDate": "2026-11-26",
+          "broadcast": null,
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1565/160885l.jpg",
+          "numEpisodes": 12
+        },
+        {
           "malId": 50197,
           "title": "Ijiranaide, Nagatoro-san 2nd Attack",
           "titleEnglish": "Don't Toy with Me, Miss Nagatoro 2nd Attack",
@@ -288,7 +298,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1915/159776l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1915/159776l.jpg",
           "numEpisodes": null
         },
         {
@@ -298,7 +308,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-05",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1068/161422l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1068/161422l.webp",
           "numEpisodes": 1
         },
         {
@@ -321,7 +331,7 @@
             "dayOfWeek": "saturday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1160/122627l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1160/122627l.webp",
           "numEpisodes": 13
         },
         {
@@ -331,7 +341,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1477/160682l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1477/160682l.jpg",
           "numEpisodes": 1
         },
         {
@@ -403,7 +413,7 @@
           "status": "finished_airing",
           "startDate": "2025-04-25",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1482/146928l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1482/146928l.jpg",
           "numEpisodes": 2
         },
         {
@@ -413,7 +423,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1353/159201l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1353/159201l.webp",
           "numEpisodes": null
         },
         {
@@ -443,7 +453,7 @@
           "status": "not_yet_aired",
           "startDate": "2026-12-11",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1751/160650l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1751/160650l.jpg",
           "numEpisodes": 1
         },
         {
@@ -453,7 +463,7 @@
           "status": "finished_airing",
           "startDate": "2020-01-17",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1803/117183l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1803/117183l.webp",
           "numEpisodes": 1
         },
         {
@@ -463,7 +473,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1031/149060l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1031/149060l.jpg",
           "numEpisodes": null
         },
         {
@@ -486,7 +496,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1216/160273l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1216/160273l.webp",
           "numEpisodes": null
         },
         {
@@ -506,7 +516,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1170/159705l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1170/159705l.jpg",
           "numEpisodes": 1
         },
         {
@@ -529,7 +539,7 @@
             "dayOfWeek": "monday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1415/102477l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1415/102477l.jpg",
           "numEpisodes": 13
         },
         {
@@ -539,7 +549,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1775/158856l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1775/158856l.webp",
           "numEpisodes": 1
         },
         {
@@ -646,7 +656,7 @@
           "status": "finished_airing",
           "startDate": "2026-02-27",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1447/153665l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1447/153665l.webp",
           "numEpisodes": 1
         },
         {
@@ -689,7 +699,7 @@
             "dayOfWeek": "sunday",
             "startTime": "16:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1626/148097l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1626/148097l.webp",
           "numEpisodes": 13
         },
         {
@@ -702,7 +712,7 @@
             "dayOfWeek": "sunday",
             "startTime": "16:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1120/152280l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1120/152280l.jpg",
           "numEpisodes": 10
         },
         {
@@ -735,7 +745,7 @@
           "status": "finished_airing",
           "startDate": "2019-02-08",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1249/117182l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1249/117182l.webp",
           "numEpisodes": 1
         },
         {
