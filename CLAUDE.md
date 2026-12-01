@@ -12,6 +12,10 @@ Uses the default label names: `needs-triage`, `needs-info`, `ready-for-agent`, `
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
 
+### Monthly check
+
+Renovate (`renovate.json`, the shared `github>n9d0g/renovate-config` preset) opens dependency PRs on the 1st; nothing auto-merges. The monthly run reviews and merges them, then works through the repo's checklist. See `docs/agents/monthly-check.md`.
+
 ## Releases
 
 - PR titles must be conventional commits (`feat: ✨ …`, `fix: 🐛 …`, `chore: …`). PRs are squash-merged, so the title becomes the commit the deploy reads to choose the next version and write the Release notes (ADR 0004).
