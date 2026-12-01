@@ -99,7 +99,7 @@ jobs:
           REDDIT_FEED_CHECK: ${{ needs.gate.outputs.reddit_check == 'true' }}
           # App badge push: the admin Worker's drop trigger (ADR 0003).
           PUSH_TRIGGER_SECRET: ${{ secrets.PUSH_TRIGGER_SECRET }}
-        run: pnpm check ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+        run: pnpm episodes ${{ github.event.inputs.force == 'true' && '--force' || '' }}
 
       - name: Update Disney refresh token secret
         # Runs even when the check step fails: Disney has already invalidated the

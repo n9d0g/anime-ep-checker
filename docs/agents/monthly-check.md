@@ -67,7 +67,7 @@ Renovate here: the shared preset, plus `rebaseWhen: conflicted` (the checker pus
 
 - `state.json`: never edit or commit it. The checker and the admin own it (ADR 0001).
 - `shows.json`: admin data. Report shows to move off Watching; don't remove them.
-- Don't run `pnpm check` locally or `gh workflow run check-episodes.yml`: both send real Discord alerts and push state.
+- Don't run `pnpm episodes` locally or `gh workflow run check-episodes.yml`: both send real Discord alerts and push state.
 - Secrets and tokens (`NETFLIX_COOKIE`, `DISNEY_REFRESH_TOKEN`, PATs, the cron-job.org job): report, don't rotate.
 - Version tags and `admin/package.json`'s version: the deploy sets them (ADR 0004).
 - pnpm's one-day `minimumReleaseAge`: wait out a too-new version rather than relaxing it.
