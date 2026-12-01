@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
-import { after, before, beforeEach, test } from 'node:test'
+import { afterAll, beforeAll, beforeEach, test } from 'vite-plus/test'
 import { syncWatchingDashboard } from './discord-dashboard.ts'
 import {
   buildShowDashboardPayload,
@@ -29,7 +29,7 @@ import type { Show, ShowState, StateFile } from '../shared/types.ts'
 
 /**
  * Byte-for-byte snapshots of every Discord request the checker sends.
- * Regenerate with `UPDATE_SNAPSHOTS=1 node --test src/discord-payloads.test.ts`
+ * Regenerate with `UPDATE_SNAPSHOTS=1 vp test run src/discord-payloads.test.ts`
  * only when a payload change is intended.
  */
 
@@ -58,7 +58,7 @@ let requests: RecordedRequest[] = []
 const realFetch = globalThis.fetch
 const RealDate = Date
 
-before(async () => {
+beforeAll(async () => {
   if (!UPDATE) {
     expected = JSON.parse(await readFile(SNAPSHOT_URL, 'utf8'))
   }
@@ -71,7 +71,7 @@ before(async () => {
   }
 })
 
-after(async () => {
+afterAll(async () => {
   globalThis.fetch = realFetch
   globalThis.Date = RealDate
   if (UPDATE) {

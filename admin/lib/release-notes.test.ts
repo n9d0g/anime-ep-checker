@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { notesFrom, releasesFrom } from './release-notes'
 
 test('notesFrom keeps feat and fix lines, in plain words', () => {

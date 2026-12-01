@@ -2,7 +2,7 @@
 // (src/should-run.mjs) before it was deleted. The only intended difference is
 // Reddit staleness: the gate now shares the checker's 6h limit (was 2h).
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import type { RedditUserFetchResult } from './reddit.ts'
 import { decideGate } from './should-run.ts'
 import { getDueKarmaRankingWeek } from '../shared/karma-ranking.ts'

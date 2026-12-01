@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import type { AnnouncedBreak, ShowSchedule } from '@shared/types'
 import { getScheduleChip } from './schedule-chip'
 import type { ShowStateSummary } from './types'

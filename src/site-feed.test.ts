@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { findRankingChartUrl, parseRssItems } from './site-feed.ts'
 import {
   REDDIT_USER_FEEDS,

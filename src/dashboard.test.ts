@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { resolveShowDashboardStatus } from './dashboard.ts'
 import type { Show, ShowState } from '../shared/types.ts'
 

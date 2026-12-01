@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { sortByPremiereDate } from './premiere-date'
 
 const today = new Date(Date.UTC(2026, 10, 6))

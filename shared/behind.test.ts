@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { countBehindShows, isBehind } from './behind.ts'
 
 test('a show is behind while MAL progress is short of the latest episode', () => {

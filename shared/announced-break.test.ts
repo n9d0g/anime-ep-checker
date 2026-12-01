@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { test } from 'node:test'
+import { test } from 'vite-plus/test'
 import { isAnnouncementCheckDue } from './announced-break.ts'
 import type { Show, ShowState } from './types.ts'
 
