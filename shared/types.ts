@@ -126,7 +126,7 @@ export interface OnHoldSnapshotEntry {
   awaitingReturn?: AwaitingReturn | null
 }
 
-export interface AwaitingReturn {
+interface AwaitingReturn {
   /** The show's official news page, read alongside ANN; null for ANN only. */
   officialNewsUrl: string | null
   markedAt: string

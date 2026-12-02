@@ -12,7 +12,7 @@ import type { StateFile } from './types.ts'
 import { getEasternMidnight, getEasternParts } from './time-zone.ts'
 
 /** Eastern hour on Sunday from which the week's ranking is due. */
-export const KARMA_RANKING_SEND_HOUR = 20
+const KARMA_RANKING_SEND_HOUR = 20
 
 /** Gate retry interval while the ranking is due but not yet sent. */
 const KARMA_RANKING_POLL_INTERVAL_MS = 30 * 60 * 1000

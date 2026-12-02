@@ -87,7 +87,7 @@ export function formScheduleToSchedule(show: ShowFormValues): ShowSchedule {
   }
 }
 
-export function showFormToWatchInput(show: ShowFormValues): Show {
+function showFormToWatchInput(show: ShowFormValues): Show {
   return {
     id: show.id,
     title: show.title,

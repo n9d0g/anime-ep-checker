@@ -131,7 +131,7 @@ function json(data: unknown, status = 200) {
 }
 
 /** Content-addressed like git, so unchanged content keeps its version. */
-export function blobSha(content: string): string {
+function blobSha(content: string): string {
   return createHash('sha1').update(content).digest('hex')
 }
 

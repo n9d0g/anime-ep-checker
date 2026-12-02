@@ -24,11 +24,11 @@ export interface ExistingCalendarEvent {
   summary?: string | null
 }
 
-export type CalendarEventWrite =
+type CalendarEventWrite =
   | { action: 'create'; episode: number; startAt: string }
   | { action: 'update'; episode: number; startAt: string; eventId: string }
 
-export interface KeptCalendarEvent {
+interface KeptCalendarEvent {
   episode: number
   startAt: string
   eventId: string

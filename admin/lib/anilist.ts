@@ -4,7 +4,7 @@
 // admin's Cloudflare Worker.
 const ANILIST_URL = 'https://graphql.anilist.co'
 
-export const ANILIST_BATCH_SIZE = 50
+const ANILIST_BATCH_SIZE = 50
 const MAX_RATE_LIMIT_RETRIES = 2
 const MAX_RETRY_WAIT_MS = 10_000
 
