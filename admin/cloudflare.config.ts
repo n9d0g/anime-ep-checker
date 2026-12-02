@@ -4,7 +4,7 @@ export default defineConfig({
   worker: defineWorker({
     name: 'anime-ep-checker-admin',
     entrypoint: 'vinext/server/fetch-handler',
-    compatibilityDate: '2026-10-05',
+    compatibilityDate: '2026-12-01',
     compatibilityFlags: ['nodejs_compat'],
     domains: ['anime-ep-checker.dev'],
     workersDev: false,

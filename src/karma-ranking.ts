@@ -15,7 +15,7 @@ import type { StateFile } from '../shared/types.ts'
 const API_URL = 'https://animekarmalist.com/api/episodes'
 const USER_AGENT = 'anime-ep-checker'
 
-export const KARMA_RANKING_SIZE = 10
+const KARMA_RANKING_SIZE = 10
 
 export interface KarmaRankingEntry {
   title: string

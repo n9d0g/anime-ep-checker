@@ -18,7 +18,7 @@ function windowPushManager(): PushManager | null {
 }
 
 /** Running as the Home Screen app, the only place iOS shows a badge. */
-export function isStandaloneApp(): boolean {
+function isStandaloneApp(): boolean {
   if (typeof window === 'undefined') {
     return false
   }

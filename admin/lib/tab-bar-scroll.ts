@@ -3,10 +3,10 @@
 // page so the first and last rows are easy to reach.
 
 /** Scroll distance, in px, in one direction before the bar changes size. */
-export const SCROLL_THRESHOLD_PX = 8
+const SCROLL_THRESHOLD_PX = 8
 
 /** Within this many px of the top or bottom of the page, the bar is full size. */
-export const EDGE_PX = 16
+const EDGE_PX = 16
 
 export type TabBarScrollState = {
   compact: boolean

@@ -83,7 +83,7 @@ function isAnnouncedBreakOver(showState: ShowState): boolean {
  * What the show's news says about its next episode: the official page first
  * (it can give a new date), then ANN headlines since the last drop.
  */
-export function readBreakNews({
+function readBreakNews({
   show,
   showState,
   episode,
