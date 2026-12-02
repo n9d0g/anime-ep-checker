@@ -28,7 +28,7 @@ jobs:
       # Only the gate's inputs and the plain-Node modules it imports; no
       # package install (ADR 0002).
       - name: Checkout gate files
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # Branch tip, like the check job: state.json from the last cron push.
           ref: ${{ github.ref_name }}
@@ -43,7 +43,7 @@ jobs:
       # The gate runs TypeScript via Node's type stripping; use the same Node
       # as the checker (.node-version) rather than the runner image's default.
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
 
@@ -62,7 +62,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           # Start from the branch tip, not the triggering commit: queued runs
           # would otherwise merge against a base older than the last cron push.
@@ -72,7 +72,7 @@ jobs:
       # directly (ADR 0002), so like the gate it needs no package install.
       # `node --run` runs the package.json scripts without pnpm.
       - name: Setup Node
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .node-version
 
