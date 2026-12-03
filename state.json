@@ -25,7 +25,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-02T08:55:29.484Z",
+        "fetchedAt": "2026-12-03T08:30:44.695Z",
         "episodes": {
           "1": "2026-10-02T14:00:00.000Z",
           "2": "2026-10-09T14:00:00.000Z",
@@ -76,7 +76,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-02T08:55:29.484Z",
+        "fetchedAt": "2026-12-03T08:30:44.695Z",
         "episodes": {
           "1": "2026-10-04T07:30:00.000Z",
           "2": "2026-10-11T07:30:00.000Z",
@@ -94,7 +94,7 @@
       },
       "lastSnapshotEpisode": 8,
       "officialSiteUrl": "https://aonohako-anime.com/",
-      "announcementCheckedAt": "2026-11-30T02:40:36.500Z",
+      "announcementCheckedAt": "2026-12-03T08:30:44.695Z",
       "announcementReadAt": "2026-11-30T02:40:36.500Z",
       "malScoreAlertedAt": "2026-12-01T08:50:44.925Z"
     }
