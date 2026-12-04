@@ -11,10 +11,6 @@
       "episodeOffset": 48,
       "malMeanScore": 8.61,
       "googleCalendarEvents": {
-        "10": {
-          "eventId": "140g16jrcf4pkep72q4jg3ocd0",
-          "startAt": "2026-12-04T15:00:00.000Z"
-        },
         "11": {
           "eventId": "g6b9htdv36q0j23oqp1j10s9u8",
           "startAt": "2026-12-11T15:00:00.000Z"
@@ -25,7 +21,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-04T14:55:34.062Z",
+        "fetchedAt": "2026-12-04T15:00:47.342Z",
         "episodes": {
           "1": "2026-10-02T14:00:00.000Z",
           "2": "2026-10-09T14:00:00.000Z",
