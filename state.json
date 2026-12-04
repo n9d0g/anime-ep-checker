@@ -2078,8 +2078,16 @@
       "kusuriya-no-hitorigoto-3rd-season": "8.59",
       "ao-no-hako-season-2": "8.25"
     },
-    "returnCheckedAt": "2026-12-03T09:00:47.439Z",
-    "returnAnnouncements": {},
+    "returnCheckedAt": "2026-12-04T09:05:43.550Z",
+    "returnAnnouncements": {
+      "one-piece": {
+        "returnsOn": "2027-02-04",
+        "returnsIn": null,
+        "episode": null,
+        "sourceUrl": "https://www.animenewsnetwork.com/news/2026-12-02/the-one-piece-anime-remake-trailer-confirms-return-of-more-voices-february-4-global-debut/.244410",
+        "announcedAt": "2026-12-04T09:05:43.550Z"
+      }
+    },
     "karmaRanking": {
       "weekEnding": "2026-11-29",
       "sentAt": "2026-11-30T01:01:02.399Z"
