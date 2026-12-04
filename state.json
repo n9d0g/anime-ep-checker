@@ -1,10 +1,10 @@
 {
   "shows": {
     "kusuriya-no-hitorigoto-3rd-season": {
-      "lastEpisodeId": "GE00384335JAJP",
-      "lastEpisodeNumber": "9",
-      "lastEpisodeTitle": "Problems Accumulate",
-      "lastNotifiedAt": "2026-11-27T15:20:37.681Z",
+      "lastEpisodeId": "GE00384336JAJP",
+      "lastEpisodeNumber": "10",
+      "lastEpisodeTitle": "The Western Capital",
+      "lastNotifiedAt": "2026-12-04T15:15:37.573Z",
       "seasonId": "GS00384044JAJP",
       "seasonTitle": "Season 3",
       "waitingNotifiedForEpisode": null,
@@ -21,7 +21,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-04T15:00:47.342Z",
+        "fetchedAt": "2026-12-04T15:15:37.573Z",
         "episodes": {
           "1": "2026-10-02T14:00:00.000Z",
           "2": "2026-10-09T14:00:00.000Z",
@@ -37,8 +37,8 @@
           "12": "2026-12-18T14:00:00.000Z"
         }
       },
-      "lastSnapshotEpisode": 9,
-      "announcementCheckedAt": "2026-12-04T12:10:38.377Z",
+      "lastSnapshotEpisode": 10,
+      "announcementCheckedAt": "2026-12-04T15:15:37.573Z",
       "announcementReadAt": "2026-10-31T12:10:44.693Z",
       "officialSiteUrl": "https://kusuriyanohitorigoto.jp/season3/",
       "malScoreAlertedAt": "2026-11-08T14:30:46.066Z"
@@ -761,7 +761,7 @@
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "b2a9f98778b8222c7459c4f83d78a902d8059926",
+      "kusuriya-no-hitorigoto-3rd-season": "c456a905c147f2ddb02f9b4a5b7a417e5d0c25e5",
       "ao-no-hako-season-2": "f70e7b2d878b91e89723c6cd930651a2e50779c0"
     },
     "onHold": {
