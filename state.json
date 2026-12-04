@@ -110,9 +110,13 @@
       "62811": {
         "alertedAt": "2026-07-30T17:20:31.143Z",
         "reason": "airing"
+      },
+      "62844": {
+        "alertedAt": "2026-12-04T19:15:36.950Z",
+        "reason": "upcoming"
       }
     },
-    "planToWatchCheckedAt": "2026-12-03T19:10:44.556Z",
+    "planToWatchCheckedAt": "2026-12-04T19:15:36.950Z",
     "planToWatch": {
       "updatedAt": "2026-12-02T19:05:39.163Z",
       "entries": [
