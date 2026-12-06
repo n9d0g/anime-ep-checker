@@ -44,20 +44,16 @@
       "malScoreAlertedAt": "2026-11-08T14:30:46.066Z"
     },
     "ao-no-hako-season-2": {
-      "lastEpisodeId": "82716338",
-      "lastEpisodeNumber": "8",
-      "lastEpisodeTitle": "January 4",
-      "lastNotifiedAt": "2026-11-29T08:25:41.117Z",
+      "lastEpisodeId": "82716339",
+      "lastEpisodeNumber": "9",
+      "lastEpisodeTitle": "Let's Keep It a Secret",
+      "lastNotifiedAt": "2026-12-06T08:25:34.614Z",
       "seasonId": "82715728",
       "seasonTitle": "Season 2",
       "waitingNotifiedForEpisode": null,
       "episodeOffset": 25,
       "malMeanScore": 8.23,
       "googleCalendarEvents": {
-        "9": {
-          "eventId": "fhtr1n7uakjsbo3k7ujklo6o70",
-          "startAt": "2026-12-06T08:30:00.000Z"
-        },
         "10": {
           "eventId": "54p8ev2bcqh3241gctvvi01nco",
           "startAt": "2026-12-13T08:30:00.000Z"
@@ -72,7 +68,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-06T05:45:35.836Z",
+        "fetchedAt": "2026-12-06T08:25:34.614Z",
         "episodes": {
           "1": "2026-10-04T07:30:00.000Z",
           "2": "2026-10-11T07:30:00.000Z",
@@ -88,10 +84,10 @@
           "12": "2026-12-27T07:30:00.000Z"
         }
       },
-      "lastSnapshotEpisode": 8,
+      "lastSnapshotEpisode": 9,
       "officialSiteUrl": "https://aonohako-anime.com/",
-      "announcementCheckedAt": "2026-12-06T05:45:35.836Z",
-      "announcementReadAt": "2026-12-06T05:45:35.836Z",
+      "announcementCheckedAt": "2026-12-06T08:25:34.614Z",
+      "announcementReadAt": "2026-12-06T08:25:34.614Z",
       "malScoreAlertedAt": "2026-12-01T08:50:44.925Z"
     }
   },
@@ -765,8 +761,8 @@
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "c456a905c147f2ddb02f9b4a5b7a417e5d0c25e5",
-      "ao-no-hako-season-2": "409a2c57921870a7fe883de37def05d2b43fbc84"
+      "kusuriya-no-hitorigoto-3rd-season": "508ebe5e31152e680358a5c69997fa3e6a9eabc7",
+      "ao-no-hako-season-2": "7c5c672330619cf16b8354959b38eb8c921c205b"
     },
     "onHold": {
       "updatedAt": "2026-10-31T06:15:14.105Z",
