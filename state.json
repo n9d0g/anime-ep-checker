@@ -68,7 +68,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-06T08:25:34.614Z",
+        "fetchedAt": "2026-12-07T09:20:37.330Z",
         "episodes": {
           "1": "2026-10-04T07:30:00.000Z",
           "2": "2026-10-11T07:30:00.000Z",
@@ -761,8 +761,8 @@
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "c456a905c147f2ddb02f9b4a5b7a417e5d0c25e5",
-      "ao-no-hako-season-2": "09dddaf601a94a06c8473507c260fccfbfe908b3"
+      "kusuriya-no-hitorigoto-3rd-season": "508ebe5e31152e680358a5c69997fa3e6a9eabc7",
+      "ao-no-hako-season-2": "5f56dba4df98ab40251b8d0208058cbdc1aeff6b"
     },
     "onHold": {
       "updatedAt": "2026-10-31T06:15:14.105Z",
@@ -2073,9 +2073,9 @@
     },
     "watchingDashboardScores": {
       "kusuriya-no-hitorigoto-3rd-season": "8.59",
-      "ao-no-hako-season-2": "8.26"
+      "ao-no-hako-season-2": "8.27"
     },
-    "returnCheckedAt": "2026-12-06T09:15:36.204Z",
+    "returnCheckedAt": "2026-12-07T09:20:37.330Z",
     "returnAnnouncements": {
       "one-piece": {
         "returnsOn": "2027-02-04",
