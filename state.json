@@ -21,7 +21,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-08T19:35:31.435Z",
+        "fetchedAt": "2026-12-09T19:40:37.015Z",
         "episodes": {
           "1": "2026-10-02T14:00:00.000Z",
           "2": "2026-10-09T14:00:00.000Z",
@@ -112,7 +112,7 @@
         "reason": "upcoming"
       }
     },
-    "planToWatchCheckedAt": "2026-12-08T19:35:31.435Z",
+    "planToWatchCheckedAt": "2026-12-09T19:40:37.015Z",
     "planToWatch": {
       "updatedAt": "2026-12-02T19:05:39.163Z",
       "entries": [
