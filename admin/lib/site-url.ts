@@ -1,4 +1,4 @@
-const DEFAULT_ADMIN_ORIGIN = 'https://anime-ep-checker.dev'
+import { ADMIN_ORIGIN } from '@shared/admin-origin'
 
 /** Canonical origin for Open Graph / link previews (Notion, Slack, etc.). */
 export function getAdminPublicOrigin(): string {
@@ -16,5 +16,5 @@ export function getAdminPublicOrigin(): string {
     }
   }
 
-  return DEFAULT_ADMIN_ORIGIN
+  return ADMIN_ORIGIN
 }

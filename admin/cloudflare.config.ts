@@ -6,7 +6,8 @@ export default defineConfig({
     entrypoint: 'vinext/server/fetch-handler',
     compatibilityDate: '2026-12-01',
     compatibilityFlags: ['nodejs_compat'],
-    domains: ['anime-ep-checker.dev'],
+    // Both until the switch to anime.njil.dev is done (ADR 0005).
+    domains: ['anime-ep-checker.dev', 'anime.njil.dev'],
     workersDev: false,
     assets: { notFoundHandling: 'none' },
     env: {

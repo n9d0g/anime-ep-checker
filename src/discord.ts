@@ -1,3 +1,4 @@
+import { ADMIN_ORIGIN } from '../shared/admin-origin.ts'
 import { formatTimingLabel } from './compare.ts'
 import { createBotMessage } from './discord-api.ts'
 import {
@@ -882,7 +883,7 @@ export async function sendAnnouncedBreakAlert({
   })
 }
 
-const ADMIN_ON_HOLD_URL = 'https://anime-ep-checker.dev/on-hold'
+const ADMIN_ON_HOLD_URL = `${ADMIN_ORIGIN}/on-hold`
 
 export async function sendReturnAnnouncementAlert({
   discord,

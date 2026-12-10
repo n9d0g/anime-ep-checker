@@ -30,7 +30,7 @@ export default function MalSetupPage() {
             </li>
             <li>
               Set redirect URI to your admin callback, e.g.{' '}
-              <code>https://anime-ep-checker.dev/api/mal/callback</code>
+              <code>https://anime.njil.dev/api/mal/callback</code>
             </li>
             <li>
               Add <code>MAL_CLIENT_ID</code>, <code>MAL_CLIENT_SECRET</code>,
