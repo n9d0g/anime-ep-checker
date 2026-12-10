@@ -2,7 +2,9 @@
 // to subscribed devices (ADR 0003). Best effort: a failure never fails the
 // check, since the Discord alert is already out.
 
-const DEFAULT_URL = 'https://anime-ep-checker.dev/api/push/drop'
+import { ADMIN_ORIGIN } from '../shared/admin-origin.ts'
+
+const DEFAULT_URL = `${ADMIN_ORIGIN}/api/push/drop`
 const TIMEOUT_MS = 20_000
 
 export interface AppBadgePushConfig {

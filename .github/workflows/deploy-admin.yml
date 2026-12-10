@@ -16,8 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_NAME: anime-ep-checker.dev
-  DEPLOY_URL: https://anime-ep-checker.dev
+  SITE_NAME: anime.njil.dev
+  DEPLOY_URL: https://anime.njil.dev
 
 jobs:
   deploy:

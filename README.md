@@ -157,7 +157,7 @@ The admin deploy ([CI, deploys and releases](#ci-deploys-and-releases)) posts su
 
 ### 3. Cloudflare admin CMS
 
-The admin app lives in [`admin/`](admin/) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) via [vinext](https://github.com/cloudflare/vinext) (`vp dev` / `vp build`). Production is served at `https://anime-ep-checker.dev` (custom domain in [`admin/cloudflare.config.ts`](admin/cloudflare.config.ts); `workers.dev` is disabled).
+The admin app lives in [`admin/`](admin/) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) via [vinext](https://github.com/cloudflare/vinext) (`vp dev` / `vp build`). Production is served at `https://anime.njil.dev` (custom domain in [`admin/cloudflare.config.ts`](admin/cloudflare.config.ts); `workers.dev` is disabled). It moved there from `https://anime-ep-checker.dev`, which is being switched to a redirect ([ADR 0005](docs/adr/0005-admin-lives-at-anime-njil-dev.md)). The address is set once, in [`shared/admin-origin.ts`](shared/admin-origin.ts).
 
 **GitHub Actions (deploy):** set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets. Pushes to `main` deploy automatically via [`.github/workflows/deploy-admin.yml`](.github/workflows/deploy-admin.yml).
 
@@ -182,7 +182,7 @@ npx wrangler secret put GITHUB_TOKEN --name anime-ep-checker-admin
 | `GITHUB_BRANCH`        | `main` (optional)                                                                                      |
 | `MAL_CLIENT_ID`        | MAL API client ID                                                                                      |
 | `MAL_CLIENT_SECRET`    | MAL API client secret                                                                                  |
-| `MAL_REDIRECT_URI`     | `https://anime-ep-checker.dev/api/mal/callback`                                                        |
+| `MAL_REDIRECT_URI`     | `https://anime.njil.dev/api/mal/callback`                                                              |
 | `MAL_REFRESH_TOKEN`    | From one-time OAuth at `/mal`                                                                          |
 | `VAPID_PUBLIC_KEY`     | App badge push key pair, public half (see [App badge](#app-badge))                                     |
 | `VAPID_PRIVATE_KEY`    | App badge push key pair, private half                                                                  |
@@ -190,7 +190,7 @@ npx wrangler secret put GITHUB_TOKEN --name anime-ep-checker-admin
 
 **After the first deploy:**
 
-1. Note your admin URL: `https://anime-ep-checker.dev`
+1. Note your admin URL: `https://anime.njil.dev`
 2. Update the MAL API client redirect URI and `MAL_REDIRECT_URI` to `…/api/mal/callback`
 3. Shut down the old Vercel project if you migrated from it
 

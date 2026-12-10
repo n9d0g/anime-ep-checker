@@ -48,7 +48,7 @@ async function newVapidKeys(): Promise<VapidKeys> {
   return {
     publicKey: base64UrlEncode(publicKey),
     privateKey: jwk.d!,
-    subject: 'https://anime-ep-checker.dev',
+    subject: 'https://anime.njil.dev',
   }
 }
 
@@ -153,7 +153,7 @@ test('the VAPID header carries a JWT the public key verifies', async () => {
   assert.deepEqual(claims, {
     aud: 'https://web.push.apple.com',
     exp: now.getTime() / 1000 + 12 * 60 * 60,
-    sub: 'https://anime-ep-checker.dev',
+    sub: 'https://anime.njil.dev',
   })
 
   const publicKey = await crypto.subtle.importKey(

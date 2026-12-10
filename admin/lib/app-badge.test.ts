@@ -15,7 +15,7 @@ import type {
   VapidKeys,
 } from './web-push'
 
-const ORIGIN = 'https://anime-ep-checker.dev'
+const ORIGIN = 'https://anime.njil.dev'
 const drop = {
   showId: 'frieren',
   showTitle: 'Frieren',
@@ -29,7 +29,7 @@ test('a drop push names the episode, opens its sheet and carries the count', () 
     notification: {
       title: 'Frieren s1e6',
       body: 'The Paper Village',
-      navigate: 'https://anime-ep-checker.dev/#show-frieren',
+      navigate: 'https://anime.njil.dev/#show-frieren',
       lang: 'en-US',
       dir: 'ltr',
       app_badge: '3',
@@ -74,7 +74,7 @@ test('MAL down leaves app_badge out, so the badge keeps its number', () => {
 test('nothing behind sends "0", which clears the badge', () => {
   const payload = JSON.parse(testPushPayload(0, ORIGIN))
   assert.equal(payload.notification.app_badge, '0')
-  assert.equal(payload.notification.navigate, 'https://anime-ep-checker.dev/')
+  assert.equal(payload.notification.navigate, 'https://anime.njil.dev/')
 })
 
 test('the test push describes the count', () => {
