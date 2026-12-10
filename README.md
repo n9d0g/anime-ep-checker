@@ -157,7 +157,12 @@ The admin deploy ([CI, deploys and releases](#ci-deploys-and-releases)) posts su
 
 ### 3. Cloudflare admin CMS
 
-The admin app lives in [`admin/`](admin/) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) via [vinext](https://github.com/cloudflare/vinext) (`vp dev` / `vp build`). Production is served at `https://anime.njil.dev` (custom domain in [`admin/cloudflare.config.ts`](admin/cloudflare.config.ts); `workers.dev` is disabled). It moved there from `https://anime-ep-checker.dev`, which is being switched to a redirect ([ADR 0005](docs/adr/0005-admin-lives-at-anime-njil-dev.md)). The address is set once, in [`shared/admin-origin.ts`](shared/admin-origin.ts).
+The admin app lives in [`admin/`](admin/) and runs on [Cloudflare Workers](https://developers.cloudflare.com/workers/) via [vinext](https://github.com/cloudflare/vinext) (`vp dev` / `vp build`). Production is served at `https://anime.njil.dev` (custom domain in [`admin/cloudflare.config.ts`](admin/cloudflare.config.ts); `workers.dev` is disabled). The address is set once, in [`shared/admin-origin.ts`](shared/admin-origin.ts).
+
+The admin used to live at `https://anime-ep-checker.dev`, which now only redirects ([ADR 0005](docs/adr/0005-admin-lives-at-anime-njil-dev.md)), so links in older Discord alerts still work. The redirect isn't in this repo. It's set by hand in the Cloudflare dashboard on the anime-ep-checker.dev zone:
+
+- **DNS:** a proxied record so requests reach Cloudflare, e.g. `AAAA @ 100::` (proxied).
+- **Rules → Redirect Rules:** match all incoming requests; dynamic target `concat("https://anime.njil.dev", http.request.uri.path)`; status 301; preserve query string.
 
 **GitHub Actions (deploy):** set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets. Pushes to `main` deploy automatically via [`.github/workflows/deploy-admin.yml`](.github/workflows/deploy-admin.yml).
 
