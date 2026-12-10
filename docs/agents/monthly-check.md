@@ -47,10 +47,11 @@ Renovate here: `github>n9d0g/baseline` (which carries the one-day `minimumReleas
 
    ```sh
    gh run list --workflow deploy-admin.yml --limit 5
-   curl -sS -o /dev/null -w '%{http_code}\n' https://anime-ep-checker.dev/
+   curl -sS -o /dev/null -w '%{http_code}\n' https://anime.njil.dev/
+   curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' 'https://anime-ep-checker.dev/on-hold?x=1'
    ```
 
-   The last deploy should be green and the site should answer (200, or a redirect to sign-in). Check that the newest `v*` tag matches `admin/package.json`'s version: `git describe --tags --abbrev=0 origin/main` vs `jq -r .version admin/package.json`.
+   The last deploy should be green and the site should answer (200, or a redirect to sign-in). The old domain should answer `301 https://anime.njil.dev/on-hold?x=1`, keeping old Discord links working (ADR 0005); if it doesn't, check the redirect rule in the README. Check that the newest `v*` tag matches `admin/package.json`'s version: `git describe --tags --abbrev=0 origin/main` vs `jq -r .version admin/package.json`.
 
 6. **Secrets only this repo has** (the shared checklist covers expiry in general): `GH_SECRETS_TOKEN` (fine-grained PAT, Disney token rotation), the cron-job.org PAT (Actions: Write), the admin Worker's `GITHUB_TOKEN` PAT, and `MAL_REFRESH_TOKEN`. Report any that expire within 45 days if their expiry is visible; you can't read their values.
 
