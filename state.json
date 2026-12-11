@@ -1,10 +1,10 @@
 {
   "shows": {
     "kusuriya-no-hitorigoto-3rd-season": {
-      "lastEpisodeId": "GE00384336JAJP",
-      "lastEpisodeNumber": "10",
-      "lastEpisodeTitle": "The Western Capital",
-      "lastNotifiedAt": "2026-12-04T15:15:37.573Z",
+      "lastEpisodeId": "GE00384337JAJP",
+      "lastEpisodeNumber": "11",
+      "lastEpisodeTitle": "The Banquet",
+      "lastNotifiedAt": "2026-12-11T15:10:39.110Z",
       "seasonId": "GS00384044JAJP",
       "seasonTitle": "Season 3",
       "waitingNotifiedForEpisode": null,
@@ -17,7 +17,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-11T15:00:46.664Z",
+        "fetchedAt": "2026-12-11T15:10:39.110Z",
         "episodes": {
           "1": "2026-10-02T14:00:00.000Z",
           "2": "2026-10-09T14:00:00.000Z",
@@ -33,8 +33,8 @@
           "12": "2026-12-18T14:00:00.000Z"
         }
       },
-      "lastSnapshotEpisode": 10,
-      "announcementCheckedAt": "2026-12-11T12:15:44.977Z",
+      "lastSnapshotEpisode": 11,
+      "announcementCheckedAt": "2026-12-11T15:10:39.110Z",
       "announcementReadAt": "2026-10-31T12:10:44.693Z",
       "officialSiteUrl": "https://kusuriyanohitorigoto.jp/season3/",
       "malScoreAlertedAt": "2026-11-08T14:30:46.066Z"
@@ -757,7 +757,7 @@
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "49522ad3bf3c369052493a57ce688d97b1440130",
+      "kusuriya-no-hitorigoto-3rd-season": "015a2c15c0f8a58b240d42ef86ff2c23d82439fa",
       "ao-no-hako-season-2": "f5d4d43b4e1451a93eb1004b48cd01c561d14f7b"
     },
     "onHold": {
