@@ -391,6 +391,14 @@ For **Add break**, the admin `GITHUB_TOKEN` PAT should include **Actions: Write*
 
 Shows your MAL plan-to-watch list from `state.meta.planToWatch`, grouped into **Airing**, **Not yet aired**, and **Aired**. Use **Refresh** to fetch the latest list from MAL and save a new snapshot to `state.json`. The checker also refreshes this snapshot during its plan-to-watch alert pass.
 
+### Link previews and icons
+
+Pasting the admin's address into Notion, Slack or Discord shows a card with the title, the description and `admin/public/icons/og.png`. These come from the generic Open Graph and Twitter tags in [`admin/app/layout.tsx`](admin/app/layout.tsx), always on `https://anime.njil.dev` (`shared/admin-origin.ts`). The card names no shows and shows no progress: nothing behind the password gets out, and every page stays `noindex`.
+
+Signed out, `/` serves the login page in place with a 200 instead of redirecting to `/login`, because Notion's previewer shows a blank link for a redirect to a login page. Other pages still redirect, and the API still answers 401. After sign-in the login page reloads `/` in full.
+
+The art in `admin/public/icons/icon-512.png` (also `icon-180.png` and `icon-192.png`) is the source for the other icons. After changing it, run `pnpm --filter ./admin icons` to write the card (`icons/og.png`, 1200×630, no text) and `admin/public/favicon.ico`, then commit both.
+
 ## Files
 
 | File                                                                           | Purpose                                                                                                       |
