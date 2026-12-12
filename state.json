@@ -64,7 +64,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-11T07:35:31.768Z",
+        "fetchedAt": "2026-12-12T06:40:38.340Z",
         "episodes": {
           "1": "2026-10-04T07:30:00.000Z",
           "2": "2026-10-11T07:30:00.000Z",
@@ -82,8 +82,8 @@
       },
       "lastSnapshotEpisode": 9,
       "officialSiteUrl": "https://aonohako-anime.com/",
-      "announcementCheckedAt": "2026-12-11T07:35:31.768Z",
-      "announcementReadAt": "2026-12-11T07:35:31.768Z",
+      "announcementCheckedAt": "2026-12-12T06:40:38.340Z",
+      "announcementReadAt": "2026-12-12T06:40:38.340Z",
       "malScoreAlertedAt": "2026-12-01T08:50:44.925Z"
     }
   },
@@ -757,8 +757,8 @@
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "015a2c15c0f8a58b240d42ef86ff2c23d82439fa",
-      "ao-no-hako-season-2": "f5d4d43b4e1451a93eb1004b48cd01c561d14f7b"
+      "kusuriya-no-hitorigoto-3rd-season": "061d7e90877c98ca8246b2c5e60f341aad27763c",
+      "ao-no-hako-season-2": "74af3ac4d8b2801ad67960864315ec2c97472350"
     },
     "onHold": {
       "updatedAt": "2026-10-31T06:15:14.105Z",
