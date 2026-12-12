@@ -1,20 +1,10 @@
 import { ADMIN_ORIGIN } from '@shared/admin-origin'
 
-/** Canonical origin for Open Graph / link previews (Notion, Slack, etc.). */
+/**
+ * The admin's address for link previews (Notion, Slack, etc.), push links and
+ * the Web Push subject. Always the constant, so a stale secret can't point
+ * them at the old domain (ADR 0005).
+ */
 export function getAdminPublicOrigin(): string {
-  const explicit = process.env.ADMIN_PUBLIC_URL?.trim()
-  if (explicit) {
-    return new URL(explicit.endsWith('/') ? explicit : `${explicit}/`).origin
-  }
-
-  const malRedirect = process.env.MAL_REDIRECT_URI?.trim()
-  if (malRedirect) {
-    try {
-      return new URL(malRedirect).origin
-    } catch {
-      // ignore invalid MAL_REDIRECT_URI
-    }
-  }
-
   return ADMIN_ORIGIN
 }

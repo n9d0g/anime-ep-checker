@@ -41,8 +41,13 @@ export async function proxy(request: NextRequest) {
         NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
       )
     }
+    // Signed out, the home page is the login page, served in place: link
+    // previewers (Notion) show nothing for a redirect to a login page.
+    const toLogin = new URL('/login', request.url)
     return withAdminHeaders(
-      NextResponse.redirect(new URL('/login', request.url))
+      pathname === '/'
+        ? NextResponse.rewrite(toLogin)
+        : NextResponse.redirect(toLogin)
     )
   }
 

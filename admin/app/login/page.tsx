@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { apiFetch } from '@/lib/api-fetch'
 import { Field } from '@/components/ui/field'
 import { Button } from '@/components/ui/button'
@@ -10,7 +9,6 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
 export default function LoginPage() {
-  const router = useRouter()
   const [password, setPassword] = useState('')
   const [status, setStatus] = useState('')
   const [loading, setLoading] = useState(false)
@@ -27,8 +25,9 @@ export default function LoginPage() {
         errorMessage: 'Login failed',
       })
 
-      router.push('/')
-      router.refresh()
+      // A full load: signed out, / already serves this page, so the URL
+      // may not change.
+      window.location.assign('/')
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Login failed')
     } finally {
