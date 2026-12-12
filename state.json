@@ -17,7 +17,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-11T15:10:39.110Z",
+        "fetchedAt": "2026-12-12T19:55:34.495Z",
         "episodes": {
           "1": "2026-10-02T14:00:00.000Z",
           "2": "2026-10-09T14:00:00.000Z",
@@ -48,7 +48,7 @@
       "seasonTitle": "Season 2",
       "waitingNotifiedForEpisode": null,
       "episodeOffset": 25,
-      "malMeanScore": 8.23,
+      "malMeanScore": 8.29,
       "googleCalendarEvents": {
         "10": {
           "eventId": "54p8ev2bcqh3241gctvvi01nco",
@@ -84,7 +84,7 @@
       "officialSiteUrl": "https://aonohako-anime.com/",
       "announcementCheckedAt": "2026-12-12T06:40:38.340Z",
       "announcementReadAt": "2026-12-12T06:40:38.340Z",
-      "malScoreAlertedAt": "2026-12-01T08:50:44.925Z"
+      "malScoreAlertedAt": "2026-12-12T19:55:34.495Z"
     }
   },
   "meta": {
@@ -108,7 +108,7 @@
         "reason": "upcoming"
       }
     },
-    "planToWatchCheckedAt": "2026-12-11T19:50:41.609Z",
+    "planToWatchCheckedAt": "2026-12-12T19:55:34.495Z",
     "planToWatch": {
       "updatedAt": "2026-12-10T19:45:34.896Z",
       "entries": [
