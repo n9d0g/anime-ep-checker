@@ -40,20 +40,16 @@
       "malScoreAlertedAt": "2026-11-08T14:30:46.066Z"
     },
     "ao-no-hako-season-2": {
-      "lastEpisodeId": "82716339",
-      "lastEpisodeNumber": "9",
-      "lastEpisodeTitle": "Let's Keep It a Secret",
-      "lastNotifiedAt": "2026-12-06T08:25:34.614Z",
+      "lastEpisodeId": "82716340",
+      "lastEpisodeNumber": "10",
+      "lastEpisodeTitle": "Just the Two of Us",
+      "lastNotifiedAt": "2026-12-13T08:25:29.516Z",
       "seasonId": "82715728",
       "seasonTitle": "Season 2",
       "waitingNotifiedForEpisode": null,
       "episodeOffset": 25,
       "malMeanScore": 8.29,
       "googleCalendarEvents": {
-        "10": {
-          "eventId": "54p8ev2bcqh3241gctvvi01nco",
-          "startAt": "2026-12-13T08:30:00.000Z"
-        },
         "11": {
           "eventId": "i95ngqnprhttmfhq4kcbk9es14",
           "startAt": "2026-12-20T08:30:00.000Z"
@@ -64,7 +60,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-13T05:45:37.651Z",
+        "fetchedAt": "2026-12-13T08:25:29.516Z",
         "episodes": {
           "1": "2026-10-04T07:30:00.000Z",
           "2": "2026-10-11T07:30:00.000Z",
@@ -80,10 +76,10 @@
           "12": "2026-12-27T07:30:00.000Z"
         }
       },
-      "lastSnapshotEpisode": 9,
+      "lastSnapshotEpisode": 10,
       "officialSiteUrl": "https://aonohako-anime.com/",
-      "announcementCheckedAt": "2026-12-13T05:45:37.651Z",
-      "announcementReadAt": "2026-12-13T05:45:37.651Z",
+      "announcementCheckedAt": "2026-12-13T08:25:29.516Z",
+      "announcementReadAt": "2026-12-13T08:25:29.516Z",
       "malScoreAlertedAt": "2026-12-12T19:55:34.495Z"
     }
   },
@@ -758,7 +754,7 @@
     },
     "watchingDashboardHashes": {
       "kusuriya-no-hitorigoto-3rd-season": "061d7e90877c98ca8246b2c5e60f341aad27763c",
-      "ao-no-hako-season-2": "6314b3dd3235274540e2fc33f48a626110fc01dc"
+      "ao-no-hako-season-2": "79898c3191ab1f478929dbcb595df1d623bd2c8c"
     },
     "onHold": {
       "updatedAt": "2026-10-31T06:15:14.105Z",
