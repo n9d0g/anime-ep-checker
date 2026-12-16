@@ -5,6 +5,10 @@ catalog:
   vite-plus: 1.8.0
 overrides:
   vite@*: 'catalog:'
+  # Security fixes upstream packages pin past: Cloudflare's tooling (ws) and
+  # satori (fflate). Drop each once its parent moves on.
+  ws@>=8.0.0 <8.23.0: ^8.23.1
+  fflate@<0.7.5: ~0.7.5
 peerDependencyRules:
   allowAny:
     - vite

@@ -8,3 +8,4 @@ admin/.next
 admin/node_modules
 *.tsbuildinfo
 pnpm-debug.log
+.wrangler

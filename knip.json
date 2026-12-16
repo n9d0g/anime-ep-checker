@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": ["vite"],
+  "workspaces": {
+    ".": {},
+    "admin": {
+      "entry": ["cloudflare.config.ts"],
+      "ignoreIssues": { "components/ui/**": ["exports", "types"] }
+    }
+  }
+}
