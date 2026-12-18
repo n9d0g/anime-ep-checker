@@ -9,7 +9,7 @@
       "seasonTitle": "Season 3",
       "waitingNotifiedForEpisode": null,
       "episodeOffset": 48,
-      "malMeanScore": 8.61,
+      "malMeanScore": 8.53,
       "googleCalendarEvents": null,
       "airingSchedule": {
         "fetchedAt": "2026-12-18T15:10:55.889Z",
@@ -32,7 +32,7 @@
       "announcementCheckedAt": "2026-12-18T12:15:54.261Z",
       "announcementReadAt": "2026-10-31T12:10:44.693Z",
       "officialSiteUrl": "https://kusuriyanohitorigoto.jp/season3/",
-      "malScoreAlertedAt": "2026-11-08T14:30:46.066Z"
+      "malScoreAlertedAt": "2026-12-18T20:26:02.286Z"
     },
     "ao-no-hako-season-2": {
       "lastEpisodeId": "82716340",
@@ -99,9 +99,9 @@
         "reason": "upcoming"
       }
     },
-    "planToWatchCheckedAt": "2026-12-17T20:20:44.019Z",
+    "planToWatchCheckedAt": "2026-12-18T20:26:02.286Z",
     "planToWatch": {
-      "updatedAt": "2026-12-14T20:05:39.625Z",
+      "updatedAt": "2026-12-18T20:26:02.286Z",
       "entries": [
         {
           "malId": 63794,
@@ -149,7 +149,7 @@
             "dayOfWeek": "thursday",
             "startTime": "01:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/11/11636l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/11/11636l.webp",
           "numEpisodes": 26
         },
         {
@@ -190,7 +190,7 @@
             "dayOfWeek": "friday",
             "startTime": "00:55"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/10/77957l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/10/77957l.webp",
           "numEpisodes": 12
         },
         {
@@ -417,7 +417,7 @@
           "status": "finished_airing",
           "startDate": "2022-03-10",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1862/121020l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1862/121020l.jpg",
           "numEpisodes": 10
         },
         {
@@ -425,8 +425,11 @@
           "title": "Kusuriya no Hitorigoto 3rd Season Part 2",
           "titleEnglish": "The Apothecary Diaries Season 3 Part 2",
           "status": "not_yet_aired",
-          "startDate": "2027-04",
-          "broadcast": null,
+          "startDate": "2027-04-02",
+          "broadcast": {
+            "dayOfWeek": "friday",
+            "startTime": "23:00"
+          },
           "coverUrl": "https://cdn.myanimelist.net/images/anime/1667/152812l.jpg",
           "numEpisodes": 12
         },
@@ -470,7 +473,7 @@
             "dayOfWeek": "sunday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1346/160994l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1442/162165l.jpg",
           "numEpisodes": null
         },
         {
@@ -513,7 +516,7 @@
             "dayOfWeek": "thursday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1953/161238l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1953/161238l.webp",
           "numEpisodes": null
         },
         {
@@ -526,7 +529,7 @@
             "dayOfWeek": "monday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1415/102477l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1415/102477l.jpg",
           "numEpisodes": 13
         },
         {
@@ -546,7 +549,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1357/161172l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1357/161172l.webp",
           "numEpisodes": null
         },
         {
@@ -582,7 +585,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-10",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1619/156313l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1619/156313l.webp",
           "numEpisodes": null
         },
         {
@@ -626,7 +629,7 @@
             "dayOfWeek": "saturday",
             "startTime": "23:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1098/158891l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1098/158891l.jpg",
           "numEpisodes": 12
         },
         {
@@ -676,7 +679,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1928/158795l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1928/158795l.jpg",
           "numEpisodes": null
         },
         {
@@ -712,7 +715,7 @@
           "status": "finished_airing",
           "startDate": "2020-09-18",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1825/110716l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1825/110716l.webp",
           "numEpisodes": 1
         },
         {
@@ -725,7 +728,7 @@
             "dayOfWeek": "friday",
             "startTime": "00:55"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1864/93518l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1864/93518l.webp",
           "numEpisodes": 11
         },
         {
@@ -735,7 +738,7 @@
           "status": "finished_airing",
           "startDate": "2019-02-08",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1249/117182l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1249/117182l.webp",
           "numEpisodes": 1
         },
         {
@@ -745,7 +748,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1936/161304l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1936/161304l.webp",
           "numEpisodes": null
         }
       ]
