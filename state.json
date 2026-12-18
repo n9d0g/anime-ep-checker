@@ -1,10 +1,10 @@
 {
   "shows": {
     "kusuriya-no-hitorigoto-3rd-season": {
-      "lastEpisodeId": "GE00384337JAJP",
-      "lastEpisodeNumber": "11",
-      "lastEpisodeTitle": "The Banquet",
-      "lastNotifiedAt": "2026-12-11T15:10:39.110Z",
+      "lastEpisodeId": "GE00384338JAJP",
+      "lastEpisodeNumber": "12",
+      "lastEpisodeTitle": "The Imperial Brother and the Princess of La",
+      "lastNotifiedAt": "2026-12-18T15:10:55.889Z",
       "seasonId": "GS00384044JAJP",
       "seasonTitle": "Season 3",
       "waitingNotifiedForEpisode": null,
@@ -12,7 +12,7 @@
       "malMeanScore": 8.61,
       "googleCalendarEvents": null,
       "airingSchedule": {
-        "fetchedAt": "2026-12-18T15:01:02.380Z",
+        "fetchedAt": "2026-12-18T15:10:55.889Z",
         "episodes": {
           "1": "2026-10-02T14:00:00.000Z",
           "2": "2026-10-09T14:00:00.000Z",
@@ -28,7 +28,7 @@
           "12": "2026-12-18T14:00:00.000Z"
         }
       },
-      "lastSnapshotEpisode": 11,
+      "lastSnapshotEpisode": 12,
       "announcementCheckedAt": "2026-12-18T12:15:54.261Z",
       "announcementReadAt": "2026-10-31T12:10:44.693Z",
       "officialSiteUrl": "https://kusuriyanohitorigoto.jp/season3/",
@@ -751,7 +751,7 @@
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "97cd30c44017d4bf3e1d989597c0da1546fd9934",
+      "kusuriya-no-hitorigoto-3rd-season": "a560ade23319903d2b60c817a9d41bdf1245bdb1",
       "ao-no-hako-season-2": "30f3be65290405d75da822920c069ba668ab2772"
     },
     "onHold": {
