@@ -139,7 +139,7 @@ Discord is **outbound only** (checker posts alerts and updates `#watching`). You
 | `GH_SECRETS_TOKEN`            | Fine-grained PAT with **Secrets: Read and write** on this repo (auto-updates `DISNEY_REFRESH_TOKEN` when Disney rotates it) |
 | `GOOGLE_SERVICE_ACCOUNT_JSON` | Full JSON key for a Google service account with Calendar access (see [Google Calendar sync](#google-calendar-sync))         |
 | `GOOGLE_CALENDAR_ID`          | Calendar ID for your Anime Drops calendar                                                                                   |
-| `DISCORD_DEPLOY_WEBHOOK_URL`  | Webhook for a separate **deploy** Discord channel                                                                           |
+| `DISCORD_DEPLOY_WEBHOOK_URL`  | Webhook for a separate **deploy** Discord channel; also gets GitHub outage posts (§2b)                                      |
 | `REDDIT_CLIENT_ID`            | Reddit “script” app client ID (user post alerts; see [Reddit user post alerts](#reddit-user-post-alerts))                   |
 | `REDDIT_CLIENT_SECRET`        | Reddit app secret                                                                                                           |
 | `PUSH_TRIGGER_SECRET`         | Same value as the admin Worker's `PUSH_TRIGGER_SECRET`; lets drops update the App badge (see [App badge](#app-badge))       |
@@ -154,6 +154,8 @@ The admin deploy ([CI, deploys and releases](#ci-deploys-and-releases)) posts su
 2. Add it as GitHub secret `DISCORD_DEPLOY_WEBHOOK_URL`.
 3. Add Cloudflare deploy secrets: `CLOUDFLARE_API_TOKEN` (Workers edit) and `CLOUDFLARE_ACCOUNT_ID`.
    Success messages include the version, branch, commit and a link to the admin. Failure messages name the step that failed and link to the run.
+
+The checker posts to the same channel when GitHub is down. If a run's gate can't check out the repo (the runner couldn't reach github.com), it posts once that episode checks are paused, with a link to [GitHub status](https://www.githubstatus.com). The first run that gets through posts once that they've resumed. Each run decides from the previous run's checkout step. If the GitHub API doesn't answer either, it posts the outage anyway and stays quiet about the recovery, so a long outage can repeat the paused message.
 
 ### 3. Cloudflare admin CMS
 
