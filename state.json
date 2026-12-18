@@ -10,14 +10,9 @@
       "waitingNotifiedForEpisode": null,
       "episodeOffset": 48,
       "malMeanScore": 8.61,
-      "googleCalendarEvents": {
-        "12": {
-          "eventId": "5jrh2n999hl1q0hfvocpktubkk",
-          "startAt": "2026-12-18T15:00:00.000Z"
-        }
-      },
+      "googleCalendarEvents": null,
       "airingSchedule": {
-        "fetchedAt": "2026-12-18T14:55:48.728Z",
+        "fetchedAt": "2026-12-18T15:01:02.380Z",
         "episodes": {
           "1": "2026-10-02T14:00:00.000Z",
           "2": "2026-10-09T14:00:00.000Z",
