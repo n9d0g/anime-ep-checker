@@ -21,6 +21,10 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # The outage report reads the previous run's steps.
+      actions: read
     outputs:
       should_check: ${{ steps.gate.outputs.should_check }}
       reddit_check: ${{ steps.gate.outputs.reddit_check }}
@@ -28,6 +32,7 @@ jobs:
       # Only the gate's inputs and the plain-Node modules it imports; no
       # package install (ADR 0002).
       - name: Checkout gate files
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Branch tip, like the check job: state.json from the last cron push.
@@ -53,6 +58,82 @@ jobs:
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         run: node src/should-run.ts
+
+      # A failed checkout means the runner couldn't reach github.com (a GitHub
+      # outage), not a bug here. Post once when that starts and once when a
+      # run gets through again, judged by the previous run's checkout step.
+      # Inline because the repo's files aren't here when the checkout failed.
+      # continue-on-error: a Discord or API hiccup must not fail the gate and
+      # skip the check.
+      - name: Report GitHub outage or recovery
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_DEPLOY_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
+          UNREACHABLE: ${{ steps.checkout.outcome == 'failure' }}
+          # Must match the checkout step's name above.
+          CHECKOUT_STEP: Checkout gate files
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "DISCORD_DEPLOY_WEBHOOK_URL is not set, skipping."
+            exit 0
+          fi
+
+          # Prints true if the previous finished run couldn't reach GitHub,
+          # false if it could, nothing if the API didn't answer. Runs are one
+          # at a time (concurrency group), and this one isn't finished yet.
+          previous_was_outage() {
+            local prev id conclusion failed
+            prev=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/check-episodes.yml/runs?status=completed&per_page=1" \
+              --jq '.workflow_runs[0] | "\(.id) \(.conclusion)"') || return 0
+            read -r id conclusion <<< "$prev"
+            if [ "$conclusion" != "failure" ]; then
+              echo false
+              return 0
+            fi
+            failed=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs" \
+              --jq "[.jobs[] | select(.name == \"gate\") | .steps[] | select(.name == env.CHECKOUT_STEP and .conclusion == \"failure\")] | length") || return 0
+            if [ "$failed" -gt 0 ]; then echo true; else echo false; fi
+          }
+
+          previous=$(previous_was_outage)
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+          if [ "$UNREACHABLE" = "true" ]; then
+            # Unknown counts as new: better a repeat post than a missed outage.
+            if [ "$previous" = "true" ]; then
+              echo "Outage already reported."
+              exit 0
+            fi
+            TITLE="⚠️ GitHub is down: episode checks paused"
+            DESCRIPTION="The checker couldn't reach github.com, so this run checked nothing. It tries again every 5 minutes and posts here when it gets through."
+            COLOR=16705372
+          else
+            # Unknown counts as no outage: never announce a recovery we can't confirm.
+            if [ "$previous" != "true" ]; then
+              exit 0
+            fi
+            TITLE="✅ GitHub is back: episode checks resumed"
+            DESCRIPTION="The checker reached github.com again. Any episodes that dropped during the outage are caught on this run."
+            COLOR=5763719
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg title "$TITLE" --arg description "$DESCRIPTION" --argjson color "$COLOR" \
+            --arg run_url "$RUN_URL" --arg timestamp "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" \
+            '{
+              allowed_mentions: {parse: []},
+              embeds: [{title: $title, url: "https://www.githubstatus.com", description: $description, color: $color, timestamp: $timestamp}],
+              components: [{type: 1, components: [
+                {type: 2, style: 5, label: "🟢 GitHub status", url: "https://www.githubstatus.com"},
+                {type: 2, style: 5, label: "📋 Workflow run", url: $run_url}
+              ]}]
+            }')
+
+          # with_components lets a plain webhook send link buttons
+          curl -fsS --retry 3 -H "Content-Type: application/json" -X POST -d "$PAYLOAD" \
+            "${DISCORD_WEBHOOK_URL}?with_components=true"
 
   check:
     needs: gate
