@@ -35,27 +35,23 @@
       "malScoreAlertedAt": "2026-12-19T20:30:54.941Z"
     },
     "ao-no-hako-season-2": {
-      "lastEpisodeId": "82716340",
-      "lastEpisodeNumber": "10",
-      "lastEpisodeTitle": "Just the Two of Us",
-      "lastNotifiedAt": "2026-12-13T08:25:29.516Z",
+      "lastEpisodeId": "82716341",
+      "lastEpisodeNumber": "11",
+      "lastEpisodeTitle": "As Time Goes By",
+      "lastNotifiedAt": "2026-12-20T08:25:52.854Z",
       "seasonId": "82715728",
       "seasonTitle": "Season 2",
       "waitingNotifiedForEpisode": null,
       "episodeOffset": 25,
       "malMeanScore": 8.29,
       "googleCalendarEvents": {
-        "11": {
-          "eventId": "i95ngqnprhttmfhq4kcbk9es14",
-          "startAt": "2026-12-20T08:30:00.000Z"
-        },
         "12": {
           "eventId": "s1so7ebf6f4g8r9ql7ni003scc",
           "startAt": "2026-12-27T08:30:00.000Z"
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-19T10:20:48.477Z",
+        "fetchedAt": "2026-12-20T08:25:52.854Z",
         "episodes": {
           "1": "2026-10-04T07:30:00.000Z",
           "2": "2026-10-11T07:30:00.000Z",
@@ -71,10 +67,10 @@
           "12": "2026-12-27T07:30:00.000Z"
         }
       },
-      "lastSnapshotEpisode": 10,
+      "lastSnapshotEpisode": 11,
       "officialSiteUrl": "https://aonohako-anime.com/",
-      "announcementCheckedAt": "2026-12-20T05:41:19.529Z",
-      "announcementReadAt": "2026-12-20T05:41:19.529Z",
+      "announcementCheckedAt": "2026-12-20T08:25:52.854Z",
+      "announcementReadAt": "2026-12-20T08:25:52.854Z",
       "malScoreAlertedAt": "2026-12-12T19:55:34.495Z"
     }
   },
@@ -754,8 +750,8 @@
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "a560ade23319903d2b60c817a9d41bdf1245bdb1",
-      "ao-no-hako-season-2": "13cafca87cd87a29022079dc561fdcc2f39b8bd9"
+      "kusuriya-no-hitorigoto-3rd-season": "c59e199282fe03b02ecf9beca5c7b6881e250c95",
+      "ao-no-hako-season-2": "bd4fcc05389db1c643526a9540110187b5bf843f"
     },
     "onHold": {
       "updatedAt": "2026-10-31T06:15:14.105Z",
@@ -2068,7 +2064,7 @@
       ]
     },
     "watchingDashboardScores": {
-      "kusuriya-no-hitorigoto-3rd-season": "8.47",
+      "kusuriya-no-hitorigoto-3rd-season": "8.46",
       "ao-no-hako-season-2": "8.29"
     },
     "returnCheckedAt": "2026-12-19T10:20:48.477Z",
