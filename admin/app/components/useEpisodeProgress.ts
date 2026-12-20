@@ -260,21 +260,23 @@ export function useEpisodeProgress({
     setHoldingShowId(show.id)
 
     try {
-      const data = await apiFetch<{ cleanupTriggered?: boolean }>(
-        '/api/mal/on-hold',
-        {
-          method: 'POST',
-          json: { malId, showId: show.id },
-          errorMessage: 'Failed to put show on hold',
-        }
-      )
+      const data = await apiFetch<{
+        changed?: boolean
+        cleanupTriggered?: boolean
+      }>('/api/mal/on-hold', {
+        method: 'POST',
+        json: { malId, showId: show.id },
+        errorMessage: 'Failed to put show on hold',
+      })
 
       removeShow(show.id)
 
       toast.success(
-        data.cleanupTriggered
-          ? 'On hold on MAL. Discord and calendar cleanup will run shortly.'
-          : 'On hold on MAL and removed from Watching.'
+        data.changed === false
+          ? 'Already on hold.'
+          : data.cleanupTriggered
+            ? 'On hold on MAL. Discord and calendar cleanup will run shortly.'
+            : 'On hold on MAL and removed from Watching.'
       )
     } catch (error) {
       toast.error(apiErrorMessage(error, 'Failed to put show on hold'))

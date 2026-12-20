@@ -140,12 +140,12 @@ export async function getStateFile() {
   return data
 }
 
-interface RepoFiles {
+export interface RepoFiles {
   'shows.json': ShowsFile
   'state.json': StateFile
 }
 
-type RepoPath = keyof RepoFiles
+export type RepoPath = keyof RepoFiles
 
 const MISSING_FILE_DEFAULTS: Partial<RepoFiles> = {
   'state.json': { shows: {} },
@@ -169,7 +169,24 @@ async function readRepoFileAtRef<P extends RepoPath>(
 }
 
 /** Blob SHA of each file: changes whenever the file's content changes. */
-type RepoFileVersions<P extends RepoPath> = Record<P, string | null>
+export type RepoFileVersions<P extends RepoPath> = Record<P, string | null>
+
+/** Typed copies of repo files at the branch head, missing ones as their defaults. */
+export async function readRepoFiles<P extends RepoPath>(
+  paths: P[]
+): Promise<{ files: Pick<RepoFiles, P>; versions: RepoFileVersions<P> }> {
+  const { branch } = getConfig()
+  const files = {} as Pick<RepoFiles, P>
+  const versions = {} as RepoFileVersions<P>
+  await Promise.all(
+    paths.map(async (path) => {
+      const file = await readRepoFileAtRef(path, branch)
+      files[path] = file.content
+      versions[path] = file.version
+    })
+  )
+  return { files, versions }
+}
 
 const UPDATE_ATTEMPTS = 3
 

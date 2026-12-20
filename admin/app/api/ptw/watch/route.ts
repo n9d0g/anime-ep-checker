@@ -1,33 +1,21 @@
 import { NextResponse } from 'next/server'
+import { parseMalId, withErrorResponse } from '@/lib/api-route'
 import {
-  attempt,
-  parseMalId,
-  tryDispatchCheckWorkflow,
-  withErrorResponse,
-} from '@/lib/api-route'
-import { updateRepoFiles } from '@/lib/github'
-import { setMalWatchingStatus } from '@/lib/mal'
-import { normalizeShow } from '@/lib/normalize-show'
-import { uniqueShowId } from '@/lib/ptw-watch'
-import type { Show } from '@shared/types'
-import type { ShowFormValues } from '@/lib/types'
+  moveErrorStatus,
+  startWatching,
+  type StartWatchingInput,
+} from '@/lib/moves'
 
 export const dynamic = 'force-dynamic'
 
-interface PtwWatchBody {
+type StartWatchingBody = Partial<Omit<StartWatchingInput, 'malId'>> & {
   malId?: number
-  title?: string
-  titleEnglish?: string
-  provider?: ShowFormValues['provider']
-  crunchyrollUrl?: string
-  netflixUrl?: string
-  disneyUrl?: string
-  schedule?: ShowFormValues['schedule']
 }
 
+// Start watching: Plan to watch → Watching (lib/moves.ts).
 export async function POST(request: Request) {
-  return withErrorResponse({ status: 400 }, async () => {
-    const body = (await request.json()) as PtwWatchBody
+  return withErrorResponse({ status: moveErrorStatus }, async () => {
+    const body = (await request.json()) as StartWatchingBody
     const malId = parseMalId(Number(body.malId))
     const title = body.title?.trim() ?? ''
 
@@ -39,66 +27,23 @@ export async function POST(request: Request) {
       throw new Error('provider and schedule are required')
     }
 
-    const { provider, schedule } = body
-    let show: Show | undefined
-    await updateRepoFiles(
-      ['shows.json', 'state.json'],
-      ({ 'shows.json': showsFile, 'state.json': state }) => {
-        const shows = showsFile.shows ?? []
-        if (shows.some((entry) => entry.malId === malId)) {
-          throw new Error('This show is already on the watching list')
-        }
-
-        const existingIds = new Set(shows.map((entry) => entry.id))
-        show = normalizeShow({
-          id: uniqueShowId(title, malId, existingIds),
-          title,
-          titleEnglish: body.titleEnglish?.trim() || undefined,
-          provider,
-          crunchyrollUrl: body.crunchyrollUrl ?? '',
-          seriesId: '',
-          netflixUrl: body.netflixUrl ?? '',
-          netflixId: '',
-          disneyUrl: body.disneyUrl ?? '',
-          disneyId: '',
-          malId: String(malId),
-          redditSearchTitle: '',
-          officialNewsUrl: '',
-          schedule,
-        })
-
-        if (state.meta?.planToWatch?.entries) {
-          state.meta.planToWatch = {
-            ...state.meta.planToWatch,
-            entries: state.meta.planToWatch.entries.filter(
-              (entry) => entry.malId !== malId
-            ),
-          }
-        }
-        if (state.meta?.planToWatchAlerts) {
-          delete state.meta.planToWatchAlerts[String(malId)]
-        }
-
-        return {
-          'shows.json': { ...showsFile, shows: [...shows, show] },
-          'state.json': state,
-        }
-      },
-      `chore: move ${title} from plan-to-watch to watching`
-    )
-
-    const malUpdated = await attempt(
-      () => setMalWatchingStatus(malId),
-      'Failed to mark MAL status watching:'
-    )
-
-    const workflowTriggered = await tryDispatchCheckWorkflow(true)
+    const result = await startWatching({
+      malId,
+      title,
+      titleEnglish: body.titleEnglish,
+      provider: body.provider,
+      crunchyrollUrl: body.crunchyrollUrl,
+      netflixUrl: body.netflixUrl,
+      disneyUrl: body.disneyUrl,
+      schedule: body.schedule,
+    })
 
     return NextResponse.json({
       ok: true,
-      show,
-      malUpdated,
-      workflowTriggered,
+      show: result.show,
+      changed: result.changed,
+      alreadyWatching: result.alreadyWatching,
+      workflowTriggered: result.workflowTriggered,
     })
   })
 }
