@@ -3,13 +3,13 @@ import type { PlanToWatchSnapshotEntry } from '@shared/types'
 import type { ShowFormValues } from './types'
 
 /**
- * Moves a Plan to watch show to Watching: adds it to shows.json and marks it
- * watching on MAL. Shared by the Plan to watch page and the Watching inbox.
+ * Start watching: moves a Plan to watch show to Watching, marking it watching
+ * on MAL first. Shared by the Plan to watch page and the Watching inbox.
  */
 export async function requestMoveToWatching(
   entry: PlanToWatchSnapshotEntry,
   values: ShowFormValues
-): Promise<{ malUpdated?: boolean; workflowTriggered?: boolean }> {
+): Promise<MoveToWatchingResult> {
   return apiFetch('/api/ptw/watch', {
     method: 'POST',
     json: {
@@ -26,13 +26,16 @@ export async function requestMoveToWatching(
   })
 }
 
-/** The toast after a move, by what the server managed to do. */
-export function moveToWatchingMessage(result: {
-  malUpdated?: boolean
+/** What a move into Watching (Start watching or Restore) reports. */
+export interface MoveToWatchingResult {
+  alreadyWatching?: boolean
   workflowTriggered?: boolean
-}): string {
-  if (!result.malUpdated) {
-    return 'Added to watching. MAL status could not be updated — mark it watching there if needed.'
+}
+
+/** The toast after a move into Watching, by what the server did. */
+export function moveToWatchingMessage(result: MoveToWatchingResult): string {
+  if (result.alreadyWatching) {
+    return 'Already in Watching.'
   }
   return result.workflowTriggered
     ? 'Moved to watching. The dashboard will refresh shortly.'

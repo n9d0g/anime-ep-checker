@@ -34,6 +34,24 @@ _Avoid_: Completed, finished
 The day you began watching a show: the day its first episode was logged as watched on MyAnimeList. Unrelated to its premiere date.
 _Avoid_: Start date
 
+**Move**:
+Taking a show from one list to another, with MyAnimeList kept in step. One of: put on hold, restore, start watching, finish.
+_Avoid_: Transition, list change
+
+**Put on hold**:
+The move from Watching to On hold.
+
+**Restore**:
+The move from On hold back to Watching.
+_Avoid_: Resume, unpause
+
+**Start watching**:
+The move from Plan to watch to Watching.
+
+**Finish**:
+The move from Watching to Watched, with a score.
+_Avoid_: Complete (except as MyAnimeList's own status name)
+
 ### Schedule
 
 **Drop**:

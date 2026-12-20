@@ -12,6 +12,8 @@ export class FakeGitHub {
   /** Runs just before a ref update is applied, e.g. to land a concurrent commit. */
   beforeRefUpdate: (() => void) | null = null
   failCommitCreate = false
+  /** Inputs of each check workflow dispatch, oldest first. */
+  dispatches: Record<string, string>[] = []
   private nextId = 0
 
   constructor(files: Record<string, unknown>) {
@@ -106,6 +108,14 @@ export class FakeGitHub {
         body.message
       )
       return json({ sha }, 201)
+    }
+
+    if (
+      method === 'POST' &&
+      path === '/actions/workflows/check-episodes.yml/dispatches'
+    ) {
+      this.dispatches.push(body.inputs)
+      return new Response(null, { status: 204 })
     }
 
     if (method === 'PATCH' && path === '/git/refs/heads/main') {

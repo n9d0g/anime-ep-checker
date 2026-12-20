@@ -15,6 +15,10 @@ import { useAniListMedia } from '@/app/components/useAniListMedia'
 import { apiErrorMessage, apiFetch } from '@/lib/api-fetch'
 import { formatReturn } from '@/lib/awaiting-return'
 import { cacheKeys, withoutOnHoldEntry } from '@/lib/client-cache'
+import {
+  moveToWatchingMessage,
+  type MoveToWatchingResult,
+} from '@/lib/ptw-move'
 import { searchIndex } from '@/lib/search-index-store'
 import type {
   OnHoldSnapshot,
@@ -311,10 +315,7 @@ export default function OnHoldPage() {
     setRestoringId(showId)
 
     try {
-      const data = await apiFetch<{
-        malUpdated?: boolean
-        workflowTriggered?: boolean
-      }>('/api/on-hold', {
+      const data = await apiFetch<MoveToWatchingResult>('/api/on-hold', {
         method: 'POST',
         json: { showId },
         errorMessage: 'Failed to restore to watching',
@@ -323,15 +324,7 @@ export default function OnHoldPage() {
       onHold.update((current) => withoutOnHoldEntry(current, showId))
       searchIndex.invalidate()
 
-      if (data.malUpdated === false) {
-        toast.success(
-          'Added to watching. MAL status could not be updated — mark it watching there if needed.'
-        )
-      } else if (data.workflowTriggered) {
-        toast.success('Moved to watching. The dashboard will refresh shortly.')
-      } else {
-        toast.success('Moved to watching.')
-      }
+      toast.success(moveToWatchingMessage(data))
     } catch (error) {
       toast.error(apiErrorMessage(error, 'Failed to restore to watching'))
     } finally {

@@ -1,13 +1,9 @@
 import { NextResponse } from 'next/server'
-import {
-  attempt,
-  tryDispatchCheckWorkflow,
-  withErrorResponse,
-} from '@/lib/api-route'
+import { tryDispatchCheckWorkflow, withErrorResponse } from '@/lib/api-route'
 import { setAwaitingReturn } from '@/lib/awaiting-return'
 import { getStateFile, updateRepoFiles } from '@/lib/github'
-import { setMalWatchingStatus } from '@/lib/mal'
-import type { OnHoldSnapshotEntry, Show, StateFile } from '@shared/types'
+import { moveErrorStatus, restore } from '@/lib/moves'
+import type { OnHoldSnapshotEntry, StateFile } from '@shared/types'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,63 +22,23 @@ interface RestoreBody {
   showId?: string
 }
 
+// Restore: On hold → Watching (lib/moves.ts).
 export async function POST(request: Request) {
-  return withErrorResponse({ status: 400 }, async () => {
+  return withErrorResponse({ status: moveErrorStatus }, async () => {
     const body = (await request.json()) as RestoreBody
     const showId = body.showId?.trim()
     if (!showId) {
       throw new Error('showId is required')
     }
 
-    let show: Show | undefined
-    await updateRepoFiles(
-      ['shows.json', 'state.json'],
-      ({ 'shows.json': showsFile, 'state.json': state }) => {
-        const entries = state.meta?.onHold?.entries ?? []
-        show = entries.find((item) => item.show.id === showId)?.show
-        if (!show) {
-          throw new Error(`On-hold entry not found: ${showId}`)
-        }
-        if (!show.malId || show.malId < 1) {
-          throw new Error('Show must have a MAL ID to restore to watching')
-        }
-
-        const restored = show
-        const shows = showsFile.shows ?? []
-        const alreadyTracked = shows.some(
-          (item) => item.id === showId || item.malId === restored.malId
-        )
-
-        state.meta = {
-          ...state.meta,
-          onHold: {
-            updatedAt: new Date().toISOString(),
-            entries: entries.filter((item) => item.show.id !== showId),
-          },
-        }
-
-        return {
-          'shows.json': alreadyTracked
-            ? showsFile
-            : { ...showsFile, shows: [...shows, restored] },
-          'state.json': state,
-        }
-      },
-      `chore: restore ${showId} from on hold to watching`
-    )
-
-    const malUpdated = await attempt(
-      () => setMalWatchingStatus(show!.malId!),
-      'Failed to mark MAL status watching:'
-    )
-
-    const workflowTriggered = await tryDispatchCheckWorkflow(true)
+    const result = await restore({ showId })
 
     return NextResponse.json({
       ok: true,
-      show,
-      malUpdated,
-      workflowTriggered,
+      show: result.show,
+      changed: result.changed,
+      alreadyWatching: result.alreadyWatching,
+      workflowTriggered: result.workflowTriggered,
     })
   })
 }
