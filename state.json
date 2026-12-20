@@ -1,39 +1,5 @@
 {
   "shows": {
-    "kusuriya-no-hitorigoto-3rd-season": {
-      "lastEpisodeId": "GE00384338JAJP",
-      "lastEpisodeNumber": "12",
-      "lastEpisodeTitle": "The Imperial Brother and the Princess of La",
-      "lastNotifiedAt": "2026-12-18T15:10:55.889Z",
-      "seasonId": "GS00384044JAJP",
-      "seasonTitle": "Season 3",
-      "waitingNotifiedForEpisode": null,
-      "episodeOffset": 48,
-      "malMeanScore": 8.47,
-      "googleCalendarEvents": null,
-      "airingSchedule": {
-        "fetchedAt": "2026-12-19T20:30:54.941Z",
-        "episodes": {
-          "1": "2026-10-02T14:00:00.000Z",
-          "2": "2026-10-09T14:00:00.000Z",
-          "3": "2026-10-16T14:00:00.000Z",
-          "4": "2026-10-23T14:00:00.000Z",
-          "5": "2026-10-30T14:40:00.000Z",
-          "6": "2026-11-06T14:30:00.000Z",
-          "7": "2026-11-13T14:00:00.000Z",
-          "8": "2026-11-20T14:10:00.000Z",
-          "9": "2026-11-27T14:15:00.000Z",
-          "10": "2026-12-04T14:15:00.000Z",
-          "11": "2026-12-11T14:00:00.000Z",
-          "12": "2026-12-18T14:00:00.000Z"
-        }
-      },
-      "lastSnapshotEpisode": 12,
-      "announcementCheckedAt": "2026-12-18T12:15:54.261Z",
-      "announcementReadAt": "2026-10-31T12:10:44.693Z",
-      "officialSiteUrl": "https://kusuriyanohitorigoto.jp/season3/",
-      "malScoreAlertedAt": "2026-12-19T20:30:54.941Z"
-    },
     "ao-no-hako-season-2": {
       "lastEpisodeId": "82716341",
       "lastEpisodeNumber": "11",
@@ -77,7 +43,6 @@
   "meta": {
     "watchingDashboardMessageId": null,
     "watchingDashboardMessageIds": {
-      "kusuriya-no-hitorigoto-3rd-season": "1554207487400484976",
       "ao-no-hako-season-2": "1554207496888131635"
     },
     "disneyCookieAlertSentAt": "2026-07-27T16:30:34.187Z",
@@ -772,8 +737,7 @@
       ]
     },
     "watchingDashboardHashes": {
-      "kusuriya-no-hitorigoto-3rd-season": "a560ade23319903d2b60c817a9d41bdf1245bdb1",
-      "ao-no-hako-season-2": "bd4fcc05389db1c643526a9540110187b5bf843f"
+      "ao-no-hako-season-2": "b299e5bc8aa0d84da4d9205be7d0ad070ace8f9b"
     },
     "onHold": {
       "updatedAt": "2026-12-20T13:03:26.507Z",
@@ -2106,8 +2070,7 @@
       ]
     },
     "watchingDashboardScores": {
-      "kusuriya-no-hitorigoto-3rd-season": "8.46",
-      "ao-no-hako-season-2": "8.29"
+      "ao-no-hako-season-2": "8.30"
     },
     "returnCheckedAt": "2026-12-20T10:25:40.206Z",
     "returnAnnouncements": {
