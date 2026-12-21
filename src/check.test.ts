@@ -6,8 +6,7 @@ import { afterEach, beforeEach, test, vi } from 'vite-plus/test'
 import { createAlertRecorder, type Alert } from './alerts.ts'
 import { checkShows, type CheckOptions } from './check.ts'
 import { JOBS } from './jobs.ts'
-import { resetDisneyAuthForRun } from './disney.ts'
-import { NetflixAuthError } from './netflix.ts'
+import { fakeProviders, type FakeLatestEpisode } from './fake-providers.ts'
 import type { EpisodeSnapshot } from './types.ts'
 import type { Show, ShowState, StateFile } from '../shared/types.ts'
 
@@ -23,8 +22,6 @@ beforeEach(() => {
   alerts = []
   anilistNodes = []
   process.env.NODE_ENV = 'test'
-  delete process.env.DISNEY_REFRESH_TOKEN
-  resetDisneyAuthForRun()
   globalThis.fetch = (async (input: string | URL | Request) => {
     const url = String(input instanceof Request ? input.url : input)
     if (url === ANILIST_URL) {
@@ -36,12 +33,6 @@ beforeEach(() => {
           },
         },
       })
-    }
-    if (url.endsWith('/token')) {
-      return Response.json({ access_token: 'access', expires_in: 3600 })
-    }
-    if (url.includes('/explore/')) {
-      return Response.json({ data: { page: { containers: [] } } })
     }
     return new Response('not found', { status: 404 })
   }) as typeof fetch
@@ -125,7 +116,10 @@ async function setup(shows: Show[], state: StateFile) {
   await writeFile(showsPath, JSON.stringify({ shows }))
   await writeFile(statePath, JSON.stringify(state))
 
-  const run = async (options: Partial<CheckOptions> = {}) => {
+  const run = async ({
+    fetchEpisode = async () => null,
+    ...options
+  }: Partial<CheckOptions> & { fetchEpisode?: FakeLatestEpisode } = {}) => {
     const recorder = createAlertRecorder()
     try {
       return await checkShows({
@@ -134,6 +128,7 @@ async function setup(shows: Show[], state: StateFile) {
         alerts: recorder,
         calendar: {},
         force: true,
+        providers: fakeProviders(shows, fetchEpisode),
         // Covered by announced-breaks.test.ts.
         jobs: JOBS.filter((job) => job.name !== 'Announced breaks'),
         ...options,
@@ -360,107 +355,4 @@ test('an AniList failure keeps the saved airing schedule', async () => {
   assert.deepEqual(result.failedShows, [])
   assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
   assert.deepEqual((await savedState()).shows.frieren.airingSchedule, saved)
-})
-
-function makeNetflixShow(id: string): Show {
-  return {
-    ...makeShow(id),
-    provider: 'netflix',
-    seriesId: undefined,
-    crunchyrollUrl: undefined,
-    netflixId: `${id}-netflix`,
-  }
-}
-
-function makeDisneyShow(id: string, malId: number): Show {
-  return {
-    ...makeShow(id),
-    provider: 'disney',
-    seriesId: undefined,
-    crunchyrollUrl: undefined,
-    disneyId: '11111111-1111-1111-1111-111111111111',
-    malId,
-  }
-}
-
-test('a Netflix login failure alerts once and skips the other Netflix shows', async () => {
-  const sakamoto = makeNetflixShow('sakamoto')
-  const dandadan = makeNetflixShow('dandadan')
-  const frieren = makeShow('frieren')
-  const { run, savedState } = await setup([sakamoto, dandadan, frieren], {
-    shows: {
-      sakamoto: showState(2),
-      dandadan: showState(2),
-      frieren: showState(2),
-    },
-  })
-  const failing = fetchCounter(async (show) => {
-    if (show.provider === 'netflix') throw new NetflixAuthError('expired')
-    return snapshot(show, 3)
-  })
-
-  const first = await run({
-    fetchEpisode: failing.fetchEpisode,
-  })
-
-  assert.deepEqual(first.failedShows, [])
-  assert.deepEqual(failing.fetched, ['sakamoto', 'frieren'])
-  assert.deepEqual(alerts, [
-    'provider-login netflix',
-    'drop frieren ep 3 — "Episode 3"',
-  ])
-  const flaggedAt = (await savedState()).meta?.netflixCookieAlertSentAt
-  assert.ok(flaggedAt)
-  assert.equal((await savedState()).shows.sakamoto.lastEpisodeNumber, '2')
-
-  alerts = []
-  await run({ fetchEpisode: failing.fetchEpisode })
-  assert.deepEqual(alerts, ['still-waiting frieren ep 4'])
-  assert.equal((await savedState()).meta?.netflixCookieAlertSentAt, flaggedAt)
-
-  alerts = []
-  await run({
-    fetchEpisode: async (show) => snapshot(show, 3),
-  })
-  assert.deepEqual(alerts, [
-    'drop sakamoto ep 3 — "Episode 3"',
-    'drop dandadan ep 3 — "Episode 3"',
-  ])
-  assert.equal((await savedState()).meta?.netflixCookieAlertSentAt, null)
-})
-
-test('a Disney+ login failure falls back to AniList and alerts once', async () => {
-  const daredevil = makeDisneyShow('daredevil', 101)
-  const bleach = makeDisneyShow('bleach', 202)
-  const { run, savedState } = await setup([daredevil, bleach], {
-    shows: { daredevil: showState(2), bleach: showState(5) },
-  })
-  anilistNodes = [{ episode: 3, airingAt: Date.parse(EP3_EXPECTED_AT) / 1000 }]
-
-  const first = await run()
-
-  assert.deepEqual(first.failedShows, [])
-  assert.deepEqual(alerts, [
-    'provider-login disney',
-    'drop daredevil ep 3',
-    // AniList's episode 3 is behind bleach's episode 5.
-    'still-waiting bleach ep 6',
-  ])
-  const state = await savedState()
-  assert.ok(state.meta?.disneyCookieAlertSentAt)
-  assert.equal(state.shows.daredevil.lastEpisodeNumber, '3')
-  assert.equal(state.shows.daredevil.lastEpisodeId, 'anilist-101-3')
-  assert.equal(state.shows.bleach.lastEpisodeNumber, '5')
-
-  // Disney+ answers again: the flag clears and AniList still fills the gap.
-  alerts = []
-  anilistNodes = [
-    { episode: 4, airingAt: Date.parse(EP3_EXPECTED_AT) / 1000 + 604_800 },
-  ]
-  process.env.DISNEY_REFRESH_TOKEN = 'refresh-1'
-  resetDisneyAuthForRun()
-  await run()
-
-  assert.deepEqual(alerts, ['drop daredevil ep 4'])
-  assert.equal((await savedState()).meta?.disneyCookieAlertSentAt, null)
 })

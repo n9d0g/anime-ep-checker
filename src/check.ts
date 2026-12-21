@@ -17,10 +17,9 @@ import {
   type DropNotice,
 } from './app-badge-push.ts'
 import {
+  createProviderAdapters,
   createProviderLookup,
-  fetchLatestEpisode,
-  resolveProviderId,
-  type FetchEpisode,
+  type ProviderAdapters,
 } from './provider-lookup.ts'
 import { findAnimeDiscussionUrl } from './reddit.ts'
 import {
@@ -72,8 +71,8 @@ export interface CheckOptions {
   /** Where alerts go; defaults to Discord, or the logger on a dry run. */
   alerts?: Alerts
   calendar?: GoogleCalendarConfig
-  /** Provider lookup for Crunchyroll and Netflix shows. */
-  fetchEpisode?: FetchEpisode
+  /** The streaming providers; defaults to the real ones, new for each run. */
+  providers?: ProviderAdapters
   dryRun?: boolean
   force?: boolean
   /** Where to tell the admin about drops for the App badge push. */
@@ -231,7 +230,7 @@ export async function checkShows({
   showsPath = SHOWS_PATH,
   statePath = STATE_PATH,
   calendar: calendarConfig = getGoogleCalendarConfigFromEnv(),
-  fetchEpisode = fetchLatestEpisode,
+  providers = createProviderAdapters(),
   dryRun = false,
   alerts = createAlerts({ dryRun }),
   force = false,
@@ -259,18 +258,18 @@ export async function checkShows({
     stateChanged = true
   }
 
-  const providers = createProviderLookup({
+  const lookup = createProviderLookup({
     alerts,
     state,
     now,
     noteStateChange,
-    fetchEpisode,
+    providers,
   })
 
   for (const show of shows) {
     try {
       const showId = show.id
-      const providerId = resolveProviderId(show)
+      const providerId = lookup.resolveId(show)
       const previousState: ShowState | null = state.shows[showId] ?? null
 
       console.log(
@@ -299,11 +298,7 @@ export async function checkShows({
             plan.mode === 'drop_window' ? '  In drop window' : '  In late slot'
           )
         }
-        snapshot = await providers.lookUpEpisode(
-          show,
-          providerId,
-          plan.nextDrop.expectedAt
-        )
+        snapshot = await lookup.lookUpEpisode(show, plan.nextDrop.expectedAt)
       } else {
         logSkippedLookup(plan)
       }

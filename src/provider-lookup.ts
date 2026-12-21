@@ -1,282 +1,181 @@
-// Looks a show up on its provider: resolves the provider ID, falls back to
-// AniList when Disney+ has nothing or can't log in, and owns the one-time
-// provider-login alerts (Netflix cookie, Disney+ refresh token).
+// Looks a show up on its provider through the provider's adapter, and owns the
+// rules that span providers: one login alert per run (until the provider
+// answers again), later shows on a provider that failed its login skip it,
+// and the AniList fallback for providers that have one.
 import { getLatestAiredEpisode } from './anilist.ts'
-import { getLatestAvailableEpisodeForSeries } from './crunchyroll.ts'
 import type { Alerts } from './alerts.ts'
+import { crunchyrollAdapter } from './crunchyroll.ts'
+import { createDisneyAdapter } from './disney.ts'
+import { netflixAdapter } from './netflix.ts'
 import {
-  DisneyAuthError,
-  getLatestAvailableEpisodeForTitle as getLatestDisneyEpisode,
-} from './disney.ts'
-import {
-  getLatestAvailableEpisodeForTitle as getLatestNetflixEpisode,
-  NetflixAuthError,
-} from './netflix.ts'
-import {
-  parseDisneyIdFromUrl,
-  parseNetflixIdFromUrl,
-  parseSeriesIdFromUrl,
-} from '../shared/provider-urls.ts'
-import { getShowWatchUrl, normalizeShowProvider } from '../shared/shows.ts'
+  ProviderLoginError,
+  type ProviderAdapter,
+  type ProviderAdapters,
+} from './provider-adapter.ts'
+import { getShowWatchUrl, providerLabel } from '../shared/shows.ts'
 import type { EpisodeSnapshot } from './types.ts'
 import type { Show, StateFile } from '../shared/types.ts'
 
-export type FetchEpisode = (show: Show) => Promise<EpisodeSnapshot | null>
+export type { ProviderAdapters }
 
-function requireParsedId(id: string | null, message: string): string {
-  if (!id) {
-    throw new Error(message)
-  }
-  return id
-}
-
-export function resolveProviderId(show: Show): string {
-  const normalized = normalizeShowProvider(show)
-
-  if (normalized.provider === 'netflix') {
-    if (normalized.netflixId) return normalized.netflixId
-    if (normalized.netflixUrl) {
-      return requireParsedId(
-        parseNetflixIdFromUrl(normalized.netflixUrl),
-        `Could not parse Netflix title ID from URL: ${normalized.netflixUrl}`
-      )
-    }
-    throw new Error(`Netflix ID missing for show ${show.id}`)
-  }
-
-  if (normalized.provider === 'disney') {
-    if (normalized.disneyId) return normalized.disneyId
-    if (normalized.disneyUrl) {
-      return requireParsedId(
-        parseDisneyIdFromUrl(normalized.disneyUrl),
-        `Could not parse Disney+ ID from URL: ${normalized.disneyUrl}`
-      )
-    }
-    throw new Error(`Disney+ ID missing for show ${show.id}`)
-  }
-
-  if (normalized.seriesId) return normalized.seriesId
-  if (normalized.crunchyrollUrl) {
-    return requireParsedId(
-      parseSeriesIdFromUrl(normalized.crunchyrollUrl),
-      `Could not parse Crunchyroll series ID from URL: ${normalized.crunchyrollUrl}`
-    )
-  }
-  throw new Error(`Crunchyroll series ID missing for show ${show.id}`)
-}
-
-/** Default lookup for Crunchyroll and Netflix shows. */
-export async function fetchLatestEpisode(
-  show: Show
-): Promise<EpisodeSnapshot | null> {
-  const normalized = normalizeShowProvider(show)
-  const providerId = resolveProviderId(normalized)
-
-  if (normalized.provider === 'netflix') {
-    return getLatestNetflixEpisode(providerId)
-  }
-
-  return getLatestAvailableEpisodeForSeries(providerId)
-}
-
-async function tryDisneyAnilistFallback(
-  show: Show,
-  disneyId: string,
-  expectedAt: Date,
-  now: Date
-): Promise<EpisodeSnapshot | null> {
-  if (!show.malId) {
-    console.log('  AniList fallback unavailable: show has no malId')
-    return null
-  }
-
-  if (now.getTime() < expectedAt.getTime()) {
-    console.log('  AniList fallback skipped: before the next drop')
-    return null
-  }
-
-  const aired = await getLatestAiredEpisode(show.malId, now)
-  if (!aired) {
-    return null
-  }
-
-  console.log(`  AniList fallback: latest aired episode ${aired.episodeNumber}`)
-
+/** The real providers for one check run (Disney+ keeps its login per run). */
+export function createProviderAdapters(): ProviderAdapters {
   return {
-    provider: 'disney',
-    seriesId: disneyId,
-    seriesTitle: aired.seriesTitle || show.title,
-    seasonId: disneyId,
-    seasonTitle: 'Season 1',
-    episode: {
-      id: `anilist-${show.malId}-${aired.episodeNumber}`,
-      episode: aired.episodeNumber,
-      availableAt: null,
-    },
-    watchUrl: getShowWatchUrl(show),
-    seasonNumbered: true,
+    crunchyroll: crunchyrollAdapter,
+    netflix: netflixAdapter,
+    disney: createDisneyAdapter(),
   }
 }
 
-type LoginProvider = 'netflix' | 'disney'
-
-const LOGIN_ALERTS: Record<
-  LoginProvider,
-  {
-    flag: 'netflixCookieAlertSentAt' | 'disneyCookieAlertSentAt'
-    alertName: string
-    /** State-change reasons. */
-    setReason: string
-    clearedReason: string
-  }
-> = {
-  netflix: {
-    flag: 'netflixCookieAlertSentAt',
-    alertName: 'Netflix cookie refresh alert',
-    setReason: 'Netflix cookie alert flag set',
-    clearedReason: 'cleared Netflix auth alert flag for',
-  },
-  disney: {
-    flag: 'disneyCookieAlertSentAt',
-    alertName: 'Disney+ refresh token alert',
-    setReason: 'Disney auth alert flag set',
-    clearedReason: 'cleared Disney auth alert flag for',
-  },
-}
+export type LatestAiredEpisode = typeof getLatestAiredEpisode
 
 /**
  * Provider lookups for one check run. A provider-login failure sends its alert
  * once (until the provider answers again) and is remembered for the rest of
- * the run: later Netflix shows are skipped, later Disney+ shows go straight
- * to AniList.
+ * the run: later shows on that provider skip it, going straight to AniList
+ * where the provider has that fallback.
  */
 export function createProviderLookup({
   alerts,
   state,
   now,
   noteStateChange,
-  fetchEpisode = fetchLatestEpisode,
+  providers = createProviderAdapters(),
+  latestAiredEpisode = getLatestAiredEpisode,
 }: {
   alerts: Alerts
   state: StateFile
   now: Date
   noteStateChange: (reason: string) => void
-  fetchEpisode?: FetchEpisode
+  providers?: ProviderAdapters
+  latestAiredEpisode?: LatestAiredEpisode
 }) {
-  const loginFailed: Record<LoginProvider, boolean> = {
-    netflix: false,
-    disney: false,
-  }
+  const loginFailed = new Set<ProviderAdapter>()
 
-  async function setLoginAlert(provider: LoginProvider): Promise<void> {
-    const alert = LOGIN_ALERTS[provider]
-    if (state.meta?.[alert.flag]) {
-      console.log(`  ${alert.alertName} already sent; skipping`)
+  async function setLoginAlert(adapter: ProviderAdapter): Promise<void> {
+    const { login } = adapter
+    if (!login) return
+    if (state.meta?.[login.flag]) {
+      console.log(`  ${login.alertName} already sent; skipping`)
       return
     }
 
-    await alerts.send({ kind: 'provider-login', provider })
+    await alerts.send({
+      kind: 'provider-login',
+      provider: adapter.provider as 'netflix' | 'disney',
+    })
 
-    state.meta = { ...state.meta, [alert.flag]: now.toISOString() }
-    noteStateChange(alert.setReason)
+    state.meta = { ...state.meta, [login.flag]: now.toISOString() }
+    noteStateChange(login.setReason)
   }
 
-  function clearLoginAlert(provider: LoginProvider, show: Show): void {
-    const alert = LOGIN_ALERTS[provider]
-    if (!state.meta?.[alert.flag]) {
-      return
-    }
-    state.meta = { ...state.meta, [alert.flag]: null }
-    noteStateChange(`${alert.clearedReason} ${show.title || show.id}`)
+  function clearLoginAlert(adapter: ProviderAdapter, show: Show): void {
+    const { login } = adapter
+    if (!login || !state.meta?.[login.flag]) return
+    state.meta = { ...state.meta, [login.flag]: null }
+    noteStateChange(`${login.clearedReason} ${show.title || show.id}`)
   }
 
-  function logNoEpisodes(show: Show, snapshot: EpisodeSnapshot | null) {
-    if (!snapshot) {
-      console.log(`  No available episodes found for ${show.id}`)
-    }
-    return snapshot
-  }
-
-  async function lookUpNetflix(show: Show): Promise<EpisodeSnapshot | null> {
-    if (loginFailed.netflix) {
+  /** The provider's answer; null after a login failure (this run or now). */
+  async function askProvider(
+    adapter: ProviderAdapter,
+    show: Show,
+    providerId: string
+  ): Promise<EpisodeSnapshot | null> {
+    const label = providerLabel(adapter.provider)
+    if (loginFailed.has(adapter)) {
       console.log(
-        '  Skipping Netflix show (cookie auth failed earlier this run)'
+        adapter.aniListFallback
+          ? `  ${label} login failed earlier this run; trying AniList fallback`
+          : `  Skipping ${label} show (login failed earlier this run)`
       )
       return null
     }
 
     let snapshot: EpisodeSnapshot | null
     try {
-      snapshot = await fetchEpisode(show)
+      snapshot = await adapter.latestEpisode(providerId)
     } catch (error) {
-      if (!(error instanceof NetflixAuthError)) {
+      if (!(error instanceof ProviderLoginError)) {
         throw error
       }
-      console.error(`  Netflix auth failed: ${error.message}`)
-      loginFailed.netflix = true
-      await setLoginAlert('netflix')
+      console.error(`  ${label} login failed: ${error.message}`)
+      loginFailed.add(adapter)
+      await setLoginAlert(adapter)
       return null
     }
 
-    clearLoginAlert('netflix', show)
-    return logNoEpisodes(show, snapshot)
-  }
-
-  async function lookUpDisney(
-    show: Show,
-    disneyId: string,
-    expectedAt: Date
-  ): Promise<EpisodeSnapshot | null> {
-    if (loginFailed.disney) {
-      console.log(
-        '  Disney+ API unavailable; trying AniList fallback for this show'
-      )
-    } else {
-      try {
-        const snapshot = await getLatestDisneyEpisode(disneyId)
-        clearLoginAlert('disney', show)
-        if (snapshot) {
-          return snapshot
-        }
-        console.log(
-          '  Disney+ API returned no episodes; trying AniList fallback'
-        )
-      } catch (error) {
-        if (!(error instanceof DisneyAuthError)) {
-          throw error
-        }
-        console.error(`  Disney+ auth failed: ${error.message}`)
-        loginFailed.disney = true
-        await setLoginAlert('disney')
-      }
+    clearLoginAlert(adapter, show)
+    if (!snapshot && adapter.aniListFallback) {
+      console.log(`  ${label} returned no episodes; trying AniList fallback`)
     }
-
-    const fallback = await tryDisneyAnilistFallback(
-      show,
-      disneyId,
-      expectedAt,
-      now
-    )
-    return logNoEpisodes(show, fallback)
+    return snapshot
   }
 
-  /**
-   * The show's episode snapshot from its provider, or null (already logged)
-   * when there is nothing to decide on this run.
-   */
-  function lookUpEpisode(
+  async function aniListFallback(
+    adapter: ProviderAdapter,
     show: Show,
     providerId: string,
     expectedAt: Date
   ): Promise<EpisodeSnapshot | null> {
-    if (show.provider === 'disney') {
-      return lookUpDisney(show, providerId, expectedAt)
+    if (!show.malId) {
+      console.log('  AniList fallback unavailable: show has no malId')
+      return null
     }
-    if (show.provider === 'netflix') {
-      return lookUpNetflix(show)
+    if (now.getTime() < expectedAt.getTime()) {
+      console.log('  AniList fallback skipped: before the next drop')
+      return null
     }
-    return fetchEpisode(show).then((snapshot) => logNoEpisodes(show, snapshot))
+
+    const aired = await latestAiredEpisode(show.malId, now)
+    if (!aired) {
+      return null
+    }
+    console.log(
+      `  AniList fallback: latest aired episode ${aired.episodeNumber}`
+    )
+
+    return {
+      provider: adapter.provider,
+      seriesId: providerId,
+      seriesTitle: aired.seriesTitle || show.title,
+      seasonId: providerId,
+      seasonTitle: 'Season 1',
+      episode: {
+        id: `anilist-${show.malId}-${aired.episodeNumber}`,
+        episode: aired.episodeNumber,
+        availableAt: null,
+      },
+      watchUrl: getShowWatchUrl(show),
+      seasonNumbered: true,
+    }
   }
 
-  return { lookUpEpisode }
+  /** The show's ID on its provider; throws when it's missing. */
+  function resolveId(show: Show): string {
+    return providers[show.provider].resolveId(show)
+  }
+
+  /**
+   * The show's episode snapshot from its provider (or AniList), or null
+   * (already logged) when there is nothing to decide on this run.
+   */
+  async function lookUpEpisode(
+    show: Show,
+    expectedAt: Date
+  ): Promise<EpisodeSnapshot | null> {
+    const adapter = providers[show.provider]
+    const providerId = adapter.resolveId(show)
+    const snapshot =
+      (await askProvider(adapter, show, providerId)) ??
+      (adapter.aniListFallback
+        ? await aniListFallback(adapter, show, providerId, expectedAt)
+        : null)
+    if (!snapshot) {
+      console.log(`  No available episodes found for ${show.id}`)
+    }
+    return snapshot
+  }
+
+  return { resolveId, lookUpEpisode }
 }

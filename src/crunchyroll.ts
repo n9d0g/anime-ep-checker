@@ -5,6 +5,8 @@ import type {
   SeasonEpisodeAvailability,
 } from './types.ts'
 import { parseEpisodeNumber } from '../shared/schedule.ts'
+import { parseSeriesIdFromUrl } from '../shared/provider-urls.ts'
+import { providerIdFrom, type ProviderAdapter } from './provider-adapter.ts'
 
 const API_BASE = 'https://beta-api.crunchyroll.com'
 const AUTH_BASIC = 'Basic bm9haWhkZXZtXzZpeWcwYThsMHE6'
@@ -230,4 +232,19 @@ export async function getLatestAvailableEpisodeForSeries(
     watchUrl: buildWatchUrl(latestEpisode),
     seasonEpisodes: buildSeasonEpisodeAvailability(episodes),
   }
+}
+
+/** Crunchyroll needs no login: its API hands out anonymous tokens. */
+export const crunchyrollAdapter: ProviderAdapter = {
+  provider: 'crunchyroll',
+  resolveId: (show) =>
+    providerIdFrom(
+      show,
+      'Crunchyroll series ID',
+      show.seriesId,
+      show.crunchyrollUrl,
+      parseSeriesIdFromUrl
+    ),
+  latestEpisode: getLatestAvailableEpisodeForSeries,
+  aniListFallback: false,
 }
