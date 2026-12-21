@@ -237,3 +237,103 @@ test('a state patch updates the screen and the stored copy', () => {
   assert.equal(store.getState().showStates.frieren.watchedEpisode, 4)
   assert.equal(cachedBootstrap().showStates.frieren.watchedEpisode, 4)
 })
+
+test('an episode step shows at once and holds off a silent refresh until its save settles', () => {
+  const store = loadedStore()
+
+  store.dispatch({
+    type: 'episodeStepped',
+    showId: 'frieren',
+    progress: { watchedEpisode: 4 },
+  })
+
+  assert.equal(store.getState().showStates.frieren.watchedEpisode, 4)
+  assert.equal(canRefreshSilently(store.getState()), false)
+  store.dispatch({ type: 'episodeSaveStarted', showId: 'frieren' })
+  assert.equal(canRefreshSilently(store.getState()), false)
+  store.dispatch({
+    type: 'watchedArrived',
+    watchedByShowId: { frieren: 3 },
+    malDown: false,
+  })
+  assert.equal(store.getState().showStates.frieren.watchedEpisode, 4)
+
+  store.dispatch({ type: 'episodeSaveSettled', showId: 'frieren', ok: true })
+  assert.equal(canRefreshSilently(store.getState()), true)
+})
+
+test('a saved step takes the server value on screen and in the stored copy', () => {
+  const store = loadedStore()
+
+  store.dispatch({
+    type: 'episodeStepped',
+    showId: 'dandadan',
+    progress: { lastEpisodeNumber: '3' },
+  })
+  assert.equal(cachedBootstrap().showStates.dandadan.lastEpisodeNumber, '2')
+  store.dispatch({
+    type: 'episodeSaveSettled',
+    showId: 'dandadan',
+    ok: true,
+    progress: { lastEpisodeNumber: '3', lastEpisodeTitle: 'Episode 3' },
+  })
+
+  const state = store.getState()
+  assert.equal(state.episodeSaveStatus.dandadan, 'saved')
+  assert.equal(state.showStates.dandadan.lastEpisodeTitle, 'Episode 3')
+  assert.equal(
+    cachedBootstrap().showStates.dandadan.lastEpisodeTitle,
+    'Episode 3'
+  )
+})
+
+test('a failed save rolls back to the value before the first step and leaves the stored copy', () => {
+  const store = loadedStore()
+
+  for (const watchedEpisode of [4, 5]) {
+    store.dispatch({
+      type: 'episodeStepped',
+      showId: 'frieren',
+      progress: { watchedEpisode },
+    })
+  }
+  store.dispatch({ type: 'episodeSaveStarted', showId: 'frieren' })
+  store.dispatch({ type: 'episodeSaveSettled', showId: 'frieren', ok: false })
+
+  const state = store.getState()
+  assert.equal(state.showStates.frieren.watchedEpisode, 3)
+  assert.equal(state.episodeSaveStatus.frieren, 'error')
+  assert.equal(cachedBootstrap().showStates.frieren.watchedEpisode, 3)
+  assert.equal(canRefreshSilently(state), true)
+})
+
+test('removing a show clears its episode save', () => {
+  const store = loadedStore()
+  store.dispatch({
+    type: 'episodeStepped',
+    showId: 'frieren',
+    progress: { watchedEpisode: 4 },
+  })
+
+  store.dispatch({ type: 'showRemoved', showId: 'frieren' })
+
+  assert.equal(store.getState().episodeSaveStatus.frieren, undefined)
+  assert.equal(canRefreshSilently(store.getState()), true)
+})
+
+test('stepping a show with no state starts from the empty summary', () => {
+  const store = loadedStore()
+
+  store.dispatch({
+    type: 'episodeStepped',
+    showId: 'kaiju',
+    progress: { watchedEpisode: 1 },
+  })
+
+  assert.deepEqual(store.getState().showStates.kaiju, {
+    lastEpisodeNumber: '',
+    lastEpisodeTitle: '',
+    lastNotifiedAt: '',
+    watchedEpisode: 1,
+  })
+})

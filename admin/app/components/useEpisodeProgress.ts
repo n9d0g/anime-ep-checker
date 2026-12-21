@@ -8,10 +8,15 @@ import { ApiError, apiErrorMessage, apiFetch } from '@/lib/api-fetch'
 import { finish, putOnHold } from '@/lib/list-moves'
 import type { ShowFormValues, ShowStateSummary } from '@/lib/types'
 import { getWatchedEpisode, stepEpisode, usesMalProgress } from '@/lib/watching'
+import type {
+  EpisodeProgress,
+  EpisodeSaveStatus,
+  WatchingEvent,
+} from '@/lib/watching-store'
 
 const EPISODE_SAVE_DEBOUNCE_MS = 800
 
-export type EpisodeSaveStatus = 'saving' | 'saved' | 'error' | ''
+export type { EpisodeSaveStatus }
 
 function validMalId(show: ShowFormValues): number | null {
   const malId = Number(show.malId)
@@ -20,26 +25,23 @@ function validMalId(show: ShowFormValues): number | null {
 
 // Episode progress for the Watching list: the +/- stepper (saved to MAL for
 // linked shows, otherwise to state.json) and the complete / on-hold flows
-// that take a show off the list.
+// that take a show off the list. Steps and their saves are Watching store
+// events; this hook keeps the debounce timers and the requests.
 export function useEpisodeProgress({
   showStates,
-  patchShowState,
+  episodeSaveStatus,
+  dispatch,
   setMalDown,
   removeShowRow,
 }: {
   showStates: Record<string, ShowStateSummary>
-  patchShowState: (
-    showId: string,
-    update: (current: ShowStateSummary | undefined) => ShowStateSummary | null
-  ) => void
+  episodeSaveStatus: Record<string, EpisodeSaveStatus>
+  dispatch: (event: WatchingEvent) => void
   setMalDown: (malDown: boolean) => void
   removeShowRow: (showId: string) => void
 }) {
   const toast = useToast()
   const confirm = useConfirm()
-  const [episodeSaveStatus, setEpisodeSaveStatus] = useState<
-    Record<string, EpisodeSaveStatus>
-  >({})
   const episodeDebounceRefs = useRef<
     Record<string, ReturnType<typeof setTimeout>>
   >({})
@@ -48,9 +50,6 @@ export function useEpisodeProgress({
   )
   const [completingShow, setCompletingShow] = useState(false)
   const [holdingShowId, setHoldingShowId] = useState<string | null>(null)
-  const episodeSaveStatusRef = useRef(episodeSaveStatus)
-
-  episodeSaveStatusRef.current = episodeSaveStatus
 
   useEffect(() => {
     return () => {
@@ -59,12 +58,6 @@ export function useEpisodeProgress({
       }
     }
   }, [])
-
-  function hasPendingSave(): boolean {
-    return Object.values(episodeSaveStatusRef.current).some(
-      (status) => status === 'saving'
-    )
-  }
 
   function clearDebounce(showId: string) {
     const timer = episodeDebounceRefs.current[showId]
@@ -76,11 +69,6 @@ export function useEpisodeProgress({
 
   function removeShow(showId: string) {
     removeShowRow(showId)
-    setEpisodeSaveStatus((current) => {
-      const next = { ...current }
-      delete next[showId]
-      return next
-    })
     clearDebounce(showId)
   }
 
@@ -89,7 +77,7 @@ export function useEpisodeProgress({
     malId: number,
     episodeNumber: number
   ): Promise<void> {
-    setEpisodeSaveStatus((current) => ({ ...current, [showId]: 'saving' }))
+    dispatch({ type: 'episodeSaveStarted', showId })
 
     try {
       const data = await apiFetch<{ watched?: number; malDown?: boolean }>(
@@ -105,14 +93,15 @@ export function useEpisodeProgress({
         setMalDown(true)
       }
 
-      if (typeof data.watched === 'number') {
-        const watched = data.watched
-        patchShowState(showId, (current) =>
-          current ? { ...current, watchedEpisode: watched } : null
-        )
-      }
-
-      setEpisodeSaveStatus((current) => ({ ...current, [showId]: 'saved' }))
+      dispatch({
+        type: 'episodeSaveSettled',
+        showId,
+        ok: true,
+        progress:
+          typeof data.watched === 'number'
+            ? { watchedEpisode: data.watched }
+            : undefined,
+      })
       toast.success('Episode updated.')
     } catch (error) {
       // A failed update can still report MAL as down.
@@ -122,7 +111,7 @@ export function useEpisodeProgress({
       ) {
         setMalDown(true)
       }
-      setEpisodeSaveStatus((current) => ({ ...current, [showId]: 'error' }))
+      dispatch({ type: 'episodeSaveSettled', showId, ok: false })
       toast.error(apiErrorMessage(error, 'Failed to update MAL progress'))
     }
   }
@@ -131,7 +120,7 @@ export function useEpisodeProgress({
     showId: string,
     episodeNumber: number
   ): Promise<void> {
-    setEpisodeSaveStatus((current) => ({ ...current, [showId]: 'saving' }))
+    dispatch({ type: 'episodeSaveStarted', showId })
 
     try {
       const data = await apiFetch<{ show?: ShowStateSummary }>('/api/state', {
@@ -140,15 +129,15 @@ export function useEpisodeProgress({
         errorMessage: 'Failed to update episode',
       })
 
-      if (data.show) {
-        const summary = data.show
-        patchShowState(showId, (current) => ({ ...current, ...summary }))
-      }
-
-      setEpisodeSaveStatus((current) => ({ ...current, [showId]: 'saved' }))
+      dispatch({
+        type: 'episodeSaveSettled',
+        showId,
+        ok: true,
+        progress: data.show,
+      })
       toast.success('Episode updated.')
     } catch (error) {
-      setEpisodeSaveStatus((current) => ({ ...current, [showId]: 'error' }))
+      dispatch({ type: 'episodeSaveSettled', showId, ok: false })
       toast.error(apiErrorMessage(error, 'Failed to update episode'))
     }
   }
@@ -257,7 +246,9 @@ export function useEpisodeProgress({
       return
     }
 
-    const { base, next, max } = step
+    const { next, max } = step
+    const stepped = (progress: EpisodeProgress) =>
+      dispatch({ type: 'episodeStepped', showId: show.id, progress })
 
     if (malLinked) {
       const malId = validMalId(show)
@@ -265,14 +256,7 @@ export function useEpisodeProgress({
         return
       }
 
-      patchShowState(show.id, (current) => ({
-        ...(current ?? {
-          lastEpisodeNumber: '',
-          lastEpisodeTitle: '',
-          lastNotifiedAt: '',
-        }),
-        watchedEpisode: next,
-      }))
+      stepped({ watchedEpisode: next })
 
       const existingTimer = episodeDebounceRefs.current[show.id]
       if (existingTimer) {
@@ -291,14 +275,7 @@ export function useEpisodeProgress({
       return
     }
 
-    patchShowState(show.id, (current) => ({
-      ...(current ?? {
-        lastEpisodeNumber: String(base),
-        lastEpisodeTitle: '',
-        lastNotifiedAt: '',
-      }),
-      lastEpisodeNumber: String(next),
-    }))
+    stepped({ lastEpisodeNumber: String(next) })
 
     const existingTimer = episodeDebounceRefs.current[show.id]
     if (existingTimer) {
@@ -312,7 +289,6 @@ export function useEpisodeProgress({
 
   return {
     episodeSaveStatus,
-    hasPendingSave,
     adjustEpisode,
     completePrompt,
     completingShow,

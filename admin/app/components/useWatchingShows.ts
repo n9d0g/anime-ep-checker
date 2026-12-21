@@ -82,10 +82,7 @@ async function fetchWatched(): Promise<WatchedResult> {
 
 // The Watching list: shows from shows.json (the edited copy and the saved
 // one), their live episode state, loading/refresh and saving.
-export function useWatchingShows(options: {
-  // Silent refreshes wait while an episode change is still being saved.
-  isEpisodeSavePending: () => boolean
-}) {
+export function useWatchingShows() {
   const toast = useToast()
   const confirm = useConfirm()
   const [store] = useState(createWatchingStore)
@@ -100,11 +97,8 @@ export function useWatchingShows(options: {
   // Set once MAL progress has loaded fresh this session (not from the cache),
   // so the App badge is never set from stale counts.
   const [watchedFresh, setWatchedFresh] = useState(false)
-  const optionsRef = useRef(options)
   const loadInFlightRef = useRef(false)
   const lastFetchAtRef = useRef(0)
-
-  optionsRef.current = options
 
   const savedShows = useMemo(() => showRowValues(savedRows ?? []), [savedRows])
 
@@ -215,11 +209,7 @@ export function useWatchingShows(options: {
       return
     }
 
-    if (
-      silent &&
-      (!canRefreshSilently(store.getState()) ||
-        optionsRef.current.isEpisodeSavePending())
-    ) {
+    if (silent && !canRefreshSilently(store.getState())) {
       return
     }
 
@@ -686,7 +676,8 @@ export function useWatchingShows(options: {
       dispatch({ type: 'airingPlanToWatchRemoved', malId }),
     returningShows: state.returningShows,
     reload: () => loadRemoteData({ silent: true }),
-    patchShowState,
+    episodeSaveStatus: state.episodeSaveStatus,
+    dispatch,
     malDown,
     setMalDown: (next: boolean) =>
       dispatch({ type: 'malDownSet', malDown: next }),
