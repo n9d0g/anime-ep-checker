@@ -8,6 +8,7 @@ import {
   SHEET_LINKS_CLASS,
   Sheet,
 } from '@/app/components/Sheet'
+import { SheetCover } from '@/app/components/SheetCover'
 import { ShowTitleDisplay } from '@/app/components/ShowTitleDisplay'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/components/ui/utils'
@@ -23,6 +24,7 @@ export function AnimeSheet({
   title,
   titleEnglish,
   coverUrl,
+  fullCoverUrl,
   meta,
   onClose,
   children,
@@ -30,6 +32,8 @@ export function AnimeSheet({
   title: string
   titleEnglish?: string | null
   coverUrl: string | null
+  /** AniList's biggest cover, shown full screen when the cover is tapped. */
+  fullCoverUrl?: string | null
   meta?: ReactNode
   onClose: () => void
   children: ReactNode
@@ -43,10 +47,10 @@ export function AnimeSheet({
         )}
       >
         {coverUrl ? (
-          <img
-            className="h-[124px] w-[88px] rounded-[10px] bg-accent object-cover"
-            src={coverUrl}
-            alt=""
+          <SheetCover
+            title={title}
+            coverUrl={coverUrl}
+            fullCoverUrl={fullCoverUrl}
           />
         ) : null}
         <div className="grid min-w-0 gap-[0.4rem]">

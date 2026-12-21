@@ -46,6 +46,7 @@ function OnHoldSheet({
   entry,
   announcement,
   coverUrl,
+  fullCoverUrl,
   restoring,
   savingReturn,
   onRestore,
@@ -55,6 +56,7 @@ function OnHoldSheet({
   entry: OnHoldSnapshotEntry
   announcement: ReturnAnnouncement | null
   coverUrl: string | null
+  fullCoverUrl: string | null | undefined
   restoring: boolean
   savingReturn: boolean
   onRestore: () => void
@@ -75,6 +77,7 @@ function OnHoldSheet({
       title={show.title || show.id}
       titleEnglish={show.titleEnglish}
       coverUrl={coverUrl}
+      fullCoverUrl={fullCoverUrl}
       meta={formatHeldMeta(entry, announcement)}
       onClose={onClose}
     >
@@ -381,6 +384,7 @@ export default function OnHoldPage() {
           entry={openEntry}
           announcement={announcementFor(openEntry)}
           coverUrl={aniList(openEntry.show.malId)?.coverUrl ?? null}
+          fullCoverUrl={aniList(openEntry.show.malId)?.fullCoverUrl}
           restoring={restoringId === openEntry.show.id}
           savingReturn={savingReturnId === openEntry.show.id}
           onSetAwaitingReturn={(awaiting, url) =>

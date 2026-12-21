@@ -221,6 +221,7 @@ export default function AdminPage() {
         <ShowSheet
           key={openRow.row.key}
           displayRow={openRow}
+          art={aniList(openRow.row.values.malId)}
           episodeStatus={
             openRow.row.values.id
               ? (progress.episodeSaveStatus[openRow.row.values.id] ?? '')
