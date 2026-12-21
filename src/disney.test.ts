@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'vite-plus/test'
-import {
-  getLatestAvailableEpisodeForTitle,
-  resetDisneyAuthForRun,
-} from './disney.ts'
+import { createDisneyAdapter } from './disney.ts'
 
 const SHOW_A = '11111111-1111-1111-1111-111111111111'
 const SHOW_B = '22222222-2222-2222-2222-222222222222'
@@ -20,7 +17,6 @@ let tokenResponses: Array<{
 beforeEach(() => {
   process.env.NODE_ENV = 'test'
   process.env.DISNEY_REFRESH_TOKEN = 'refresh-1'
-  resetDisneyAuthForRun()
   exchanges = []
   tokenResponses = []
   globalThis.fetch = (async (
@@ -49,8 +45,9 @@ afterEach(() => {
 })
 
 test('exchanges the refresh token once for several shows in a run', async () => {
-  await getLatestAvailableEpisodeForTitle(SHOW_A)
-  await getLatestAvailableEpisodeForTitle(SHOW_B)
+  const disney = createDisneyAdapter()
+  await disney.latestEpisode(SHOW_A)
+  await disney.latestEpisode(SHOW_B)
 
   assert.deepEqual(exchanges, ['refresh-1'])
 })
@@ -60,8 +57,16 @@ test('uses the rotated refresh token for a later exchange in the run', async () 
     { access_token: 'access-1', refresh_token: 'refresh-2', expires_in: 0 },
   ]
 
-  await getLatestAvailableEpisodeForTitle(SHOW_A)
-  await getLatestAvailableEpisodeForTitle(SHOW_B)
+  const disney = createDisneyAdapter()
+  await disney.latestEpisode(SHOW_A)
+  await disney.latestEpisode(SHOW_B)
 
   assert.deepEqual(exchanges, ['refresh-1', 'refresh-2'])
+})
+
+test('each run starts its login from the configured refresh token', async () => {
+  await createDisneyAdapter().latestEpisode(SHOW_A)
+  await createDisneyAdapter().latestEpisode(SHOW_B)
+
+  assert.deepEqual(exchanges, ['refresh-1', 'refresh-1'])
 })

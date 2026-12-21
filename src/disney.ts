@@ -1,5 +1,11 @@
 import type { EpisodeSnapshot } from './types.ts'
 import { writeDisneyRefreshToken } from './disney-refresh-token.ts'
+import { parseDisneyIdFromUrl } from '../shared/provider-urls.ts'
+import {
+  ProviderLoginError,
+  providerIdFrom,
+  type ProviderAdapter,
+} from './provider-adapter.ts'
 
 const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
@@ -44,7 +50,7 @@ function buildDisneyPlayUrl(episodeId: string): string {
   return `https://www.disneyplus.com/play/${episodeId}`
 }
 
-export class DisneyAuthError extends Error {
+export class DisneyAuthError extends ProviderLoginError {
   constructor(message: string) {
     super(message)
     this.name = 'DisneyAuthError'
@@ -58,19 +64,6 @@ function getDisneyRegion(): string {
 function getDisneyRefreshToken(): string | null {
   const refreshToken = process.env.DISNEY_REFRESH_TOKEN?.trim()
   return refreshToken || null
-}
-
-// One login per check run: Disney rotates the refresh token on exchange, so a
-// second exchange with the original token would fail.
-let cachedAccessToken: string | null = null
-let accessTokenExpiresAt = 0
-let currentRefreshToken: string | null = null
-
-/** Forgets the run's Disney+ login so the next lookup starts from the env token. */
-export function resetDisneyAuthForRun(): void {
-  cachedAccessToken = null
-  accessTokenExpiresAt = 0
-  currentRefreshToken = null
 }
 
 async function exchangeRefreshToken(
@@ -566,28 +559,40 @@ async function fetchExplorePage(
   return data.data
 }
 
-async function getDisneyAccessToken(): Promise<string> {
-  const now = Date.now()
-  if (cachedAccessToken && now < accessTokenExpiresAt - 60_000) {
+/**
+ * A run's Disney+ login: exchanged once and reused, because Disney rotates
+ * the refresh token on exchange and a second exchange with the original
+ * token would fail.
+ */
+function createDisneyLogin(): () => Promise<string> {
+  let cachedAccessToken: string | null = null
+  let accessTokenExpiresAt = 0
+  let currentRefreshToken: string | null = null
+
+  return async function getDisneyAccessToken(): Promise<string> {
+    const now = Date.now()
+    if (cachedAccessToken && now < accessTokenExpiresAt - 60_000) {
+      return cachedAccessToken
+    }
+
+    const refreshToken = currentRefreshToken ?? getDisneyRefreshToken()
+    if (!refreshToken) {
+      throw new DisneyAuthError(
+        'Disney+ anonymous metadata is unavailable and DISNEY_REFRESH_TOKEN is not set. Copy a refresh token from DevTools on disneyplus.com (see README §6) into GitHub Actions secrets.'
+      )
+    }
+
+    const token = await exchangeRefreshToken(refreshToken)
+    cachedAccessToken = token.access_token!
+    accessTokenExpiresAt = now + (token.expires_in ?? 3600) * 1000
+    currentRefreshToken = token.refresh_token || refreshToken
     return cachedAccessToken
   }
-
-  const refreshToken = currentRefreshToken ?? getDisneyRefreshToken()
-  if (!refreshToken) {
-    throw new DisneyAuthError(
-      'Disney+ anonymous metadata is unavailable and DISNEY_REFRESH_TOKEN is not set. Copy a refresh token from DevTools on disneyplus.com (see README §6) into GitHub Actions secrets.'
-    )
-  }
-
-  const token = await exchangeRefreshToken(refreshToken)
-  cachedAccessToken = token.access_token!
-  accessTokenExpiresAt = now + (token.expires_in ?? 3600) * 1000
-  currentRefreshToken = token.refresh_token || refreshToken
-  return cachedAccessToken
 }
 
-export async function getLatestAvailableEpisodeForTitle(
-  disneyId: string
+async function getLatestAvailableEpisodeForTitle(
+  disneyId: string,
+  getDisneyAccessToken: () => Promise<string>
 ): Promise<EpisodeSnapshot | null> {
   const anonymous = await fetchSeriesBundleAnonymous(disneyId)
   if (anonymous) {
@@ -606,4 +611,32 @@ export async function getLatestAvailableEpisodeForTitle(
   }
 
   return toEpisodeSnapshot(disneyId, explore.seriesTitle, best)
+}
+
+/**
+ * Disney+ for one check run: anonymous metadata first, then the logged-in
+ * explore API (DISNEY_REFRESH_TOKEN). Make a new one per run.
+ */
+export function createDisneyAdapter(): ProviderAdapter {
+  const getAccessToken = createDisneyLogin()
+  return {
+    provider: 'disney',
+    resolveId: (show) =>
+      providerIdFrom(
+        show,
+        'Disney+ ID',
+        show.disneyId,
+        show.disneyUrl,
+        parseDisneyIdFromUrl
+      ),
+    latestEpisode: (disneyId) =>
+      getLatestAvailableEpisodeForTitle(disneyId, getAccessToken),
+    login: {
+      flag: 'disneyCookieAlertSentAt',
+      alertName: 'Disney+ refresh token alert',
+      setReason: 'Disney auth alert flag set',
+      clearedReason: 'cleared Disney auth alert flag for',
+    },
+    aniListFallback: true,
+  }
 }

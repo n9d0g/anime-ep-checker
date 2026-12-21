@@ -1,3 +1,9 @@
+import { parseNetflixIdFromUrl } from '../shared/provider-urls.ts'
+import {
+  ProviderLoginError,
+  providerIdFrom,
+  type ProviderAdapter,
+} from './provider-adapter.ts'
 import type { EpisodeSnapshot, SeasonEpisodeAvailability } from './types.ts'
 
 const USER_AGENT =
@@ -57,7 +63,7 @@ interface JsonGraph {
   >
 }
 
-export class NetflixAuthError extends Error {
+export class NetflixAuthError extends ProviderLoginError {
   constructor(message: string) {
     super(message)
     this.name = 'NetflixAuthError'
@@ -350,4 +356,25 @@ export async function getLatestAvailableEpisodeForTitle(
   }
 
   return null
+}
+
+/** Netflix logs in with the NETFLIX_COOKIE secret. */
+export const netflixAdapter: ProviderAdapter = {
+  provider: 'netflix',
+  resolveId: (show) =>
+    providerIdFrom(
+      show,
+      'Netflix title ID',
+      show.netflixId,
+      show.netflixUrl,
+      parseNetflixIdFromUrl
+    ),
+  latestEpisode: getLatestAvailableEpisodeForTitle,
+  login: {
+    flag: 'netflixCookieAlertSentAt',
+    alertName: 'Netflix cookie refresh alert',
+    setReason: 'Netflix cookie alert flag set',
+    clearedReason: 'cleared Netflix auth alert flag for',
+  },
+  aniListFallback: false,
 }
