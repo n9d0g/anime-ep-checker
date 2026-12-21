@@ -1,10 +1,5 @@
 import { sleep } from './sleep.ts'
-import {
-  hasDiscordConfig,
-  sendMalRateLimitAlert,
-  sendRelatedAnimeAlert,
-} from './discord.ts'
-import type { DiscordConfig } from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import {
   fetchMalAnimeSummary,
   fetchRelatedAnime,
@@ -57,13 +52,14 @@ interface RelatedAnimeSyncResult {
 
 export async function syncRelatedAnimeAlerts({
   state,
-  discord,
+  alerts,
   now = new Date(),
   dryRun = false,
 }: {
   state: StateFile
-  discord: DiscordConfig
+  alerts: Alerts
   now?: Date
+  /** Leaves state untouched; the alerts themselves are only logged. */
   dryRun?: boolean
 }): Promise<RelatedAnimeSyncResult> {
   const reasons: string[] = []
@@ -86,20 +82,18 @@ export async function syncRelatedAnimeAlerts({
       `  MAL rate limited (HTTP ${httpStatus}) after ${checked}/${total} titles; stopping until next Sunday`
     )
 
-    if (dryRun) {
-      return { changed: false, reasons }
+    try {
+      await alerts.send({ kind: 'mal-rate-limit', httpStatus, checked, total })
+    } catch (error) {
+      console.warn(
+        `  MAL rate limit alert failed: ${
+          error instanceof Error ? error.message : error
+        }`
+      )
     }
 
-    if (hasDiscordConfig(discord)) {
-      try {
-        await sendMalRateLimitAlert({ discord, httpStatus, checked, total })
-      } catch (error) {
-        console.warn(
-          `  MAL rate limit alert failed: ${
-            error instanceof Error ? error.message : error
-          }`
-        )
-      }
+    if (dryRun) {
+      return { changed: false, reasons }
     }
 
     state.meta = {
@@ -197,34 +191,16 @@ export async function syncRelatedAnimeAlerts({
         continue
       }
 
-      if (dryRun) {
-        console.log(
-          `  Would send related anime alert: ${related.title} (${related.relationTypeFormatted} of ${entry.title})`
-        )
-        continue
-      }
-
-      if (!hasDiscordConfig(discord)) {
-        console.log(
-          `  Discord not configured; skipping related anime alert for ${related.title}`
-        )
-        recorded.delete(related.malId)
-        continue
-      }
-
       try {
         await sleep(MAL_REQUEST_DELAY_MS)
         const summary = await fetchMalAnimeSummary(related.malId)
-        await sendRelatedAnimeAlert({
-          discord,
+        await alerts.send({
+          kind: 'related-anime',
           source: entry,
           related,
           summary,
         })
         alertedThisRun.add(related.malId)
-        console.log(
-          `  Related anime alert: ${related.title} (${related.relationTypeFormatted} of ${entry.title})`
-        )
         reasons.push(`related anime ${related.title} (${entry.title})`)
       } catch (error) {
         console.warn(

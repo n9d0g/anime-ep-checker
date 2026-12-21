@@ -3,12 +3,7 @@
 // provider-login alerts (Netflix cookie, Disney+ refresh token).
 import { getLatestAiredEpisode } from './anilist.ts'
 import { getLatestAvailableEpisodeForSeries } from './crunchyroll.ts'
-import {
-  hasDiscordBotConfig,
-  sendDisneyAuthAlert,
-  sendNetflixCookieAlert,
-  type DiscordConfig,
-} from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import {
   DisneyAuthError,
   getLatestAvailableEpisodeForTitle as getLatestDisneyEpisode,
@@ -133,7 +128,6 @@ const LOGIN_ALERTS: Record<
     /** State-change reasons. */
     setReason: string
     clearedReason: string
-    send: (discord: DiscordConfig) => Promise<void>
   }
 > = {
   netflix: {
@@ -141,14 +135,12 @@ const LOGIN_ALERTS: Record<
     alertName: 'Netflix cookie refresh alert',
     setReason: 'Netflix cookie alert flag set',
     clearedReason: 'cleared Netflix auth alert flag for',
-    send: sendNetflixCookieAlert,
   },
   disney: {
     flag: 'disneyCookieAlertSentAt',
     alertName: 'Disney+ refresh token alert',
     setReason: 'Disney auth alert flag set',
     clearedReason: 'cleared Disney auth alert flag for',
-    send: sendDisneyAuthAlert,
   },
 }
 
@@ -159,15 +151,13 @@ const LOGIN_ALERTS: Record<
  * to AniList.
  */
 export function createProviderLookup({
-  discord,
-  dryRun,
+  alerts,
   state,
   now,
   noteStateChange,
   fetchEpisode = fetchLatestEpisode,
 }: {
-  discord: DiscordConfig
-  dryRun: boolean
+  alerts: Alerts
   state: StateFile
   now: Date
   noteStateChange: (reason: string) => void
@@ -185,12 +175,7 @@ export function createProviderLookup({
       return
     }
 
-    if (!dryRun && hasDiscordBotConfig(discord)) {
-      await alert.send(discord)
-      console.log(`  ${alert.alertName} sent via Discord bot`)
-    } else if (!dryRun) {
-      console.log(`  Discord bot not configured; skipping ${alert.alertName}`)
-    }
+    await alerts.send({ kind: 'provider-login', provider })
 
     state.meta = { ...state.meta, [alert.flag]: now.toISOString() }
     noteStateChange(alert.setReason)

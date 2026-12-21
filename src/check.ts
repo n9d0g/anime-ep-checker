@@ -7,12 +7,7 @@ import {
   shouldSaveAiringSchedule,
 } from './airing-schedule.ts'
 import { getShowState, getTimingStatus } from './compare.ts'
-import {
-  hasDiscordConfig,
-  sendEpisodeAlert,
-  sendWaitingAlert,
-  type DiscordConfig,
-} from './discord.ts'
+import { createAlerts, type Alerts } from './alerts.ts'
 import { syncWatchingDashboard } from './discord-dashboard.ts'
 import {
   clearGoogleCalendarEventForEpisode,
@@ -93,7 +88,8 @@ interface AppBadgeRun {
 export interface CheckOptions {
   showsPath?: string
   statePath?: string
-  discord?: DiscordConfig
+  /** Where alerts go; defaults to Discord, or the logger on a dry run. */
+  alerts?: Alerts
   calendar?: GoogleCalendarConfig
   /** Provider lookup for Crunchyroll and Netflix shows. */
   fetchEpisode?: FetchEpisode
@@ -106,7 +102,7 @@ export interface CheckOptions {
 }
 
 async function announceEpisode({
-  discord,
+  alerts,
   calendarConfig,
   dryRun,
   show,
@@ -118,7 +114,7 @@ async function announceEpisode({
   noteStateChange,
   appBadge,
 }: {
-  discord: DiscordConfig
+  alerts: Alerts
   calendarConfig: GoogleCalendarConfig
   dryRun: boolean
   appBadge: AppBadgeRun
@@ -136,14 +132,20 @@ async function announceEpisode({
   console.log(`  Episode ${episodeNumber} is available`)
   console.log(`  Timing: ${timingStatus}`)
 
-  if (!dryRun) {
-    if (hasDiscordConfig(discord)) {
+  await alerts.send({
+    kind: 'drop',
+    show,
+    latestSnapshot,
+    episodeNumber,
+    timingStatus,
+    expectedDropAt,
+    actualDropAt,
+    loadExtras: async () => {
       const discussionUrl = await findAnimeDiscussionUrl(
         show.title || show.id,
         episodeNumber,
         show.redditSearchTitle
       )
-
       console.log(`  Reddit discussion: ${discussionUrl}`)
 
       let malDetails = null
@@ -153,44 +155,32 @@ async function announceEpisode({
           malDetails = malResult.details
         }
       }
+      return { discussionUrl, malDetails }
+    },
+  })
 
-      await sendEpisodeAlert({
-        discord,
-        show,
-        latestSnapshot,
+  if (!dryRun) {
+    // The alert is already out, so a Calendar failure must not fail the show
+    // (that would skip saving state and re-send the alert next run).
+    try {
+      const calendarCleared = await clearGoogleCalendarEventForEpisode(
+        calendarConfig,
+        showId,
         episodeNumber,
-        timingStatus,
-        expectedDropAt,
-        actualDropAt,
-        discussionUrl,
-        malDetails,
-      })
-      console.log('  Discord alert sent')
-
-      // The alert is already out, so a Calendar failure must not fail the show
-      // (that would skip saving state and re-send the alert next run).
-      try {
-        const calendarCleared = await clearGoogleCalendarEventForEpisode(
-          calendarConfig,
-          showId,
-          episodeNumber,
-          state
+        state
+      )
+      if (calendarCleared) {
+        noteStateChange(
+          `Google Calendar event cleared for ${show.title || showId} ep ${episodeNumber}`
         )
-        if (calendarCleared) {
-          noteStateChange(
-            `Google Calendar event cleared for ${show.title || showId} ep ${episodeNumber}`
-          )
-          console.log('  Google Calendar event cleared')
-        }
-      } catch (error) {
-        console.warn(
-          `  Google Calendar clear failed: ${
-            error instanceof Error ? error.message : error
-          }`
-        )
+        console.log('  Google Calendar event cleared')
       }
-    } else {
-      console.log('  Discord not configured; skipping alert')
+    } catch (error) {
+      console.warn(
+        `  Google Calendar clear failed: ${
+          error instanceof Error ? error.message : error
+        }`
+      )
     }
 
     const notice: DropNotice = {
@@ -229,7 +219,7 @@ function logSkippedLookup(plan: Exclude<LookupPlan, { kind: 'look_up' }>) {
 async function applyDecision(
   decision: ShowDecision,
   {
-    discord,
+    alerts,
     calendarConfig,
     dryRun,
     appBadge,
@@ -237,7 +227,7 @@ async function applyDecision(
     state,
     noteStateChange,
   }: {
-    discord: DiscordConfig
+    alerts: Alerts
     calendarConfig: GoogleCalendarConfig
     dryRun: boolean
     appBadge: AppBadgeRun
@@ -274,7 +264,7 @@ async function applyDecision(
 
     case 'episode_alert':
       await announceEpisode({
-        discord,
+        alerts,
         calendarConfig,
         dryRun,
         appBadge,
@@ -296,21 +286,14 @@ async function applyDecision(
       console.log(
         `  Episode ${decision.episodeNumber} is past its drop; sending still-waiting alert`
       )
-      if (!dryRun) {
-        if (hasDiscordConfig(discord)) {
-          await sendWaitingAlert({
-            discord,
-            show,
-            episodeNumber: decision.episodeNumber,
-            expectedDropAt: decision.expectedDropAt,
-            airedAt: decision.airedAt,
-            announcedBreak: decision.announcedBreak,
-          })
-          console.log('  Discord still-waiting alert sent')
-        } else {
-          console.log('  Discord not configured; skipping still-waiting alert')
-        }
-      }
+      await alerts.send({
+        kind: 'still-waiting',
+        show,
+        episodeNumber: decision.episodeNumber,
+        expectedDropAt: decision.expectedDropAt,
+        airedAt: decision.airedAt,
+        announcedBreak: decision.announcedBreak,
+      })
       state.shows[showId] = decision.state
       noteStateChange(
         `still-waiting alert ${showName} ep ${decision.episodeNumber}`
@@ -325,14 +308,6 @@ async function applyDecision(
   }
 }
 
-function getDiscordConfigFromEnv(): DiscordConfig {
-  return {
-    botToken: process.env.DISCORD_BOT_TOKEN,
-    channelId: process.env.DISCORD_CHANNEL_ID,
-    webhookUrl: process.env.DISCORD_WEBHOOK_URL,
-  }
-}
-
 function getDiscordDashboardConfigFromEnv() {
   return {
     botToken: process.env.DISCORD_BOT_TOKEN,
@@ -343,10 +318,10 @@ function getDiscordDashboardConfigFromEnv() {
 export async function checkShows({
   showsPath = SHOWS_PATH,
   statePath = STATE_PATH,
-  discord = getDiscordConfigFromEnv(),
   calendar: calendarConfig = getGoogleCalendarConfigFromEnv(),
   fetchEpisode = fetchLatestEpisode,
   dryRun = false,
+  alerts = createAlerts({ dryRun }),
   force = false,
   appBadge: appBadgeConfig = getAppBadgePushConfigFromEnv(),
   announcementChecks = true,
@@ -372,8 +347,7 @@ export async function checkShows({
   }
 
   const providers = createProviderLookup({
-    discord,
-    dryRun,
+    alerts,
     state,
     now,
     noteStateChange,
@@ -494,7 +468,7 @@ export async function checkShows({
       }
 
       await applyDecision(decision, {
-        discord,
+        alerts,
         calendarConfig,
         dryRun,
         appBadge,
@@ -535,9 +509,8 @@ export async function checkShows({
   try {
     const malStatusResult = await syncMalStatusAlerts({
       state,
-      discord,
+      alerts,
       now,
-      dryRun,
     })
     if (malStatusResult.changed) {
       stateChangeReasons.push(...malStatusResult.reasons)
@@ -555,7 +528,7 @@ export async function checkShows({
     try {
       const ptwResult = await syncPlanToWatchAlerts({
         state,
-        discord,
+        alerts,
         now,
         dryRun,
       })
@@ -578,9 +551,8 @@ export async function checkShows({
     try {
       const returnResult = await syncReturnAnnouncements({
         state,
-        discord,
+        alerts,
         now,
-        dryRun,
       })
       if (returnResult.changed) {
         stateChangeReasons.push(...returnResult.reasons)
@@ -601,7 +573,7 @@ export async function checkShows({
     try {
       const relatedResult = await syncRelatedAnimeAlerts({
         state,
-        discord,
+        alerts,
         now,
         dryRun,
       })
@@ -622,9 +594,8 @@ export async function checkShows({
   try {
     const karmaResult = await syncKarmaRanking({
       state,
-      discord,
+      alerts,
       now,
-      dryRun,
     })
     if (karmaResult.changed) {
       stateChangeReasons.push(...karmaResult.reasons)
@@ -642,7 +613,7 @@ export async function checkShows({
     try {
       const redditResult = await syncRedditUserFeeds({
         state,
-        discord,
+        alerts,
         now,
         dryRun,
         force,
@@ -667,9 +638,8 @@ export async function checkShows({
       const announcedResult = await syncAnnouncedBreaks({
         shows,
         state,
-        discord,
+        alerts,
         now,
-        dryRun,
       })
       if (announcedResult.changed) {
         stateChangeReasons.push(...announcedResult.reasons)
@@ -689,9 +659,8 @@ export async function checkShows({
       const scoreResult = await syncMalScoreAlerts({
         shows,
         state,
-        discord,
+        alerts,
         now,
-        dryRun,
       })
       if (scoreResult.changed) {
         stateChangeReasons.push(...scoreResult.reasons)

@@ -1,6 +1,5 @@
 import { getShowState } from './compare.ts'
-import { hasDiscordBotConfig, sendMalScoreAlert } from './discord.ts'
-import type { DiscordConfig } from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import { fetchMalAnimeDetails } from './mal.ts'
 import type { Show, StateFile } from '../shared/types.ts'
 
@@ -14,15 +13,13 @@ interface MalScoreSyncResult {
 export async function syncMalScoreAlerts({
   shows,
   state,
-  discord,
+  alerts,
   now = new Date(),
-  dryRun = false,
 }: {
   shows: Show[]
   state: StateFile
-  discord: DiscordConfig
+  alerts: Alerts
   now?: Date
-  dryRun?: boolean
 }): Promise<MalScoreSyncResult> {
   let changed = false
   const reasons: string[] = []
@@ -70,23 +67,14 @@ export async function syncMalScoreAlerts({
 
     const direction = currentScore > previousScore ? 'pickup' : 'drop'
 
-    if (!dryRun && hasDiscordBotConfig(discord)) {
-      await sendMalScoreAlert({
-        discord,
-        show,
-        previousScore,
-        newScore: currentScore,
-        direction,
-        coverUrl: result.details.coverUrl,
-      })
-      console.log(
-        `  MAL score ${direction} alert for ${showTitle(show)}: ${previousScore.toFixed(2)} → ${currentScore.toFixed(2)}`
-      )
-    } else if (dryRun) {
-      console.log(
-        `  Would send MAL score ${direction} alert for ${showTitle(show)}`
-      )
-    }
+    await alerts.send({
+      kind: 'mal-score',
+      show,
+      previousScore,
+      newScore: currentScore,
+      direction,
+      coverUrl: result.details.coverUrl,
+    })
 
     state.shows[show.id] = {
       ...showState,

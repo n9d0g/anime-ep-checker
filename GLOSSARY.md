@@ -91,6 +91,10 @@ _Avoid_: Delay, late release
 
 ### Checking
 
+**Alert**:
+A Discord message the checker sends about something that happened: a drop, an episode still waiting, an announced break, a karma ranking and so on. With Discord not set up, an alert is skipped and counts as sent, so it never goes out later.
+_Avoid_: Notification
+
 **Episode snapshot**:
 What a provider reports as a show's latest available episode at one moment.
 _Avoid_: Latest episode, provider episode

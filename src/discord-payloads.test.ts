@@ -7,23 +7,7 @@ import {
   buildShowDashboardRow,
 } from './dashboard.ts'
 import type { ShowDashboardRow } from './dashboard.ts'
-import {
-  sendAnnouncedBreakAlert,
-  sendDisneyAuthAlert,
-  sendEpisodeAlert,
-  sendKarmaRankingAlert,
-  sendMalRateLimitAlert,
-  sendMalScoreAlert,
-  sendMalStatusAlert,
-  sendNetflixCookieAlert,
-  sendPlanToWatchAlert,
-  sendRedditFeedErrorAlert,
-  sendRedditPostAlert,
-  sendRelatedAnimeAlert,
-  sendReturnAnnouncementAlert,
-  sendWaitingAlert,
-  type DiscordConfig,
-} from './discord.ts'
+import { discordAlerts, type DiscordConfig } from './discord.ts'
 import type { EpisodeSnapshot } from './types.ts'
 import type { Show, ShowState, StateFile } from '../shared/types.ts'
 
@@ -188,28 +172,30 @@ const bareSnapshot: EpisodeSnapshot = {
 
 for (const [path, discord] of Object.entries(CONFIGS)) {
   test(`episode alert, full (${path})`, async () => {
-    await sendEpisodeAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'drop',
       show,
       latestSnapshot: snapshot,
       episodeNumber: 3,
       timingStatus: 'late',
       expectedDropAt: '2026-10-17T15:00:00.000Z',
       actualDropAt: '2026-10-17T15:42:00.000Z',
-      discussionUrl: 'https://www.reddit.com/r/anime/comments/abc/frieren/',
-      malDetails: {
-        watched: 2,
-        total: 12,
-        meanScore: 9.312,
-        coverUrl: 'https://cdn.myanimelist.net/images/anime/1/frieren.jpg',
-      },
+      loadExtras: async () => ({
+        discussionUrl: 'https://www.reddit.com/r/anime/comments/abc/frieren/',
+        malDetails: {
+          watched: 2,
+          total: 12,
+          meanScore: 9.312,
+          coverUrl: 'https://cdn.myanimelist.net/images/anime/1/frieren.jpg',
+        },
+      }),
     })
     check(`episode alert, full (${path})`)
   })
 
   test(`episode alert, bare (${path})`, async () => {
-    await sendEpisodeAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'drop',
       show: bareShow,
       latestSnapshot: bareSnapshot,
       episodeNumber: 4,
@@ -220,8 +206,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`waiting alert (${path})`, async () => {
-    await sendWaitingAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'still-waiting',
       show,
       episodeNumber: 4,
       expectedDropAt: '2026-10-24T15:00:00.000Z',
@@ -230,8 +216,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`waiting alert, provider lag (${path})`, async () => {
-    await sendWaitingAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'still-waiting',
       show,
       episodeNumber: 4,
       expectedDropAt: '2026-10-24T15:00:00.000Z',
@@ -241,8 +227,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`waiting alert, announced break (${path})`, async () => {
-    await sendWaitingAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'still-waiting',
       show,
       episodeNumber: 4,
       expectedDropAt: '2026-10-24T15:00:00.000Z',
@@ -259,8 +245,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`announced break alert (${path})`, async () => {
-    await sendAnnouncedBreakAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'announced-break',
       show,
       episodeNumber: 4,
       newDate: '2026-10-31',
@@ -270,8 +256,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`return announcement alert (${path})`, async () => {
-    await sendReturnAnnouncementAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'return-announcement',
       show,
       announcement: {
         returnsOn: '2027-07-04',
@@ -285,8 +271,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`return announcement alert, rough and no source (${path})`, async () => {
-    await sendReturnAnnouncementAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'return-announcement',
       show: bareShow,
       announcement: {
         returnsOn: null,
@@ -300,8 +286,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`announced break alert, TBA (${path})`, async () => {
-    await sendAnnouncedBreakAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'announced-break',
       show: bareShow,
       episodeNumber: 4,
       newDate: null,
@@ -311,8 +297,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`waiting alert, bare (${path})`, async () => {
-    await sendWaitingAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'still-waiting',
       show: bareShow,
       episodeNumber: 4,
       expectedDropAt: '2026-10-24T15:00:00.000Z',
@@ -321,8 +307,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`MAL score pickup (${path})`, async () => {
-    await sendMalScoreAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'mal-score',
       show,
       previousScore: 9.1,
       newScore: 9.25,
@@ -334,8 +320,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`MAL score drop (${path})`, async () => {
-    await sendMalScoreAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'mal-score',
       show: { ...bareShow, malId: 1 },
       previousScore: 8.5,
       newScore: 8.4,
@@ -345,8 +331,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`MAL status down (${path})`, async () => {
-    await sendMalStatusAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'mal-status',
       status: 'down',
       downSince: '2026-10-22T10:00:00.000Z',
     })
@@ -354,8 +340,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`MAL status up (${path})`, async () => {
-    await sendMalStatusAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'mal-status',
       status: 'up',
       downSince: '2026-10-22T10:00:00.000Z',
       now: NOW,
@@ -364,8 +350,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`MAL rate limit, partway (${path})`, async () => {
-    await sendMalRateLimitAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'mal-rate-limit',
       httpStatus: 429,
       checked: 4,
       total: 9,
@@ -374,8 +360,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`MAL rate limit, before list (${path})`, async () => {
-    await sendMalRateLimitAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'mal-rate-limit',
       httpStatus: 403,
       checked: 0,
       total: 0,
@@ -384,8 +370,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`plan-to-watch airing (${path})`, async () => {
-    await sendPlanToWatchAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'plan-to-watch',
       reason: 'airing',
       entry: {
         malId: 100,
@@ -401,8 +387,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`plan-to-watch upcoming (${path})`, async () => {
-    await sendPlanToWatchAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'plan-to-watch',
       reason: 'upcoming',
       entry: {
         malId: 101,
@@ -418,8 +404,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`related anime with summary (${path})`, async () => {
-    await sendRelatedAnimeAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'related-anime',
       source: { malId: 52991, title: 'Frieren' },
       related: {
         malId: 200,
@@ -440,8 +426,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`related anime without summary (${path})`, async () => {
-    await sendRelatedAnimeAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'related-anime',
       source: { malId: 52991, title: 'Frieren' },
       related: {
         malId: 201,
@@ -456,8 +442,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`Reddit post (${path})`, async () => {
-    await sendRedditPostAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'feed-post',
       source: { kind: 'reddit', username: 'someone' },
       post: {
         title: 'Weekly thread',
@@ -469,8 +455,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`Reddit post without subreddit (${path})`, async () => {
-    await sendRedditPostAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'feed-post',
       source: { kind: 'reddit', username: 'someone' },
       post: {
         title: 'Profile post',
@@ -482,8 +468,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`Site feed post (${path})`, async () => {
-    await sendRedditPostAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'feed-post',
       source: {
         kind: 'rss',
         url: 'https://example.com/feed/',
@@ -499,8 +485,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`Site ranking post with chart (${path})`, async () => {
-    await sendRedditPostAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'feed-post',
       source: {
         kind: 'rss',
         url: 'https://example.com/feed/',
@@ -519,8 +505,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`Karma ranking (${path})`, async () => {
-    await sendKarmaRankingAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'karma-ranking',
       week: { weekEnding: '2026-11-22' },
       entries: [
         {
@@ -544,8 +530,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`Karma ranking across months (${path})`, async () => {
-    await sendKarmaRankingAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'karma-ranking',
       week: { weekEnding: '2026-12-06' },
       entries: [
         {
@@ -561,8 +547,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`Site feed error (${path})`, async () => {
-    await sendRedditFeedErrorAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'feed-error',
       source: {
         kind: 'rss',
         url: 'https://example.com/feed/',
@@ -574,8 +560,8 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 
   test(`Reddit feed error (${path})`, async () => {
-    await sendRedditFeedErrorAlert({
-      discord,
+    await discordAlerts(discord).send({
+      kind: 'feed-error',
       source: { kind: 'reddit', username: 'someone' },
       status: 403,
     })
@@ -583,40 +569,31 @@ for (const [path, discord] of Object.entries(CONFIGS)) {
   })
 }
 
-test('Netflix cookie alert (bot)', async () => {
-  await sendNetflixCookieAlert(BOT)
-  check('Netflix cookie alert (bot)')
-})
-
-test('Disney auth alert (bot)', async () => {
-  await sendDisneyAuthAlert(BOT)
-  check('Disney auth alert (bot)')
-})
-
-test('bot-only alerts refuse a webhook-only config', async () => {
-  await assert.rejects(sendNetflixCookieAlert(WEBHOOK), {
-    message:
-      'Netflix cookie alert requires DISCORD_BOT_TOKEN + DISCORD_CHANNEL_ID.',
+for (const [path, discord] of Object.entries(CONFIGS)) {
+  test(`Netflix cookie alert (${path})`, async () => {
+    await discordAlerts(discord).send({
+      kind: 'provider-login',
+      provider: 'netflix',
+    })
+    check(`Netflix cookie alert (${path})`)
   })
-  await assert.rejects(sendDisneyAuthAlert(WEBHOOK), {
-    message:
-      'Disney+ auth alert requires DISCORD_BOT_TOKEN + DISCORD_CHANNEL_ID.',
-  })
-  assert.equal(requests.length, 0)
-})
 
-test('alerts refuse an empty Discord config', async () => {
-  await assert.rejects(
-    sendRedditFeedErrorAlert({
-      discord: {},
-      source: { kind: 'reddit', username: 'someone' },
-      status: 500,
-    }),
-    {
-      message:
-        'Discord not configured. Set DISCORD_BOT_TOKEN + DISCORD_CHANNEL_ID (preferred) or DISCORD_WEBHOOK_URL.',
-    }
-  )
+  test(`Disney auth alert (${path})`, async () => {
+    await discordAlerts(discord).send({
+      kind: 'provider-login',
+      provider: 'disney',
+    })
+    check(`Disney auth alert (${path})`)
+  })
+}
+
+test('with no Discord config, alerts are skipped and nothing is sent', async () => {
+  const outcome = await discordAlerts({}).send({
+    kind: 'feed-error',
+    source: { kind: 'reddit', username: 'someone' },
+    status: 500,
+  })
+  assert.equal(outcome, 'skipped')
   assert.equal(requests.length, 0)
 })
 

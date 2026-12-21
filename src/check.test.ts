@@ -3,16 +3,16 @@ import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, test, vi } from 'vite-plus/test'
+import { createAlertRecorder, type Alert } from './alerts.ts'
 import { checkShows, type CheckOptions } from './check.ts'
 import { resetDisneyAuthForRun } from './disney.ts'
 import { NetflixAuthError } from './netflix.ts'
 import type { EpisodeSnapshot } from './types.ts'
 import type { Show, ShowState, StateFile } from '../shared/types.ts'
 
-const WEBHOOK_URL = 'https://discord.test/webhook'
-const DISCORD_BOT_MESSAGES = 'https://discord.com/api/v10/channels/'
 const ANILIST_URL = 'https://graphql.anilist.co'
 
+/** The run's alerts, one line each: "drop frieren ep 3 — "Episode 3"". */
 let alerts: string[]
 /** AniList airing schedule served by the stubbed fetch. */
 let anilistNodes: Array<{ episode: number; airingAt: number }>
@@ -24,19 +24,8 @@ beforeEach(() => {
   process.env.NODE_ENV = 'test'
   delete process.env.DISNEY_REFRESH_TOKEN
   resetDisneyAuthForRun()
-  globalThis.fetch = (async (
-    input: string | URL | Request,
-    init?: RequestInit
-  ) => {
+  globalThis.fetch = (async (input: string | URL | Request) => {
     const url = String(input instanceof Request ? input.url : input)
-    if (url.startsWith(WEBHOOK_URL)) {
-      alerts.push(JSON.parse(String(init?.body)).embeds[0].title)
-      return new Response(null, { status: 204 })
-    }
-    if (url.startsWith(DISCORD_BOT_MESSAGES) && init?.method === 'POST') {
-      alerts.push(JSON.parse(String(init.body)).embeds[0].title)
-      return Response.json({ id: 'message-1' })
-    }
     if (url === ANILIST_URL) {
       return Response.json({
         data: {
@@ -112,6 +101,22 @@ function snapshot(show: Show, episode: number): EpisodeSnapshot {
   }
 }
 
+function alertLine(alert: Alert): string {
+  switch (alert.kind) {
+    case 'drop': {
+      const title = alert.latestSnapshot.episode.title
+      const line = `drop ${alert.show.id} ep ${alert.episodeNumber}`
+      return title ? `${line} — "${title}"` : line
+    }
+    case 'still-waiting':
+      return `still-waiting ${alert.show.id} ep ${alert.episodeNumber}`
+    case 'provider-login':
+      return `provider-login ${alert.provider}`
+    default:
+      return alert.kind
+  }
+}
+
 async function setup(shows: Show[], state: StateFile) {
   const dir = await mkdtemp(join(tmpdir(), 'check-test-'))
   const showsPath = join(dir, 'shows.json')
@@ -119,17 +124,23 @@ async function setup(shows: Show[], state: StateFile) {
   await writeFile(showsPath, JSON.stringify({ shows }))
   await writeFile(statePath, JSON.stringify(state))
 
-  const run = (options: Partial<CheckOptions> = {}) =>
-    checkShows({
-      showsPath,
-      statePath,
-      discord: { webhookUrl: WEBHOOK_URL },
-      calendar: {},
-      force: true,
-      // Covered by announced-breaks.test.ts.
-      announcementChecks: false,
-      ...options,
-    })
+  const run = async (options: Partial<CheckOptions> = {}) => {
+    const recorder = createAlertRecorder()
+    try {
+      return await checkShows({
+        showsPath,
+        statePath,
+        alerts: recorder,
+        calendar: {},
+        force: true,
+        // Covered by announced-breaks.test.ts.
+        announcementChecks: false,
+        ...options,
+      })
+    } finally {
+      alerts.push(...recorder.sent.map(alertLine))
+    }
+  }
   const savedState = async () =>
     JSON.parse(await readFile(statePath, 'utf8')) as StateFile
 
@@ -149,8 +160,8 @@ test('alerts each show with a new episode and records it in state', async () => 
   })
 
   assert.deepEqual(alerts, [
-    '✅ frieren s1e3 out now — "Episode 3"',
-    '✅ dandadan s1e6 out now — "Episode 6"',
+    'drop frieren ep 3 — "Episode 3"',
+    'drop dandadan ep 6 — "Episode 6"',
   ])
   const state = await savedState()
   assert.equal(state.shows.frieren.lastEpisodeNumber, '3')
@@ -171,14 +182,14 @@ test('keeps checking other shows when one provider call throws', async () => {
   const result = await run({ fetchEpisode })
 
   assert.deepEqual(result.failedShows, ['frieren'])
-  assert.deepEqual(alerts, ['✅ dandadan s1e6 out now — "Episode 6"'])
+  assert.deepEqual(alerts, ['drop dandadan ep 6 — "Episode 6"'])
   const state = await savedState()
   assert.equal(state.shows.frieren.lastEpisodeNumber, '2')
   assert.equal(state.shows.dandadan.lastEpisodeNumber, '6')
 
   alerts = []
   await run({ fetchEpisode })
-  const episodeAlerts = alerts.filter((alert) => alert.includes('is out'))
+  const episodeAlerts = alerts.filter((alert) => alert.startsWith('drop'))
   assert.deepEqual(episodeAlerts, [])
 })
 
@@ -201,7 +212,7 @@ test('records the episode when clearing its calendar entry fails', async () => {
   })
 
   assert.deepEqual(result.failedShows, [])
-  assert.deepEqual(alerts, ['✅ frieren s1e3 out now — "Episode 3"'])
+  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
   assert.equal((await savedState()).shows.frieren.lastEpisodeNumber, '3')
 })
 
@@ -293,7 +304,7 @@ test('first sight of a show alerts the snapshot episode as a catch-up', async ()
     }),
   })
 
-  assert.deepEqual(alerts, ['✅ frieren s1e3 out now — "Episode 3"'])
+  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
   const saved = (await savedState()).shows.frieren
   assert.equal(saved.lastEpisodeNumber, '3')
   assert.equal(saved.lastEpisodeId, 'ep-3')
@@ -309,7 +320,7 @@ test('first sight without season episodes counts from the start episode', async 
   await run({ fetchEpisode: async () => snapshot(frieren, 3) })
 
   // The provider's episode 3 becomes the season's episode 1 (offset 2).
-  assert.deepEqual(alerts, ['✅ frieren s1e1 out now — "Episode 3"'])
+  assert.deepEqual(alerts, ['drop frieren ep 1 — "Episode 3"'])
   const saved = (await savedState()).shows.frieren
   assert.equal(saved.lastEpisodeNumber, '1')
   assert.equal(saved.episodeOffset, 2)
@@ -382,7 +393,7 @@ test('a new episode for a tracked show alerts the next drop', async () => {
   // Even when the provider is two episodes ahead, only the next drop is sent.
   await run({ fetchEpisode: async () => snapshot(frieren, 4) })
 
-  assert.deepEqual(alerts, ['✅ frieren s1e3 out now — "Episode 4"'])
+  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 4"'])
   const saved = (await savedState()).shows.frieren
   assert.equal(saved.lastEpisodeNumber, '3')
   assert.equal(saved.lastEpisodeId, 'ep-4')
@@ -398,7 +409,7 @@ test('a late episode gets one still-waiting alert', async () => {
 
   await run({ fetchEpisode })
 
-  assert.deepEqual(alerts, ['🤔 frieren — Episode 3 not on Crunchyroll yet.'])
+  assert.deepEqual(alerts, ['still-waiting frieren ep 3'])
   const saved = (await savedState()).shows.frieren
   assert.deepEqual(saved, {
     ...showState(2),
@@ -469,7 +480,7 @@ test('inside the drop window a show is looked up and alerted', async () => {
 
   await run({ force: false, fetchEpisode: async () => snapshot(frieren, 3) })
 
-  assert.deepEqual(alerts, ['✅ frieren s1e3 out now — "Episode 3"'])
+  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
   assert.equal((await savedState()).shows.frieren.lastEpisodeNumber, '3')
 })
 
@@ -513,7 +524,7 @@ test('an AniList break moves the drop window and is saved once', async () => {
   vi.setSystemTime(Date.parse('2026-09-22T15:00:00.000Z'))
   await run({ force: false, fetchEpisode: counter.fetchEpisode })
   assert.deepEqual(counter.fetched, ['frieren'])
-  assert.deepEqual(alerts, ['✅ frieren s1e3 out now — "Episode 3"'])
+  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
 })
 
 test('an AniList failure keeps the saved airing schedule', async () => {
@@ -537,7 +548,7 @@ test('an AniList failure keeps the saved airing schedule', async () => {
   const result = await run({ fetchEpisode: async () => snapshot(frieren, 3) })
 
   assert.deepEqual(result.failedShows, [])
-  assert.deepEqual(alerts, ['✅ frieren s1e3 out now — "Episode 3"'])
+  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
   assert.deepEqual((await savedState()).shows.frieren.airingSchedule, saved)
 })
 
@@ -562,8 +573,6 @@ function makeDisneyShow(id: string, malId: number): Show {
   }
 }
 
-const BOT_DISCORD = { botToken: 'bot-token', channelId: 'channel-1' }
-
 test('a Netflix login failure alerts once and skips the other Netflix shows', async () => {
   const sakamoto = makeNetflixShow('sakamoto')
   const dandadan = makeNetflixShow('dandadan')
@@ -581,33 +590,31 @@ test('a Netflix login failure alerts once and skips the other Netflix shows', as
   })
 
   const first = await run({
-    discord: BOT_DISCORD,
     fetchEpisode: failing.fetchEpisode,
   })
 
   assert.deepEqual(first.failedShows, [])
   assert.deepEqual(failing.fetched, ['sakamoto', 'frieren'])
   assert.deepEqual(alerts, [
-    'Netflix cookie needs refresh',
-    '✅ frieren s1e3 out now — "Episode 3"',
+    'provider-login netflix',
+    'drop frieren ep 3 — "Episode 3"',
   ])
   const flaggedAt = (await savedState()).meta?.netflixCookieAlertSentAt
   assert.ok(flaggedAt)
   assert.equal((await savedState()).shows.sakamoto.lastEpisodeNumber, '2')
 
   alerts = []
-  await run({ discord: BOT_DISCORD, fetchEpisode: failing.fetchEpisode })
-  assert.deepEqual(alerts, ['🤔 frieren — Episode 4 not on Crunchyroll yet.'])
+  await run({ fetchEpisode: failing.fetchEpisode })
+  assert.deepEqual(alerts, ['still-waiting frieren ep 4'])
   assert.equal((await savedState()).meta?.netflixCookieAlertSentAt, flaggedAt)
 
   alerts = []
   await run({
-    discord: BOT_DISCORD,
     fetchEpisode: async (show) => snapshot(show, 3),
   })
   assert.deepEqual(alerts, [
-    '✅ sakamoto s1e3 out now — "Episode 3"',
-    '✅ dandadan s1e3 out now — "Episode 3"',
+    'drop sakamoto ep 3 — "Episode 3"',
+    'drop dandadan ep 3 — "Episode 3"',
   ])
   assert.equal((await savedState()).meta?.netflixCookieAlertSentAt, null)
 })
@@ -620,14 +627,14 @@ test('a Disney+ login failure falls back to AniList and alerts once', async () =
   })
   anilistNodes = [{ episode: 3, airingAt: Date.parse(EP3_EXPECTED_AT) / 1000 }]
 
-  const first = await run({ discord: BOT_DISCORD })
+  const first = await run()
 
   assert.deepEqual(first.failedShows, [])
   assert.deepEqual(alerts, [
-    'Disney+ checks need attention',
-    '✅ daredevil s1e3 out now',
+    'provider-login disney',
+    'drop daredevil ep 3',
     // AniList's episode 3 is behind bleach's episode 5.
-    '🤔 bleach — Episode 6 not on Disney+ yet.',
+    'still-waiting bleach ep 6',
   ])
   const state = await savedState()
   assert.ok(state.meta?.disneyCookieAlertSentAt)
@@ -642,8 +649,8 @@ test('a Disney+ login failure falls back to AniList and alerts once', async () =
   ]
   process.env.DISNEY_REFRESH_TOKEN = 'refresh-1'
   resetDisneyAuthForRun()
-  await run({ discord: BOT_DISCORD })
+  await run()
 
-  assert.deepEqual(alerts, ['✅ daredevil s1e4 out now'])
+  assert.deepEqual(alerts, ['drop daredevil ep 4'])
   assert.equal((await savedState()).meta?.disneyCookieAlertSentAt, null)
 })

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'vite-plus/test'
+import { createAlertRecorder, createAlerts } from './alerts.ts'
 import {
   parseKarmaRanking,
   syncKarmaRanking,
@@ -76,21 +77,20 @@ async function sync(
   now: string,
   result: KarmaRankingFetchResult
 ) {
-  const posted: string[] = []
-  globalThis.fetch = (async (input: string | URL | Request) => {
-    posted.push(String(input))
-    return new Response(null, { status: 204 })
-  }) as typeof fetch
+  const alerts = createAlertRecorder()
   const weeks: string[] = []
   const outcome = await syncKarmaRanking({
     state,
-    discord: { webhookUrl: 'https://discord.test/webhook' },
+    alerts,
     now: new Date(now),
     fetchRanking: async (week) => {
       weeks.push(`${week.start.toISOString()}/${week.end.toISOString()}`)
       return result
     },
   })
+  const posted = alerts.sent.map((alert) =>
+    alert.kind === 'karma-ranking' ? alert.week.weekEnding : alert.kind
+  )
   return { ...outcome, posted, weeks }
 }
 
@@ -101,7 +101,7 @@ test('sends the week ending Sunday once and records it', async () => {
   assert.deepEqual(first.weeks, [
     '2026-11-16T05:00:00.000Z/2026-11-23T05:00:00.000Z',
   ])
-  assert.deepEqual(first.posted, ['https://discord.test/webhook'])
+  assert.deepEqual(first.posted, ['2026-11-22'])
   assert.equal(first.changed, true)
   assert.deepEqual(state.meta?.karmaRanking, {
     weekEnding: '2026-11-22',
@@ -131,6 +131,20 @@ test('leaves the week unsent when the fetch fails or is empty', async () => {
     assert.deepEqual(outcome.posted, [])
   }
   assert.equal(state.meta?.karmaRanking, undefined)
+})
+
+// #145: a skipped alert (Discord not configured) counts as handled.
+test('records the week when Discord is not configured, so it is not resent', async () => {
+  const state: StateFile = { shows: {} }
+  const now = '2026-11-23T01:00:00.000Z'
+  const outcome = await syncKarmaRanking({
+    state,
+    alerts: createAlerts({ dryRun: false, discord: {} }),
+    now: new Date(now),
+    fetchRanking: async () => ({ ok: true, entries: [ENTRY] }),
+  })
+  assert.equal(outcome.changed, true)
+  assert.equal(state.meta?.karmaRanking?.weekEnding, '2026-11-22')
 })
 
 test('does nothing outside Sunday evening and Monday', async () => {

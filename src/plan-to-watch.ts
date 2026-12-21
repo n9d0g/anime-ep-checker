@@ -1,5 +1,4 @@
-import { hasDiscordConfig, sendPlanToWatchAlert } from './discord.ts'
-import type { DiscordConfig } from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import { fetchPlanToWatchAnime, type MalPlanToWatchEntry } from './mal.ts'
 import type {
   PlanToWatchAlertReason,
@@ -88,13 +87,14 @@ interface PlanToWatchSyncResult {
 
 export async function syncPlanToWatchAlerts({
   state,
-  discord,
+  alerts,
   now = new Date(),
   dryRun = false,
 }: {
   state: StateFile
-  discord: DiscordConfig
+  alerts: Alerts
   now?: Date
+  /** Leaves state untouched; the alerts themselves are only logged. */
   dryRun?: boolean
 }): Promise<PlanToWatchSyncResult> {
   const reasons: string[] = []
@@ -164,26 +164,7 @@ export async function syncPlanToWatchAlerts({
       continue
     }
 
-    if (!dryRun && hasDiscordConfig(discord)) {
-      await sendPlanToWatchAlert({
-        discord,
-        entry,
-        reason,
-      })
-      console.log(
-        `  Plan-to-watch ${reason} alert for ${entry.title} (MAL ${entry.malId})`
-      )
-    } else if (dryRun) {
-      console.log(
-        `  Would send plan-to-watch ${reason} alert for ${entry.title} (MAL ${entry.malId})`
-      )
-      continue
-    } else {
-      console.log(
-        `  Discord not configured; skipping plan-to-watch alert for ${entry.title}`
-      )
-      continue
-    }
+    await alerts.send({ kind: 'plan-to-watch', entry, reason })
 
     nextAlerts[malId] = {
       alertedAt: now.toISOString(),

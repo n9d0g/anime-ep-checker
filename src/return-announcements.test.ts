@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'vite-plus/test'
+import { createAlertRecorder } from './alerts.ts'
 import type { AnilistAiring } from './anilist.ts'
 import type { AnnNewsItem } from './ann-feed.ts'
 import {
@@ -12,7 +13,6 @@ import type { OnHoldSnapshotEntry, StateFile } from '../shared/types.ts'
 
 const NOW = new Date('2026-10-31T12:00:00.000Z')
 const PAGE = 'https://one-piece.com/news/index.html?category=anime'
-const DISCORD = { webhookUrl: 'https://discord.test/webhook' }
 
 const news = (
   returnsOn: string | null,
@@ -136,23 +136,24 @@ async function run(
     airing?: AnilistAiring[] | null
   } = {}
 ) {
-  const posts: string[] = []
+  const alerts = createAlertRecorder()
   const pages: string[] = []
-  globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
-    posts.push(JSON.parse(String(init?.body)).content ?? '')
-    return new Response(null, { status: 204 })
-  }) as typeof fetch
   const result = await syncReturnAnnouncements({
     state,
-    discord: DISCORD,
+    alerts,
     now: NOW,
-    dryRun: false,
     fetchNews: async () => news,
     fetchPage: async (url) => {
       pages.push(url)
       return page
     },
     fetchAiring: async () => airing,
+  })
+  // "One Piece: 2027-07-04 ep 1181" for each return announcement alert.
+  const posts = alerts.sent.map((alert) => {
+    if (alert.kind !== 'return-announcement') return alert.kind
+    const { returnsOn, returnsIn, episode } = alert.announcement
+    return `${alert.show.title}: ${returnsOn ?? returnsIn}${episode ? ` ep ${episode}` : ''}`
   })
   return { ...result, posts, pages }
 }
@@ -166,7 +167,7 @@ test('a return notice is saved and alerted once, and quiet news alerts nothing',
   assert.deepEqual(state.meta!.returnAnnouncements, {})
 
   const first = await run(state, { page: RETURN_PAGE })
-  assert.deepEqual(first.posts, ['▶️ **One Piece** — Returns July 2027.'])
+  assert.deepEqual(first.posts, ['One Piece: July 2027'])
   assert.deepEqual(state.meta!.returnAnnouncements!['one-piece'], {
     returnsOn: null,
     returnsIn: 'July 2027',
@@ -180,9 +181,7 @@ test('a return notice is saved and alerted once, and quiet news alerts nothing',
 
   // AniList later schedules a date inside July: one more alert.
   const dated = await run(state, { page: RETURN_PAGE, airing: [JULY_4] })
-  assert.deepEqual(dated.posts, [
-    '▶️ **One Piece** — Returns Sun, Jul 4 (JST) with episode 1181.',
-  ])
+  assert.deepEqual(dated.posts, ['One Piece: 2027-07-04 ep 1181'])
 })
 
 test('an AniList date alone never alerts', async () => {
@@ -208,9 +207,7 @@ test('ANN is read when the official page says nothing, and shows not awaiting re
   }
   const result = await run(state, { news: [headline] })
   assert.deepEqual(result.pages, [])
-  assert.deepEqual(result.posts, [
-    '▶️ **One Piece** — Returns Mon, Jul 5 (JST).',
-  ])
+  assert.deepEqual(result.posts, ['One Piece: 2027-07-05'])
   assert.deepEqual(Object.keys(state.meta!.returnAnnouncements!), ['one-piece'])
 })
 
