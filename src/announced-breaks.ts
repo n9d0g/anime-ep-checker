@@ -9,7 +9,7 @@ import { fetchOfficialNewsText } from './official-news.ts'
 import { isAnnouncementCheckDue } from '../shared/announced-break.ts'
 import {
   getBroadcastAt,
-  getNextDrop,
+  getShowNextDrop,
   parseEpisodeNumber,
 } from '../shared/schedule.ts'
 import { getOfficialNewsUrl } from '../shared/shows.ts'
@@ -162,11 +162,7 @@ export async function syncAnnouncedBreaks({
   for (const show of due) {
     const showState = state.shows[show.id]!
     const showName = show.title || show.id
-    const nextDrop = getNextDrop(
-      show.schedule,
-      showState.lastEpisodeNumber,
-      showState.airingSchedule
-    )!
+    const nextDrop = getShowNextDrop(show, showState)!
     console.log(
       `Reading official news for ${showName} (ep ${nextDrop.episode})...`
     )

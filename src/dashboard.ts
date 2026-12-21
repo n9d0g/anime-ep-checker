@@ -12,7 +12,7 @@ import { formatEasternTime } from './time.ts'
 import { getShowWatchUrl, providerLabel } from '../shared/shows.ts'
 import type { AnnouncedBreak, Show, ShowState } from '../shared/types.ts'
 import {
-  getNextDrop,
+  getShowNextDrop,
   isInDropWindowOrLateSlot,
   isPastWaitingGrace,
   parseEpisodeNumber,
@@ -98,11 +98,7 @@ export function resolveShowDashboardStatus(
   showState: ShowState | null,
   now: Date
 ): DashboardStatus {
-  const nextDrop = getNextDrop(
-    show.schedule,
-    showState?.lastEpisodeNumber,
-    showState?.airingSchedule
-  )
+  const nextDrop = getShowNextDrop(show, showState)
   if (!nextDrop?.expectedAt) return 'upcoming'
 
   return resolveDashboardStatus(
@@ -122,11 +118,7 @@ export async function buildShowDashboardRow(
   const lastEpisodeNumber = showState
     ? parseEpisodeNumber(showState.lastEpisodeNumber)
     : null
-  const nextDrop = getNextDrop(
-    show.schedule,
-    showState?.lastEpisodeNumber,
-    showState?.airingSchedule
-  )
+  const nextDrop = getShowNextDrop(show, showState)
   const nextDropEpisode = nextDrop?.episode ?? null
   const expectedAt = nextDrop?.expectedAt ?? null
   const status = resolveShowDashboardStatus(show, showState, now)

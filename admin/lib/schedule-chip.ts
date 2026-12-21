@@ -1,8 +1,8 @@
 import {
   getBroadcastAt,
-  getDropWindowMode,
+  getShowDropWindowMode,
   getExpectedDropAt,
-  getNextDrop,
+  getShowNextDrop,
   isPastWaitingGrace,
 } from '@shared/schedule'
 import type { ShowSchedule } from '@shared/types'
@@ -41,11 +41,7 @@ export function getScheduleChip(
     return null
   }
 
-  const nextDrop = getNextDrop(
-    schedule,
-    liveState.lastEpisodeNumber || null,
-    liveState.airingSchedule
-  )
+  const nextDrop = getShowNextDrop({ schedule }, liveState)
   if (!nextDrop?.expectedAt) {
     return null
   }
@@ -60,7 +56,7 @@ export function getScheduleChip(
       : { kind: 'still_waiting', label: 'Still waiting' }
   }
 
-  if (getDropWindowMode(nextDrop.expectedAt, now) === 'drop_window') {
+  if (getShowDropWindowMode({ schedule }, liveState, now) === 'drop_window') {
     return { kind: 'dropping_now', label: 'Dropping now' }
   }
 

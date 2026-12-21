@@ -10,7 +10,7 @@ import {
   getBroadcastAt,
   getDropWindowMode,
   getExpectedDropAt,
-  getNextDrop,
+  getShowNextDrop,
   isPastWaitingGrace,
   parseEpisodeNumber,
   type DropWindowMode,
@@ -138,11 +138,7 @@ export function planShowLookup({
   /** The show's AniList airing schedule; defaults to the saved one. */
   airingSchedule?: AiringSchedule | null
 }): LookupPlan {
-  const next = getNextDrop(
-    show.schedule,
-    previousState?.lastEpisodeNumber,
-    airingSchedule
-  )
+  const next = getShowNextDrop(show, previousState, airingSchedule)
   if (!next) {
     return { kind: 'schedule_ended' }
   }
