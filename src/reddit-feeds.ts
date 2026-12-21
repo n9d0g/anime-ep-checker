@@ -6,11 +6,93 @@ import {
   feedSourceLabel,
   getRedditFeedWindowStart,
   isRedditFeedDue,
+  isRedditFeedPollSlot,
   matchesRedditFeedTitle,
   shouldSendFeedErrorAlert,
+  type RedditUserFeedConfig,
   type RedditUserFeedState,
+  type UserFeedSource,
 } from '../shared/reddit-feeds.ts'
 import type { StateFile } from '../shared/types.ts'
+import type { RedditUserFetchResult } from './reddit.ts'
+
+export type FetchFeed = (
+  source: UserFeedSource
+) => Promise<RedditUserFetchResult>
+
+/** A feed to read this run, with its posts when the due rule already fetched them. */
+export interface PlannedFeed {
+  feed: RedditUserFeedConfig
+  result?: RedditUserFetchResult
+}
+
+/**
+ * Due rule for the ranking-post check: the feeds to read, or null when no
+ * feed is worth a run. A feed is read when it has no baseline yet, or when
+ * it is in its posting window on a 15-minute poll slot. The run is worth it
+ * when a feed has no baseline, a new matching post, or a failure stale enough
+ * for the feed error alert; to tell, this fetches feeds until one is. Force
+ * reads every feed.
+ */
+export async function planRankingPostCheck({
+  state,
+  now,
+  force,
+  fetchFeed = fetchUserFeed,
+}: {
+  state: StateFile
+  now: Date
+  force: boolean
+  fetchFeed?: FetchFeed
+}): Promise<PlannedFeed[] | null> {
+  if (force) {
+    return REDDIT_USER_FEEDS.map((feed) => ({ feed }))
+  }
+
+  const feedStates = state.meta?.redditUserFeeds ?? {}
+  const planned: PlannedFeed[] = []
+  let worthIt = false
+
+  for (const feed of REDDIT_USER_FEEDS) {
+    const feedState = feedStates[feed.id]
+    if (!feedState) {
+      // No baseline yet; the run records one.
+      planned.push({ feed })
+      worthIt = true
+      continue
+    }
+    if (!isRedditFeedDue(feed, feedState, now) || !isRedditFeedPollSlot(now)) {
+      continue
+    }
+    if (worthIt) {
+      planned.push({ feed })
+      continue
+    }
+
+    const result = await fetchFeed(feed.source)
+    planned.push({ feed, result })
+    if (!result.ok) {
+      // Only worth a run when the feed error alert would go out.
+      worthIt = shouldSendFeedErrorAlert(
+        feedState,
+        now,
+        getRedditFeedWindowStart(feed, now)
+      )
+      if (worthIt) {
+        console.log(
+          `Feed ${feedSourceLabel(feed.source)} fetch failed; last success is stale`
+        )
+      }
+      continue
+    }
+    const seen = new Set(feedState.seenPostIds ?? [])
+    worthIt = result.posts.some(
+      (post) => matchesRedditFeedTitle(feed, post.title) && !seen.has(post.id)
+    )
+  }
+
+  return worthIt ? planned : null
+}
 
 const SEEN_POST_IDS_LIMIT = 50
 const CHECKED_AT_BUMP_MS = 60 * 60 * 1000
@@ -101,16 +183,19 @@ export function applyRedditFeedFetchFailure(
 export async function syncRedditUserFeeds({
   state,
   alerts,
+  feeds,
   now = new Date(),
   dryRun = false,
-  force = false,
+  fetchFeed = fetchUserFeed,
 }: {
   state: StateFile
   alerts: Alerts
+  /** The feeds to read, from `planRankingPostCheck`. */
+  feeds: PlannedFeed[]
   now?: Date
   /** Leaves state untouched; the alerts themselves are only logged. */
   dryRun?: boolean
-  force?: boolean
+  fetchFeed?: FetchFeed
 }): Promise<{ changed: boolean; reasons: string[] }> {
   const reasons: string[] = []
   let changed = false
@@ -125,21 +210,15 @@ export async function syncRedditUserFeeds({
     changed = true
   }
 
-  for (const feed of REDDIT_USER_FEEDS) {
+  for (const planned of feeds) {
+    const { feed } = planned
     const feedState = nextFeeds[feed.id]
     const label = feedSourceLabel(feed.source)
     const reasonKind = feed.source.kind === 'reddit' ? 'reddit' : 'site'
 
-    if (!force && feedState && !isRedditFeedDue(feed, feedState, now)) {
-      console.log(
-        `Skipping Reddit feed ${label} (outside posting window or already found)`
-      )
-      continue
-    }
-
     console.log(`Checking Reddit feed ${label}...`)
 
-    const result = await fetchUserFeed(feed.source)
+    const result = planned.result ?? (await fetchFeed(feed.source))
 
     if (!result.ok) {
       if (!feedState) {

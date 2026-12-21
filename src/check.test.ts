@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, test, vi } from 'vite-plus/test'
 import { createAlertRecorder, type Alert } from './alerts.ts'
 import { checkShows, type CheckOptions } from './check.ts'
+import { JOBS } from './jobs.ts'
 import { resetDisneyAuthForRun } from './disney.ts'
 import { NetflixAuthError } from './netflix.ts'
 import type { EpisodeSnapshot } from './types.ts'
@@ -134,7 +135,7 @@ async function setup(shows: Show[], state: StateFile) {
         calendar: {},
         force: true,
         // Covered by announced-breaks.test.ts.
-        announcementChecks: false,
+        jobs: JOBS.filter((job) => job.name !== 'Announced breaks'),
         ...options,
       })
     } finally {
