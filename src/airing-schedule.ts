@@ -3,8 +3,7 @@
 // every later drop.
 import { fetchAnilistAiring, type AnilistAiring } from './anilist.ts'
 import {
-  getDropWindowMode,
-  getNextDrop,
+  getShowDropWindowMode,
   isEpisodeInSchedule,
 } from '../shared/schedule.ts'
 import type { AiringSchedule, Show, ShowState } from '../shared/types.ts'
@@ -56,14 +55,7 @@ export function needsAiringScheduleRefresh(
     return true
   }
 
-  const nextDrop = getNextDrop(
-    show.schedule,
-    showState?.lastEpisodeNumber,
-    saved
-  )
-  return Boolean(
-    nextDrop?.expectedAt && getDropWindowMode(nextDrop.expectedAt, now)
-  )
+  return getShowDropWindowMode(show, showState, now) !== null
 }
 
 /** The schedule's episodes as broadcast times, in episode order. */

@@ -3,7 +3,7 @@ import { buildAnimeDiscussionSearchUrl } from '@shared/reddit'
 import {
   getExpectedDropAt,
   getLastScheduledEpisode,
-  getNextDrop,
+  getShowNextDrop,
   isEpisodeInSchedule,
 } from '@shared/schedule'
 import { emptyShowForm } from './show-form'
@@ -271,12 +271,7 @@ function nextScheduledDrop(
     return null
   }
 
-  // An empty saved episode means no episode yet, as does no live state.
-  const nextDrop = getNextDrop(
-    schedule,
-    liveState?.lastEpisodeNumber || null,
-    liveState?.airingSchedule
-  )
+  const nextDrop = getShowNextDrop({ schedule }, liveState)
 
   return {
     episode: nextDrop?.episode ?? null,

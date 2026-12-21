@@ -279,6 +279,37 @@ export function getDropWindowMode(
   return null
 }
 
+/** What a show's next drop depends on in its saved state. */
+export interface SavedProgress {
+  /** The last recorded episode; empty, null or missing before the first. */
+  lastEpisodeNumber?: string | number | null
+  airingSchedule?: AiringSchedule | null
+}
+
+/**
+ * A show's next drop from its saved state. `airingSchedule` defaults to the
+ * saved AniList schedule; the check passes the one it just refreshed.
+ */
+export function getShowNextDrop(
+  show: { schedule: ShowSchedule },
+  saved: SavedProgress | null | undefined,
+  airingSchedule: AiringSchedule | null | undefined = saved?.airingSchedule
+): NextDrop | null {
+  const last = saved?.lastEpisodeNumber
+  return getNextDrop(show.schedule, last === '' ? null : last, airingSchedule)
+}
+
+/** Whether a show's next drop is in its drop window or a late slot now. */
+export function getShowDropWindowMode(
+  show: { schedule: ShowSchedule },
+  saved: SavedProgress | null | undefined,
+  now: Date,
+  airingSchedule: AiringSchedule | null | undefined = saved?.airingSchedule
+): DropWindowMode | null {
+  const expectedAt = getShowNextDrop(show, saved, airingSchedule)?.expectedAt
+  return expectedAt ? getDropWindowMode(expectedAt, now) : null
+}
+
 export function isInDropWindowOrLateSlot(
   expectedAt: Date,
   now: Date = new Date()

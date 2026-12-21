@@ -4,6 +4,8 @@ import {
   getAniListGapWeeks,
   getExpectedDropAt,
   getNextDrop,
+  getShowDropWindowMode,
+  getShowNextDrop,
 } from './schedule.ts'
 import type { AiringSchedule, ShowSchedule } from './types.ts'
 
@@ -308,4 +310,43 @@ test('a provider releasing shortly before broadcast keeps a small negative offse
     getExpectedDropAt(WEEKLY, 5, airing),
     new Date(Date.parse(airing.episodes['5']) - 2 * 3600_000)
   )
+})
+
+test("a show's next drop follows its saved AniList schedule unless given a refreshed one", () => {
+  const show = { schedule: WEEKLY }
+  const gapped = anilist('2026-09-01T14:00:00.000Z', 12, {
+    afterEpisode: 8,
+    weeks: 2,
+  })
+  const regular = anilist('2026-09-01T14:00:00.000Z', 12)
+  const saved = { lastEpisodeNumber: '8', airingSchedule: gapped }
+
+  assert.deepEqual(getShowNextDrop(show, saved)?.expectedAt, at(START, 10))
+  assert.deepEqual(
+    getShowNextDrop(show, saved, regular)?.expectedAt,
+    at(START, 8)
+  )
+})
+
+test("an empty or missing saved episode counts a show's drops from the start", () => {
+  // A second cour, so an empty episode read as 0 would look for episode 1.
+  const show = { schedule: { ...WEEKLY, startEpisode: 13 } }
+  const premiere = { episode: 13, expectedAt: at(START) }
+
+  assert.deepEqual(getShowNextDrop(show, { lastEpisodeNumber: '' }), premiere)
+  assert.deepEqual(getShowNextDrop(show, {}), premiere)
+  assert.deepEqual(getShowNextDrop(show, null), premiere)
+})
+
+test("a show's drop-window mode: the window, then late slots, else none", () => {
+  const show = { schedule: WEEKLY }
+  const minutes = (count: number) =>
+    new Date(Date.parse(START) + count * 60 * 1000)
+
+  assert.equal(getShowDropWindowMode(show, null, minutes(-60)), null)
+  assert.equal(getShowDropWindowMode(show, null, minutes(30)), 'drop_window')
+  // The window ends 90 minutes after the drop; a late slot every 30 minutes.
+  assert.equal(getShowDropWindowMode(show, null, minutes(92)), 'late_slot')
+  assert.equal(getShowDropWindowMode(show, null, minutes(100)), null)
+  assert.equal(getShowDropWindowMode(show, null, minutes(122)), 'late_slot')
 })

@@ -1,6 +1,6 @@
 // When to read a show's official news for an announced break. Pure, and free
 // of npm dependencies, so the Actions gate can import it (ADR 0002).
-import { getNextDrop, isPastWaitingGrace } from './schedule.ts'
+import { getShowNextDrop, isPastWaitingGrace } from './schedule.ts'
 import type { Show, ShowState } from './types.ts'
 
 const MS_PER_MINUTE = 60 * 1000
@@ -34,11 +34,7 @@ export function isAnnouncementCheckDue(
   if (!showState) {
     return false
   }
-  const nextDrop = getNextDrop(
-    show.schedule,
-    showState.lastEpisodeNumber,
-    showState.airingSchedule
-  )
+  const nextDrop = getShowNextDrop(show, showState)
   if (!nextDrop?.expectedAt) {
     return false
   }
