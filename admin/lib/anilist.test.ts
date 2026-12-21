@@ -12,7 +12,10 @@ function media(idMal: number, banner: string | null = `https://img/${idMal}`) {
   return {
     idMal,
     bannerImage: banner,
-    coverImage: { large: `https://cover/${idMal}` },
+    coverImage: {
+      large: `https://cover/${idMal}`,
+      extraLarge: `https://cover-xl/${idMal}`,
+    },
     studios: {
       edges: [
         { isMain: true, node: { name: 'MADHOUSE' } },
@@ -55,8 +58,29 @@ test('asks for 50 shows per request and maps banners, covers and producers', asy
   assert.deepEqual(result.media[7], {
     bannerUrl: 'https://img/7',
     coverUrl: 'https://cover/7',
+    fullCoverUrl: 'https://cover-xl/7',
     producers: ['Aniplex', 'Dentsu'],
   })
+})
+
+test('the full-screen cover is the extra-large one, else the large one', async () => {
+  fakeAniList(() =>
+    Response.json({
+      data: {
+        Page: {
+          media: [
+            media(1),
+            { ...media(2), coverImage: { large: 'https://cover/2' } },
+          ],
+        },
+      },
+    })
+  )
+
+  const { media: found } = await fetchAniListMedia([1, 2])
+
+  assert.equal(found[1]?.fullCoverUrl, 'https://cover-xl/1')
+  assert.equal(found[2]?.fullCoverUrl, 'https://cover/2')
 })
 
 test('drops duplicate and invalid IDs before asking', async () => {

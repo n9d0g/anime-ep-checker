@@ -16,6 +16,7 @@ query ($ids: [Int], $perPage: Int) {
       bannerImage
       coverImage {
         large
+        extraLarge
       }
       studios {
         edges {
@@ -33,7 +34,7 @@ query ($ids: [Int], $perPage: Int) {
 interface AniListMediaNode {
   idMal?: number | null
   bannerImage?: string | null
-  coverImage?: { large?: string | null } | null
+  coverImage?: { large?: string | null; extraLarge?: string | null } | null
   studios?: {
     edges?: Array<{
       isMain?: boolean | null
@@ -52,6 +53,11 @@ export interface AniListMedia {
   /** The wide banner, often missing for shows that haven't aired. */
   bannerUrl: string | null
   coverUrl: string | null
+  /**
+   * The biggest cover AniList has, for viewing full screen. Missing from
+   * answers cached before it was asked for.
+   */
+  fullCoverUrl?: string | null
   /** Studios AniList doesn't mark as main: the producers. */
   producers: string[]
 }
@@ -60,6 +66,7 @@ function toMedia(node: AniListMediaNode): AniListMedia {
   return {
     bannerUrl: node.bannerImage || null,
     coverUrl: node.coverImage?.large || null,
+    fullCoverUrl: node.coverImage?.extraLarge || node.coverImage?.large || null,
     producers: (node.studios?.edges ?? [])
       .filter((edge) => edge && !edge.isMain && edge.node?.name)
       .map((edge) => edge!.node!.name!),

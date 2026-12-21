@@ -80,11 +80,13 @@ function formatStats(entries: WatchedEntry[]): string {
 function WatchedSheet({
   entry,
   producers,
+  fullCoverUrl,
   onClose,
 }: {
   entry: WatchedEntry
   /** From AniList; empty until it answers. */
   producers: string[]
+  fullCoverUrl: string | null | undefined
   onClose: () => void
 }) {
   const finished = formatMalDate(entry.finishedAt)
@@ -128,6 +130,7 @@ function WatchedSheet({
       title={entry.title}
       titleEnglish={entry.titleEnglish}
       coverUrl={entry.coverUrl}
+      fullCoverUrl={fullCoverUrl}
       meta={entry.score ? `★ ${entry.score} / 10` : 'Not scored'}
       onClose={onClose}
     >
@@ -324,6 +327,7 @@ export default function WatchedPage() {
         <WatchedSheet
           entry={openEntry}
           producers={aniList(openEntry.malId)?.producers ?? []}
+          fullCoverUrl={aniList(openEntry.malId)?.fullCoverUrl}
           onClose={() => setOpenId(null)}
         />
       ) : null}

@@ -13,6 +13,8 @@ import {
 import { ProviderDot } from '@/app/components/ListRow'
 import { ScheduleChipBadge } from '@/app/components/ScheduleChipBadge'
 import { ShowEditForm } from '@/app/components/ShowEditForm'
+import { SheetCover } from '@/app/components/SheetCover'
+import type { AniListMedia } from '@/lib/anilist'
 import { ShowTitleDisplay } from '@/app/components/ShowTitleDisplay'
 import type { EpisodeSaveStatus } from '@/app/components/useEpisodeProgress'
 import type { DisplayRow } from '@/app/components/useWatchingShows'
@@ -44,6 +46,7 @@ const STEPPER_BUTTON_CLASS =
 // and Manage. A new show, not yet saved, has only Setup and Remove.
 export function ShowSheet({
   displayRow,
+  art,
   episodeStatus,
   completingShow,
   holding,
@@ -60,6 +63,8 @@ export function ShowSheet({
   ...formHandlers
 }: {
   displayRow: DisplayRow
+  /** The show's AniList art, for the cover up top. */
+  art: AniListMedia | null
   episodeStatus: EpisodeSaveStatus
   completingShow: boolean
   holding: boolean
@@ -95,6 +100,7 @@ export function ShowSheet({
   }
 
   const title = show.title || `Show ${index + 1}`
+  const coverUrl = art?.coverUrl ?? null
   const episodeSaving = episodeStatus === 'saving'
   const { currentEpisode, malBlocked } = view
   const { min, max } = view.bounds
@@ -117,37 +123,51 @@ export function ShowSheet({
 
   return (
     <Sheet title={title} onClose={onClose} onOpenAutoFocus={focusSetupField}>
-      <div className={SHEET_HERO_CLASS}>
-        <ShowTitleDisplay
-          title={show.title || (show.id ? title : 'New show')}
-          titleEnglish={show.titleEnglish}
-          className={SHEET_HERO_TITLE_CLASS}
-        />
-        <p
-          className={cn(
-            SHEET_HERO_META_CLASS,
-            'flex flex-wrap items-center gap-[0.45rem]'
-          )}
-        >
-          <ProviderDot providerClass={view.providerDotClass} />
-          {PROVIDER_LABELS[show.provider]}
-          {view.chip ? <ScheduleChipBadge chip={view.chip} /> : null}
-          <span
-            className={
-              view.badge.behind ? 'font-semibold text-(--warning)' : undefined
-            }
+      <div
+        className={cn(
+          SHEET_HERO_CLASS,
+          coverUrl && 'grid-cols-[auto_minmax(0,1fr)] items-end gap-4'
+        )}
+      >
+        {coverUrl ? (
+          <SheetCover
+            title={title}
+            coverUrl={coverUrl}
+            fullCoverUrl={art?.fullCoverUrl}
+          />
+        ) : null}
+        <div className="grid min-w-0 gap-[0.4rem]">
+          <ShowTitleDisplay
+            title={show.title || (show.id ? title : 'New show')}
+            titleEnglish={show.titleEnglish}
+            className={SHEET_HERO_TITLE_CLASS}
+          />
+          <p
+            className={cn(
+              SHEET_HERO_META_CLASS,
+              'flex flex-wrap items-center gap-[0.45rem]'
+            )}
           >
-            {view.badge.label}
-          </span>
-        </p>
-        {view.behindEpisodeLine ? (
-          <p className={SHEET_HERO_META_CLASS}>{view.behindEpisodeLine}</p>
-        ) : null}
-        {!show.id ? (
-          <FieldDescription>
-            Fill in Setup, then save to start checking.
-          </FieldDescription>
-        ) : null}
+            <ProviderDot providerClass={view.providerDotClass} />
+            {PROVIDER_LABELS[show.provider]}
+            {view.chip ? <ScheduleChipBadge chip={view.chip} /> : null}
+            <span
+              className={
+                view.badge.behind ? 'font-semibold text-(--warning)' : undefined
+              }
+            >
+              {view.badge.label}
+            </span>
+          </p>
+          {view.behindEpisodeLine ? (
+            <p className={SHEET_HERO_META_CLASS}>{view.behindEpisodeLine}</p>
+          ) : null}
+          {!show.id ? (
+            <FieldDescription>
+              Fill in Setup, then save to start checking.
+            </FieldDescription>
+          ) : null}
+        </div>
       </div>
 
       {show.id ? (

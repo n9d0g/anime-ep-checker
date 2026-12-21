@@ -173,6 +173,7 @@ function PtwSheet({
   kind,
   details,
   producers,
+  fullCoverUrl,
   detailsLoading,
   onMove,
   onClose,
@@ -182,6 +183,7 @@ function PtwSheet({
   details: PtwDetails | undefined
   /** From AniList; empty until it answers. */
   producers: string[]
+  fullCoverUrl: string | null | undefined
   detailsLoading: boolean
   onMove: () => void
   onClose: () => void
@@ -242,6 +244,7 @@ function PtwSheet({
       title={entry.title}
       titleEnglish={entry.titleEnglish}
       coverUrl={details?.coverUrl ?? entry.coverUrl}
+      fullCoverUrl={fullCoverUrl}
       meta={formatTrailingMeta(entry, kind) || SECTION_TITLES[kind]}
       onClose={onClose}
     >
@@ -515,6 +518,7 @@ export default function PlanToWatchPage() {
           kind={open.kind}
           details={detailsById.get(open.entry.malId)}
           producers={aniList(open.entry.malId)?.producers ?? []}
+          fullCoverUrl={aniList(open.entry.malId)?.fullCoverUrl}
           detailsLoading={detailsLoading}
           onMove={() => setWatchEntry(open.entry)}
           onClose={() => setOpenId(null)}
