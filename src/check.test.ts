@@ -194,6 +194,26 @@ test('keeps checking other shows when one provider call throws', async () => {
   assert.deepEqual(episodeAlerts, [])
 })
 
+test('an alert that fails to send leaves the episode unrecorded, so the next run retries it', async () => {
+  const frieren = makeShow('frieren')
+  const { run, savedState } = await setup([frieren], {
+    shows: { frieren: showState(2) },
+  })
+
+  const result = await run({
+    alerts: {
+      send: async () => {
+        throw new Error('Discord 503')
+      },
+    },
+    fetchEpisode: async () => snapshot(frieren, 3),
+  })
+
+  assert.deepEqual(result.failedShows, ['frieren'])
+  assert.equal(result.state.shows.frieren.lastEpisodeNumber, '2')
+  assert.equal((await savedState()).shows.frieren.lastEpisodeNumber, '2')
+})
+
 test('records the episode when clearing its calendar entry fails', async () => {
   const frieren = makeShow('frieren')
   const { run, savedState } = await setup([frieren], {
@@ -217,61 +237,8 @@ test('records the episode when clearing its calendar entry fails', async () => {
   assert.equal((await savedState()).shows.frieren.lastEpisodeNumber, '3')
 })
 
-test('recording a new episode keeps the rest of the show state', async () => {
-  const frieren = makeShow('frieren')
-  const calendarEvent = {
-    eventId: 'event-4',
-    startAt: '2026-10-22T15:00:00.000Z',
-  }
-  const { run, savedState } = await setup([frieren], {
-    shows: {
-      frieren: {
-        ...showState(2),
-        waitingNotifiedForEpisode: 3,
-        malMeanScore: 9.1,
-        malScoreAlertedAt: '2026-10-01T00:00:00.000Z',
-        discussionUrl: 'https://www.reddit.com/r/anime/comments/abc/',
-        discussionUrlEpisode: 2,
-        googleCalendarEvents: { '4': calendarEvent },
-      },
-    },
-  })
-
-  await run({ fetchEpisode: async () => snapshot(frieren, 3) })
-
-  const saved = (await savedState()).shows.frieren
-  assert.notEqual(saved.lastNotifiedAt, showState(2).lastNotifiedAt)
-  assert.deepEqual(saved, {
-    lastEpisodeId: 'ep-3',
-    lastEpisodeNumber: '3',
-    lastEpisodeTitle: 'Episode 3',
-    lastNotifiedAt: saved.lastNotifiedAt,
-    seasonId: 'season-1',
-    seasonTitle: 'Season 1',
-    episodeOffset: 0,
-    waitingNotifiedForEpisode: null,
-    lastSnapshotEpisode: 3,
-    malMeanScore: 9.1,
-    malScoreAlertedAt: '2026-10-01T00:00:00.000Z',
-    discussionUrl: 'https://www.reddit.com/r/anime/comments/abc/',
-    discussionUrlEpisode: 2,
-    googleCalendarEvents: { '4': calendarEvent },
-  })
-})
-
-test('remembers the episode of the latest snapshot for each checked show', async () => {
-  const frieren = makeShow('frieren')
-  const { run, savedState } = await setup([frieren], {
-    shows: { frieren: showState(2) },
-  })
-
-  await run({ fetchEpisode: async () => snapshot(frieren, 2) })
-
-  assert.equal((await savedState()).shows.frieren.lastSnapshotEpisode, 2)
-})
-
 // ---------------------------------------------------------------------------
-// Recorded behaviour for each per-show decision branch.
+// Wiring only: the per-show rules are pure cases in show-decision.test.ts.
 // ---------------------------------------------------------------------------
 
 /** Episode 3 of makeShow's schedule is expected at this time. */
@@ -289,117 +256,6 @@ function fetchCounter(
     },
   }
 }
-
-test('first sight of a show alerts the snapshot episode as a catch-up', async () => {
-  const frieren = makeShow('frieren')
-  const { run, savedState } = await setup([frieren], { shows: {} })
-
-  await run({
-    fetchEpisode: async () => ({
-      ...snapshot(frieren, 3),
-      seasonEpisodes: [1, 2, 3].map((episode) => ({
-        episode,
-        availableAt: '2026-09-01T15:00:00.000Z',
-        available: true,
-      })),
-    }),
-  })
-
-  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
-  const saved = (await savedState()).shows.frieren
-  assert.equal(saved.lastEpisodeNumber, '3')
-  assert.equal(saved.lastEpisodeId, 'ep-3')
-  assert.equal(saved.episodeOffset, 0)
-  assert.equal(saved.waitingNotifiedForEpisode, null)
-  assert.equal(saved.lastSnapshotEpisode, 3)
-})
-
-test('first sight without season episodes counts from the start episode', async () => {
-  const frieren = makeShow('frieren')
-  const { run, savedState } = await setup([frieren], { shows: {} })
-
-  await run({ fetchEpisode: async () => snapshot(frieren, 3) })
-
-  // The provider's episode 3 becomes the season's episode 1 (offset 2).
-  assert.deepEqual(alerts, ['drop frieren ep 1 — "Episode 3"'])
-  const saved = (await savedState()).shows.frieren
-  assert.equal(saved.lastEpisodeNumber, '1')
-  assert.equal(saved.episodeOffset, 2)
-  assert.equal(saved.lastSnapshotEpisode, 1)
-})
-
-test('first sight of only last season records a previous-season baseline', async () => {
-  const frieren = makeShow('frieren')
-  const { run, savedState } = await setup([frieren], { shows: {} })
-
-  await run({
-    fetchEpisode: async () => ({
-      ...snapshot(frieren, 12),
-      episode: {
-        ...snapshot(frieren, 12).episode,
-        availableAt: '2026-06-01T15:00:00.000Z',
-      },
-    }),
-  })
-
-  assert.deepEqual(alerts, [])
-  const saved = (await savedState()).shows.frieren
-  assert.deepEqual(saved, {
-    lastEpisodeId: 'previous-season',
-    lastEpisodeNumber: '0',
-    lastEpisodeTitle: '',
-    lastNotifiedAt: saved.lastNotifiedAt,
-    seasonId: '',
-    seasonTitle: '',
-    waitingNotifiedForEpisode: null,
-  })
-})
-
-test('a tracked show still on last season stays unchanged without a waiting alert', async () => {
-  const frieren = makeShow('frieren')
-  const previousSeason: ShowState = {
-    lastEpisodeId: 'previous-season',
-    lastEpisodeNumber: '0',
-    lastEpisodeTitle: '',
-    lastNotifiedAt: '2026-08-01T00:00:00.000Z',
-    seasonId: '',
-    seasonTitle: '',
-    waitingNotifiedForEpisode: null,
-  }
-  const { run, savedState } = await setup([frieren], {
-    shows: { frieren: previousSeason },
-  })
-
-  const result = await run({
-    fetchEpisode: async () => ({
-      ...snapshot(frieren, 12),
-      episode: {
-        ...snapshot(frieren, 12).episode,
-        availableAt: '2026-06-01T15:00:00.000Z',
-      },
-    }),
-  })
-
-  assert.equal(result.stateChanged, false)
-  assert.deepEqual(alerts, [])
-  assert.deepEqual((await savedState()).shows.frieren, previousSeason)
-})
-
-test('a new episode for a tracked show alerts the next drop', async () => {
-  const frieren = makeShow('frieren')
-  const { run, savedState } = await setup([frieren], {
-    shows: { frieren: showState(2) },
-  })
-
-  // Even when the provider is two episodes ahead, only the next drop is sent.
-  await run({ fetchEpisode: async () => snapshot(frieren, 4) })
-
-  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 4"'])
-  const saved = (await savedState()).shows.frieren
-  assert.equal(saved.lastEpisodeNumber, '3')
-  assert.equal(saved.lastEpisodeId, 'ep-4')
-  assert.equal(saved.lastSnapshotEpisode, 4)
-})
 
 test('a late episode gets one still-waiting alert', async () => {
   const frieren = makeShow('frieren')
@@ -424,38 +280,47 @@ test('a late episode gets one still-waiting alert', async () => {
   assert.equal(second.stateChanged, false)
 })
 
-test('no still-waiting alert inside the grace period', async () => {
-  // 10 minutes after episode 3's expected drop.
-  freezeNow('2026-09-15T15:10:00.000Z')
+test('a dry run records in memory, writes no state and sends no App badge push', async () => {
   const frieren = makeShow('frieren')
-  const { run, savedState } = await setup([frieren], {
-    shows: { frieren: { ...showState(2), lastSnapshotEpisode: 2 } },
-  })
+  const dandadan = makeShow('dandadan')
+  const initial: StateFile = { shows: { frieren: showState(2) } }
+  const { run, savedState } = await setup([frieren, dandadan], initial)
+  const pushes: string[] = []
+  const fetchStub = globalThis.fetch
+  globalThis.fetch = (async (
+    input: string | URL | Request,
+    init?: RequestInit
+  ) => {
+    const url = String(input instanceof Request ? input.url : input)
+    if (url.startsWith('https://admin.test/')) {
+      pushes.push(url)
+      return Response.json({ ok: true })
+    }
+    return fetchStub(input, init)
+  }) as typeof fetch
 
   const result = await run({
-    force: false,
-    fetchEpisode: async () => snapshot(frieren, 2),
+    dryRun: true,
+    appBadge: { url: 'https://admin.test/api/push/drop', secret: 'secret' },
+    fetchEpisode: async (show) =>
+      show.id === 'frieren'
+        ? snapshot(frieren, 3)
+        : {
+            ...snapshot(dandadan, 12),
+            episode: {
+              ...snapshot(dandadan, 12).episode,
+              availableAt: '2026-06-01T15:00:00.000Z',
+            },
+          },
   })
 
-  assert.deepEqual(alerts, [])
-  assert.equal(result.stateChanged, false)
-  assert.equal(
-    (await savedState()).shows.frieren.waitingNotifiedForEpisode,
-    undefined
-  )
-})
-
-test('a show past its last scheduled episode is not looked up', async () => {
-  const frieren = makeShow('frieren')
-  frieren.schedule = { ...frieren.schedule, mode: 'finite', episodeCount: 2 }
-  const { run } = await setup([frieren], { shows: { frieren: showState(2) } })
-  const counter = fetchCounter(async () => snapshot(frieren, 3))
-
-  const result = await run({ fetchEpisode: counter.fetchEpisode })
-
-  assert.deepEqual(counter.fetched, [])
-  assert.deepEqual(alerts, [])
-  assert.equal(result.stateChanged, false)
+  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
+  assert.equal(result.stateChanged, true)
+  assert.equal(result.state.shows.frieren.lastEpisodeNumber, '3')
+  // Every path records in memory on a dry run, the previous-season baseline too.
+  assert.equal(result.state.shows.dandadan.lastEpisodeId, 'previous-season')
+  assert.deepEqual(await savedState(), initial)
+  assert.deepEqual(pushes, [])
 })
 
 test('outside the drop window a show is not looked up unless forced', async () => {
@@ -470,62 +335,6 @@ test('outside the drop window a show is not looked up unless forced', async () =
 
   await run({ force: true, fetchEpisode: counter.fetchEpisode })
   assert.deepEqual(counter.fetched, ['frieren'])
-})
-
-test('inside the drop window a show is looked up and alerted', async () => {
-  freezeNow(EP3_EXPECTED_AT)
-  const frieren = makeShow('frieren')
-  const { run, savedState } = await setup([frieren], {
-    shows: { frieren: showState(2) },
-  })
-
-  await run({ force: false, fetchEpisode: async () => snapshot(frieren, 3) })
-
-  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
-  assert.equal((await savedState()).shows.frieren.lastEpisodeNumber, '3')
-})
-
-test('an AniList break moves the drop window and is saved once', async () => {
-  const hour = 3600
-  const firstAiring = Date.parse('2026-09-01T14:00:00.000Z') / 1000
-  // Japan airs an hour before the configured drop and breaks a week after
-  // episode 2.
-  anilistNodes = [1, 2, 3, 4].map((episode) => ({
-    episode,
-    airingAt: firstAiring + (episode - 1 + (episode > 2 ? 1 : 0)) * 168 * hour,
-  }))
-  const frieren = { ...makeShow('frieren'), malId: 52991 }
-  const { run, savedState } = await setup([frieren], {
-    shows: { frieren: showState(2) },
-  })
-  const counter = fetchCounter(async () => snapshot(frieren, 3))
-
-  // The weekly formula's time for episode 3 is now outside the window.
-  freezeNow(EP3_EXPECTED_AT)
-  const first = await run({ force: false, fetchEpisode: counter.fetchEpisode })
-  assert.deepEqual(counter.fetched, [])
-  assert.equal(first.stateChanged, true)
-  assert.deepEqual((await savedState()).shows.frieren.airingSchedule, {
-    fetchedAt: EP3_EXPECTED_AT,
-    episodes: {
-      '1': '2026-09-01T14:00:00.000Z',
-      '2': '2026-09-08T14:00:00.000Z',
-      '3': '2026-09-22T14:00:00.000Z',
-      '4': '2026-09-29T14:00:00.000Z',
-    },
-  })
-
-  // Same times within the day: nothing to commit (a day-old schedule is
-  // re-saved once, see shouldSaveAiringSchedule).
-  vi.setSystemTime(Date.parse('2026-09-16T03:00:00.000Z'))
-  const second = await run({ force: false, fetchEpisode: counter.fetchEpisode })
-  assert.equal(second.stateChanged, false)
-
-  // A week later, the shifted drop is looked up and alerted.
-  vi.setSystemTime(Date.parse('2026-09-22T15:00:00.000Z'))
-  await run({ force: false, fetchEpisode: counter.fetchEpisode })
-  assert.deepEqual(counter.fetched, ['frieren'])
-  assert.deepEqual(alerts, ['drop frieren ep 3 — "Episode 3"'])
 })
 
 test('an AniList failure keeps the saved airing schedule', async () => {

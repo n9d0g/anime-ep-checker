@@ -1,11 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  refreshAiringSchedule,
-  shouldSaveAiringSchedule,
-} from './airing-schedule.ts'
-import { getShowState, getTimingStatus } from './compare.ts'
+import { refreshAiringSchedule } from './airing-schedule.ts'
 import { createAlerts, type Alerts } from './alerts.ts'
 import { JOBS, runJobs, type Job } from './jobs.ts'
 import {
@@ -31,12 +27,13 @@ import {
   decideShow,
   planShowLookup,
   type LookupPlan,
+  type ShowAlert,
   type ShowDecision,
 } from './show-decision.ts'
 import { writeStateCommitMessage } from './state-commit.ts'
 import { normalizeShowProvider, providerLabel } from '../shared/shows.ts'
 import type { EpisodeSnapshot } from './types.ts'
-import type { Show, ShowsFile, StateFile } from '../shared/types.ts'
+import type { Show, ShowState, ShowsFile, StateFile } from '../shared/types.ts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SHOWS_PATH = resolve(ROOT, 'shows.json')
@@ -85,45 +82,31 @@ export interface CheckOptions {
   jobs?: Job[]
 }
 
-async function announceEpisode({
-  alerts,
-  calendarConfig,
-  dryRun,
-  show,
-  showId,
-  latestSnapshot,
-  episodeNumber,
-  expectedDropAt,
-  state,
-  noteStateChange,
-  appBadge,
-}: {
-  alerts: Alerts
-  calendarConfig: GoogleCalendarConfig
-  dryRun: boolean
-  appBadge: AppBadgeRun
-  show: Show
-  showId: string
-  latestSnapshot: EpisodeSnapshot
-  episodeNumber: number
-  expectedDropAt: string
-  state: StateFile
-  noteStateChange: (reason: string) => void
-}): Promise<void> {
-  const actualDropAt = latestSnapshot.episode.availableAt ?? null
-  const timingStatus = getTimingStatus(expectedDropAt, actualDropAt)
+/** Sends the alert the decision asked for. */
+async function sendShowAlert(
+  alerts: Alerts,
+  show: Show,
+  alert: ShowAlert
+): Promise<void> {
+  if (alert.kind === 'still-waiting') {
+    console.log(
+      `  Episode ${alert.episodeNumber} is past its drop; sending still-waiting alert`
+    )
+    await alerts.send({ ...alert, show })
+    return
+  }
 
+  const { episodeNumber } = alert
   console.log(`  Episode ${episodeNumber} is available`)
-  console.log(`  Timing: ${timingStatus}`)
-
+  console.log(`  Timing: ${alert.timingStatus}`)
   await alerts.send({
     kind: 'drop',
     show,
-    latestSnapshot,
+    latestSnapshot: alert.latestSnapshot,
     episodeNumber,
-    timingStatus,
-    expectedDropAt,
-    actualDropAt,
+    timingStatus: alert.timingStatus,
+    expectedDropAt: alert.expectedDropAt,
+    actualDropAt: alert.actualDropAt,
     loadExtras: async () => {
       const discussionUrl = await findAnimeDiscussionUrl(
         show.title || show.id,
@@ -142,48 +125,68 @@ async function announceEpisode({
       return { discussionUrl, malDetails }
     },
   })
+}
 
-  if (!dryRun) {
-    // The alert is already out, so a Calendar failure must not fail the show
-    // (that would skip saving state and re-send the alert next run).
-    try {
-      const calendarCleared = await clearGoogleCalendarEventForEpisode(
-        calendarConfig,
-        showId,
-        episodeNumber,
-        state
-      )
-      if (calendarCleared) {
-        noteStateChange(
-          `Google Calendar event cleared for ${show.title || showId} ep ${episodeNumber}`
-        )
-        console.log('  Google Calendar event cleared')
-      }
-    } catch (error) {
-      console.warn(
-        `  Google Calendar clear failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
-
-    const notice: DropNotice = {
+/**
+ * After a drop is alerted and recorded: clear its Calendar event and tell the
+ * admin for the App badge. Both leave the process, so a dry run skips them.
+ */
+async function afterDrop({
+  calendarConfig,
+  appBadge,
+  show,
+  alert,
+  state,
+  noteStateChange,
+}: {
+  calendarConfig: GoogleCalendarConfig
+  appBadge: AppBadgeRun
+  show: Show
+  alert: Extract<ShowAlert, { kind: 'drop' }>
+  state: StateFile
+  noteStateChange: (reason: string) => void
+}): Promise<void> {
+  const showId = show.id
+  const { episodeNumber } = alert
+  // The alert is already out, so a Calendar failure must not fail the show
+  // (that would skip saving state and re-send the alert next run).
+  try {
+    const calendarCleared = await clearGoogleCalendarEventForEpisode(
+      calendarConfig,
       showId,
-      showTitle: show.title || showId,
       episodeNumber,
-      episodeTitle: latestSnapshot.episode.title?.trim() || null,
-      ...(show.season ? { season: show.season } : {}),
-      ...(show.part ? { part: show.part } : {}),
-    }
-    const pushed = await notifyAppBadgeDrop(
-      appBadge.config,
-      notice,
-      appBadge.drops
+      state
     )
-    appBadge.drops.push(notice)
-    if (pushed === 'sent') {
-      console.log('  App badge push sent')
+    if (calendarCleared) {
+      noteStateChange(
+        `Google Calendar event cleared for ${show.title || showId} ep ${episodeNumber}`
+      )
+      console.log('  Google Calendar event cleared')
     }
+  } catch (error) {
+    console.warn(
+      `  Google Calendar clear failed: ${
+        error instanceof Error ? error.message : error
+      }`
+    )
+  }
+
+  const notice: DropNotice = {
+    showId,
+    showTitle: show.title || showId,
+    episodeNumber,
+    episodeTitle: alert.latestSnapshot.episode.title?.trim() || null,
+    ...(show.season ? { season: show.season } : {}),
+    ...(show.part ? { part: show.part } : {}),
+  }
+  const pushed = await notifyAppBadgeDrop(
+    appBadge.config,
+    notice,
+    appBadge.drops
+  )
+  appBadge.drops.push(notice)
+  if (pushed === 'sent') {
+    console.log('  App badge push sent')
   }
 }
 
@@ -199,95 +202,27 @@ function logSkippedLookup(plan: Exclude<LookupPlan, { kind: 'look_up' }>) {
   }
 }
 
-/** Performs the alerts and state writes for one show's decision. */
-async function applyDecision(
-  decision: ShowDecision,
-  {
-    alerts,
-    calendarConfig,
-    dryRun,
-    appBadge,
-    show,
-    state,
-    noteStateChange,
-  }: {
-    alerts: Alerts
-    calendarConfig: GoogleCalendarConfig
-    dryRun: boolean
-    appBadge: AppBadgeRun
-    show: Show
-    state: StateFile
-    noteStateChange: (reason: string) => void
-  }
-): Promise<void> {
-  const showId = show.id
-  const showName = show.title || showId
-
+function logDecision(decision: ShowDecision, show: Show): void {
   switch (decision.kind) {
     case 'previous_season_baseline':
-      if (!dryRun) {
-        state.shows[showId] = decision.state
-      }
-      noteStateChange(`previous season baseline ${showName}`)
       console.log('  Baseline: previous season only')
       return
-
     case 'previous_season_on_provider':
       console.log('  Next drop not out: provider still has the previous season')
       return
-
     case 'baseline': {
       const { episode } = decision.snapshot
-      state.shows[showId] = decision.state
-      noteStateChange(`baseline ${showName} ep ${episode.episode}`)
       console.log(
         `  Baseline set to episode ${episode.episode} (${episode.id})`
       )
       return
     }
-
-    case 'episode_alert':
-      await announceEpisode({
-        alerts,
-        calendarConfig,
-        dryRun,
-        appBadge,
-        show,
-        showId,
-        latestSnapshot: decision.snapshot,
-        episodeNumber: decision.episodeNumber,
-        expectedDropAt: decision.expectedDropAt,
-        state,
-        noteStateChange,
-      })
-      state.shows[showId] = decision.state
-      noteStateChange(
-        `${decision.catchUp ? 'catch-up episode alert' : 'episode alert'} ${showName} ep ${decision.episodeNumber}`
-      )
-      return
-
-    case 'still_waiting':
-      console.log(
-        `  Episode ${decision.episodeNumber} is past its drop; sending still-waiting alert`
-      )
-      await alerts.send({
-        kind: 'still-waiting',
-        show,
-        episodeNumber: decision.episodeNumber,
-        expectedDropAt: decision.expectedDropAt,
-        airedAt: decision.airedAt,
-        announcedBreak: decision.announcedBreak,
-      })
-      state.shows[showId] = decision.state
-      noteStateChange(
-        `still-waiting alert ${showName} ep ${decision.episodeNumber}`
-      )
-      return
-
     case 'not_out_yet':
       console.log(
         `  Next drop ep ${decision.episodeNumber} not out yet (latest on ${providerLabel(show.provider)}: ${decision.snapshotEpisode})`
       )
+      return
+    default:
       return
   }
 }
@@ -317,7 +252,6 @@ export async function checkShows({
   let stateChanged = false
   const stateChangeReasons: string[] = []
   const failedShows: string[] = []
-  const snapshotEpisodes = new Map<string, number>()
   const appBadge: AppBadgeRun = { config: appBadgeConfig, drops: [] }
 
   const noteStateChange = (reason: string) => {
@@ -337,44 +271,19 @@ export async function checkShows({
     try {
       const showId = show.id
       const providerId = resolveProviderId(show)
-      const previousState = getShowState(state, showId)
+      const previousState: ShowState | null = state.shows[showId] ?? null
 
       console.log(
         `Checking ${show.title || showId} (${providerLabel(show.provider)} ${providerId})...`
       )
 
-      // Before planning: the AniList schedule moves the drop window. Saved now
-      // on tracked shows; an untracked show gets it with its baseline below.
-      const { airingSchedule, episodesChanged, officialSiteUrl } =
-        await refreshAiringSchedule({
-          show,
-          showState: previousState,
-          now,
-        })
-      if (previousState && airingSchedule) {
-        const saveSchedule = shouldSaveAiringSchedule(
-          previousState.airingSchedule,
-          airingSchedule,
-          episodesChanged,
-          now
-        )
-        previousState.airingSchedule = airingSchedule
-        if (saveSchedule) {
-          noteStateChange(
-            episodesChanged
-              ? `AniList airing schedule ${show.title || showId}`
-              : `AniList airing schedule checked ${show.title || showId}`
-          )
-        }
-      }
-      if (
-        previousState &&
-        officialSiteUrl !== undefined &&
-        officialSiteUrl !== previousState.officialSiteUrl
-      ) {
-        previousState.officialSiteUrl = officialSiteUrl
-        noteStateChange(`AniList official site ${show.title || showId}`)
-      }
+      // Before planning: the AniList schedule moves the drop window.
+      const aniList = await refreshAiringSchedule({
+        show,
+        showState: previousState,
+        now,
+      })
+      const { airingSchedule } = aniList
 
       const plan = planShowLookup({
         show,
@@ -383,56 +292,54 @@ export async function checkShows({
         force,
         airingSchedule,
       })
-      if (plan.kind !== 'look_up') {
-        logSkippedLookup(plan)
-        continue
-      }
-      if (plan.mode) {
-        console.log(
-          plan.mode === 'drop_window' ? '  In drop window' : '  In late slot'
+      let snapshot = null
+      if (plan.kind === 'look_up') {
+        if (plan.mode) {
+          console.log(
+            plan.mode === 'drop_window' ? '  In drop window' : '  In late slot'
+          )
+        }
+        snapshot = await providers.lookUpEpisode(
+          show,
+          providerId,
+          plan.nextDrop.expectedAt
         )
+      } else {
+        logSkippedLookup(plan)
       }
 
-      const providerSnapshot = await providers.lookUpEpisode(
-        show,
-        providerId,
-        plan.nextDrop.expectedAt
-      )
-      if (!providerSnapshot) {
-        continue
-      }
-
-      const decision = decideShow({
+      const outcome = decideShow({
         show,
         previousState,
-        snapshot: providerSnapshot,
-        nextDrop: plan.nextDrop,
+        aniList,
+        plan,
+        snapshot,
         now,
-        airingSchedule,
       })
-      if ('snapshotEpisode' in decision && decision.snapshotEpisode > 0) {
-        snapshotEpisodes.set(showId, decision.snapshotEpisode)
+      if (outcome.decision) {
+        logDecision(outcome.decision, show)
       }
 
-      await applyDecision(decision, {
-        alerts,
-        calendarConfig,
-        dryRun,
-        appBadge,
-        show,
-        state,
-        noteStateChange,
-      })
-      const savedState = state.shows[showId]
-      if (savedState && airingSchedule && !savedState.airingSchedule) {
-        savedState.airingSchedule = airingSchedule
+      // The alert goes out before the state records it, so a failed send
+      // fails the show and is tried again next run.
+      if (outcome.alert) {
+        await sendShowAlert(alerts, show, outcome.alert)
       }
-      if (
-        savedState &&
-        officialSiteUrl !== undefined &&
-        savedState.officialSiteUrl === undefined
-      ) {
-        savedState.officialSiteUrl = officialSiteUrl
+      if (outcome.state) {
+        state.shows[showId] = outcome.state
+      }
+      for (const reason of outcome.reasons) {
+        noteStateChange(reason)
+      }
+      if (outcome.alert?.kind === 'drop' && !dryRun) {
+        await afterDrop({
+          calendarConfig,
+          appBadge,
+          show,
+          alert: outcome.alert,
+          state,
+          noteStateChange,
+        })
       }
     } catch (error) {
       failedShows.push(show.id)
@@ -441,15 +348,6 @@ export async function checkShows({
           error instanceof Error ? error.message : error
         }`
       )
-    }
-  }
-
-  // Saved so the dashboard keeps a stable status between drop windows.
-  for (const [showId, episode] of snapshotEpisodes) {
-    const showState = state.shows[showId]
-    if (showState && showState.lastSnapshotEpisode !== episode) {
-      showState.lastSnapshotEpisode = episode
-      noteStateChange(`latest snapshot ${showId} ep ${episode}`)
     }
   }
 
