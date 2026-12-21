@@ -1,6 +1,5 @@
-import { getShowsFile, getStateFile, updateRepoFiles } from './github'
+import { readRepoFiles, updateRepoFiles } from './github'
 import { alignStartAtToBroadcast, type MalBroadcast } from './broadcast'
-import type { StateFile } from '@shared/types'
 import { resolveMalIdFromSearch, type MalSearchResult } from './mal-match'
 import {
   fetchMalAnimeInfo,
@@ -162,8 +161,8 @@ function englishTitleNeedsSync(show: Show): boolean {
 }
 
 export async function syncOnHoldEnglishTitles(): Promise<SyncOnHoldEnglishResult> {
-  const { content } = await getStateFile()
-  const state = content as StateFile
+  const { files } = await readRepoFiles(['state.json'])
+  const state = files['state.json']
   const onHold = state.meta?.onHold
   const entries = onHold?.entries ?? []
 
@@ -278,18 +277,9 @@ async function collectMalUpdates(shows: Show[]): Promise<MalCollected> {
   return { updates, watchedByShowId, malDown }
 }
 
-function withDefaultProvider(shows: Show[]): Show[] {
-  return shows.map((show) => ({
-    ...show,
-    provider: show.provider ?? 'crunchyroll',
-  }))
-}
-
 export async function syncShowsWithMal(): Promise<SyncMalResult> {
-  const initial = await getShowsFile()
-  const initialShows = withDefaultProvider(
-    (initial.content.shows ?? []) as Show[]
-  )
+  const initial = await readRepoFiles(['shows.json'])
+  const initialShows = initial.files['shows.json'].shows
   const { updates, watchedByShowId, malDown } =
     await collectMalUpdates(initialShows)
   const initialMerge = applyMalUpdatesToShows(initialShows, updates)
@@ -303,7 +293,7 @@ export async function syncShowsWithMal(): Promise<SyncMalResult> {
       updatedEpisodeCounts: [],
       updatedStartTimes: [],
       shows: initialShows,
-      showsVersion: initial.sha,
+      showsVersion: initial.versions['shows.json'],
       watchedByShowId,
       malDown,
     }
@@ -313,10 +303,7 @@ export async function syncShowsWithMal(): Promise<SyncMalResult> {
   const { committed: changed, versions } = await updateRepoFiles(
     ['shows.json'],
     ({ 'shows.json': latest }) => {
-      merged = applyMalUpdatesToShows(
-        withDefaultProvider(latest.shows ?? []),
-        updates
-      )
+      merged = applyMalUpdatesToShows(latest.shows, updates)
       if (!hasMalChanges(merged)) return null
       return { 'shows.json': { ...latest, shows: merged.shows } }
     },

@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server'
 import { withErrorResponse } from '@/lib/api-route'
-import { getRepoFiles, NO_STORE_HEADERS } from '@/lib/github'
+import { NO_STORE_HEADERS, readRepoFiles } from '@/lib/github'
 import { fetchCompletedAnime } from '@/lib/mal'
 import type { SearchIndexItem } from '@/lib/search'
-import type { Show, StateFile } from '@shared/types'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,16 +11,15 @@ export async function GET() {
     { status: 500, headers: NO_STORE_HEADERS },
     async () => {
       const [{ files }, completed] = await Promise.all([
-        getRepoFiles(['shows.json', 'state.json']),
+        readRepoFiles(['shows.json', 'state.json']),
         // Search still works for tracked lists if MAL is unavailable.
         fetchCompletedAnime().catch((error) => {
           console.warn('Watched list unavailable for search:', error)
           return []
         }),
       ])
-      const shows = ((files['shows.json']?.content as { shows?: Show[] })
-        ?.shows ?? []) as Show[]
-      const state = (files['state.json']?.content ?? { shows: {} }) as StateFile
+      const shows = files['shows.json'].shows
+      const state = files['state.json']
 
       const items: SearchIndexItem[] = []
 

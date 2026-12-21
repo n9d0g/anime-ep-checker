@@ -1,3 +1,4 @@
+import { normalizeShowProvider } from '@shared/shows'
 import type { ShowsFile, StateFile } from '@shared/types'
 
 const GITHUB_API = 'https://api.github.com'
@@ -96,50 +97,6 @@ async function getRepoFileAtRef(path: string, ref: string) {
   return { content, sha: data.sha }
 }
 
-async function getRepoFile(path: string) {
-  return getRepoFileAtRef(path, getConfig().branch)
-}
-
-export async function getRepoFiles<T extends string>(paths: T[]) {
-  const entries = await Promise.all(
-    paths.map(async (path) => {
-      const file = await getRepoFile(path)
-      return { path, file }
-    })
-  )
-
-  const result: Partial<Record<T, { content: unknown; sha: string | null }>> =
-    {}
-
-  for (const entry of entries) {
-    result[entry.path as T] = entry.file
-      ? { content: entry.file.content, sha: entry.file.sha }
-      : { content: null, sha: null }
-  }
-
-  return { files: result }
-}
-
-export async function getShowsFile() {
-  const data = await getRepoFile('shows.json')
-
-  if (!data) {
-    throw new Error('shows.json not found in repository')
-  }
-
-  return data
-}
-
-export async function getStateFile() {
-  const data = await getRepoFile('state.json')
-
-  if (!data) {
-    return { content: { shows: {} }, sha: null as string | null }
-  }
-
-  return data
-}
-
 export interface RepoFiles {
   'shows.json': ShowsFile
   'state.json': StateFile
@@ -156,12 +113,31 @@ interface GitHubCommitResponse {
   commit: { tree: { sha: string } }
 }
 
+/** Fills in what older files may leave out: each show's provider. */
+function normalizeRepoFile<P extends RepoPath>(
+  path: P,
+  content: RepoFiles[P]
+): RepoFiles[P] {
+  if (path !== 'shows.json') return content
+  const shows = (content as ShowsFile).shows ?? []
+  return { ...content, shows: shows.map(normalizeShowProvider) }
+}
+
+/**
+ * A repo file at `ref`, typed and normalised: a missing state.json reads as
+ * empty, a missing shows.json throws. The read and write paths both use it.
+ */
 async function readRepoFileAtRef<P extends RepoPath>(
   path: P,
   ref: string
 ): Promise<{ content: RepoFiles[P]; version: string | null }> {
   const file = await getRepoFileAtRef(path, ref)
-  if (file) return { content: file.content as RepoFiles[P], version: file.sha }
+  if (file) {
+    return {
+      content: normalizeRepoFile(path, file.content as RepoFiles[P]),
+      version: file.sha,
+    }
+  }
 
   const fallback = MISSING_FILE_DEFAULTS[path]
   if (!fallback) throw new Error(`${path} not found in repository`)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'vite-plus/test'
 import { installFakeGitHub, type FakeGitHub } from './fake-github'
-import { getRepoFiles, getStateFile, updateRepoFiles } from './github'
+import { readRepoFiles, updateRepoFiles } from './github'
 import type { ShowsFile, StateFile } from '@shared/types'
 
 const realFetch = globalThis.fetch
@@ -105,11 +105,55 @@ test('changes neither file when the commit fails', async () => {
 })
 
 test('reads each file with a single GitHub call', async () => {
-  const state = await getStateFile()
-  assert.deepEqual(state.content, initialState)
+  const { files, versions } = await readRepoFiles(['state.json'])
+  assert.deepEqual(files['state.json'], initialState)
+  assert.ok(versions['state.json'])
   assert.equal(github.calls.length, 1)
 
   github.calls = []
-  await getRepoFiles(['shows.json', 'state.json'])
+  await readRepoFiles(['shows.json', 'state.json'])
   assert.equal(github.calls.length, 2)
+})
+
+test('a missing state.json reads as empty, with no version', async () => {
+  github = installFakeGitHub({ 'shows.json': initialShows })
+
+  const { files, versions } = await readRepoFiles(['state.json'])
+
+  assert.deepEqual(files['state.json'], { shows: {} })
+  assert.equal(versions['state.json'], null)
+})
+
+test('a missing shows.json is an error', async () => {
+  github = installFakeGitHub({ 'state.json': initialState })
+
+  await assert.rejects(
+    readRepoFiles(['shows.json']),
+    /shows.json not found in repository/
+  )
+})
+
+test('shows read without a provider come back as Crunchyroll', async () => {
+  const schedule = {
+    mode: 'ongoing' as const,
+    startAt: '2026-10-01T15:00:00.000Z',
+    startEpisode: 1,
+    episodeCount: null,
+    premiereBatchSize: 1,
+  }
+  github = installFakeGitHub({
+    'shows.json': {
+      shows: [
+        { id: 'old', title: 'Old', schedule },
+        { id: 'netflix', title: 'Netflix', provider: 'netflix', schedule },
+      ],
+    },
+  })
+
+  const { files } = await readRepoFiles(['shows.json'])
+
+  assert.deepEqual(
+    files['shows.json'].shows.map((show) => show.provider),
+    ['crunchyroll', 'netflix']
+  )
 })
