@@ -1,9 +1,4 @@
-import {
-  hasDiscordConfig,
-  sendRedditFeedErrorAlert,
-  sendRedditPostAlert,
-  type DiscordConfig,
-} from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import { fetchRankingChartUrl, fetchUserFeed } from './site-feed.ts'
 import { buildRankingDiscussionSearchUrl } from '../shared/reddit.ts'
 import {
@@ -105,14 +100,15 @@ export function applyRedditFeedFetchFailure(
 
 export async function syncRedditUserFeeds({
   state,
-  discord,
+  alerts,
   now = new Date(),
   dryRun = false,
   force = false,
 }: {
   state: StateFile
-  discord: DiscordConfig
+  alerts: Alerts
   now?: Date
+  /** Leaves state untouched; the alerts themselves are only logged. */
   dryRun?: boolean
   force?: boolean
 }): Promise<{ changed: boolean; reasons: string[] }> {
@@ -161,22 +157,13 @@ export async function syncRedditUserFeeds({
       let errorAlertSentAt = feedState.errorAlertSentAt
 
       if (shouldAlert) {
-        if (!dryRun && hasDiscordConfig(discord)) {
-          await sendRedditFeedErrorAlert({
-            discord,
-            source: feed.source,
-            status: result.status,
-          })
-          console.log(
-            `  Reddit feed error alert sent for ${label} (${result.status})`
-          )
-          errorAlertSentAt = checkedAt
-          reasons.push(`${reasonKind} feed error ${label}`)
-        } else if (dryRun) {
-          console.log(
-            `  Would send Reddit feed error alert for ${label} (${result.status})`
-          )
-        }
+        await alerts.send({
+          kind: 'feed-error',
+          source: feed.source,
+          status: result.status,
+        })
+        errorAlertSentAt = checkedAt
+        reasons.push(`${reasonKind} feed error ${label}`)
       }
 
       const failureUpdate = applyRedditFeedFetchFailure(
@@ -252,40 +239,26 @@ export async function syncRedditUserFeeds({
     const notifiedIds: string[] = []
 
     for (const post of newPosts) {
-      if (!dryRun && hasDiscordConfig(discord)) {
-        const source = feed.source
-        await sendRedditPostAlert({
-          discord,
-          source,
-          post,
-          // Site ranking posts get their ranking chart and a Reddit search,
-          // since the checker can't read Reddit itself.
-          ...(source.kind === 'rss'
-            ? {
-                chartUrl: await fetchRankingChartUrl(post.href),
-                discussionUrl: buildRankingDiscussionSearchUrl(
-                  source.name,
-                  post.title
-                ),
-              }
-            : {}),
-        })
-        console.log(`  Reddit alert sent: ${post.title}`)
-      } else if (dryRun) {
-        console.log(`  Would send Reddit alert: ${post.title}`)
-      } else {
-        console.log(
-          `  Discord not configured; skipping Reddit alert for ${post.title}`
-        )
-        continue
-      }
+      const source = feed.source
+      await alerts.send({
+        kind: 'feed-post',
+        source,
+        post,
+        // Site ranking posts get their ranking chart and a Reddit search,
+        // since the checker can't read Reddit itself.
+        ...(source.kind === 'rss'
+          ? {
+              chartUrl: await fetchRankingChartUrl(post.href),
+              discussionUrl: buildRankingDiscussionSearchUrl(
+                source.name,
+                post.title
+              ),
+            }
+          : {}),
+      })
 
       notifiedIds.push(post.id)
       reasons.push(`${reasonKind} post ${label}: ${post.title}`)
-    }
-
-    if (notifiedIds.length === 0 && dryRun) {
-      continue
     }
 
     const feedOrderIds = matching.map((post) => post.id)

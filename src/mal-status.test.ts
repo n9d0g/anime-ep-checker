@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'vite-plus/test'
+import { createAlertRecorder } from './alerts.ts'
 import { syncMalStatusAlerts } from './mal-status.ts'
 import type { MalHealth } from './mal.ts'
 import type { StateFile } from '../shared/types.ts'
@@ -9,7 +10,7 @@ const now = new Date('2026-10-21T12:00:00Z')
 function run(state: StateFile, health: MalHealth) {
   return syncMalStatusAlerts({
     state,
-    discord: {},
+    alerts: createAlertRecorder(),
     now,
     probe: async () => health,
   })

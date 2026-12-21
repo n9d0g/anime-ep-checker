@@ -1,5 +1,4 @@
-import { hasDiscordConfig, sendMalStatusAlert } from './discord.ts'
-import type { DiscordConfig } from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import { probeMalHealth, type MalHealth } from './mal.ts'
 import type { StateFile } from '../shared/types.ts'
 
@@ -14,15 +13,13 @@ interface MalStatusSyncResult {
  */
 export async function syncMalStatusAlerts({
   state,
-  discord,
+  alerts,
   now = new Date(),
-  dryRun = false,
   probe = probeMalHealth,
 }: {
   state: StateFile
-  discord: DiscordConfig
+  alerts: Alerts
   now?: Date
-  dryRun?: boolean
   probe?: () => Promise<MalHealth>
 }): Promise<MalStatusSyncResult> {
   const health = await probe()
@@ -34,28 +31,14 @@ export async function syncMalStatusAlerts({
 
   if (health === 'down' && !downSince) {
     const since = now.toISOString()
-    if (dryRun) {
-      console.log('  Would send MAL down alert')
-    } else if (hasDiscordConfig(discord)) {
-      await sendMalStatusAlert({ discord, status: 'down', downSince: since })
-      console.log('  MAL down alert sent')
-    } else {
-      console.log('  Discord not configured; skipping MAL down alert')
-    }
+    await alerts.send({ kind: 'mal-status', status: 'down', downSince: since })
 
     state.meta = { ...state.meta, malDownSince: since }
     return { changed: true, reasons: ['MAL down alert'] }
   }
 
   if (health === 'up' && downSince) {
-    if (dryRun) {
-      console.log('  Would send MAL recovered alert')
-    } else if (hasDiscordConfig(discord)) {
-      await sendMalStatusAlert({ discord, status: 'up', downSince, now })
-      console.log('  MAL recovered alert sent')
-    } else {
-      console.log('  Discord not configured; skipping MAL recovered alert')
-    }
+    await alerts.send({ kind: 'mal-status', status: 'up', downSince, now })
 
     state.meta = { ...state.meta, malDownSince: null }
     return { changed: true, reasons: ['MAL recovered alert'] }

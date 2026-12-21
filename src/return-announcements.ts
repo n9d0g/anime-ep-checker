@@ -4,11 +4,7 @@
 // new date. Nothing here moves the show back to Watching: you do that.
 import { fetchAnilistAiring, type AnilistAiring } from './anilist.ts'
 import { fetchAnnNews, type AnnNewsItem } from './ann-feed.ts'
-import {
-  hasDiscordConfig,
-  sendReturnAnnouncementAlert,
-  type DiscordConfig,
-} from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import { MONTHS } from './break-keywords.ts'
 import { fetchOfficialNewsText } from './official-news.ts'
 import {
@@ -127,18 +123,16 @@ function warn(message: string): void {
 
 export async function syncReturnAnnouncements({
   state,
-  discord,
+  alerts,
   now,
-  dryRun,
   fetchNews = fetchAnnNews,
   fetchPage = fetchOfficialNewsText,
   fetchAiring = async (malId) =>
     (await fetchAnilistAiring(malId))?.nodes ?? null,
 }: {
   state: StateFile
-  discord: DiscordConfig
+  alerts: Alerts
   now: Date
-  dryRun: boolean
   fetchNews?: (now: Date) => Promise<AnnNewsItem[] | null>
   fetchPage?: (url: string) => Promise<string | null>
   fetchAiring?: (malId: number) => Promise<AnilistAiring[] | null>
@@ -207,9 +201,7 @@ export async function syncReturnAnnouncements({
 
     const when = announcement.returnsOn ?? announcement.returnsIn ?? 'TBA'
     console.log(`  Return announced: ${when}`)
-    if (!dryRun && hasDiscordConfig(discord)) {
-      await sendReturnAnnouncementAlert({ discord, show, announcement })
-    }
+    await alerts.send({ kind: 'return-announcement', show, announcement })
     announcements[show.id] = announcement
     reasons.push(`return announcement ${showName} (${when})`)
   }

@@ -4,11 +4,7 @@
 // a drop: only a confirmed break does.
 import { fetchAnnNews, type AnnNewsItem } from './ann-feed.ts'
 import { findAnnBreak, findOfficialBreak } from './break-keywords.ts'
-import {
-  hasDiscordConfig,
-  sendAnnouncedBreakAlert,
-  type DiscordConfig,
-} from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import { fetchOfficialNewsText } from './official-news.ts'
 import { isAnnouncementCheckDue } from '../shared/announced-break.ts'
 import {
@@ -123,17 +119,15 @@ function readBreakNews({
 export async function syncAnnouncedBreaks({
   shows,
   state,
-  discord,
+  alerts,
   now,
-  dryRun,
   fetchNews = fetchAnnNews,
   fetchPage = fetchOfficialNewsText,
 }: {
   shows: Show[]
   state: StateFile
-  discord: DiscordConfig
+  alerts: Alerts
   now: Date
-  dryRun: boolean
   fetchNews?: (now: Date) => Promise<AnnNewsItem[] | null>
   fetchPage?: (url: string) => Promise<string | null>
 }): Promise<{ changed: boolean; reasons: string[] }> {
@@ -213,15 +207,13 @@ export async function syncAnnouncedBreaks({
     console.log(
       `  Announced break: ep ${announcedBreak.episode} → ${announcedBreak.newDate ?? 'TBA'}`
     )
-    if (!dryRun && hasDiscordConfig(discord)) {
-      await sendAnnouncedBreakAlert({
-        discord,
-        show,
-        episodeNumber: announcedBreak.episode,
-        newDate: announcedBreak.newDate,
-        sourceUrl: announcedBreak.sourceUrl ?? pageUrl,
-      })
-    }
+    await alerts.send({
+      kind: 'announced-break',
+      show,
+      episodeNumber: announcedBreak.episode,
+      newDate: announcedBreak.newDate,
+      sourceUrl: announcedBreak.sourceUrl ?? pageUrl,
+    })
     showState.announcedBreak = announcedBreak
     reasons.push(
       `announced break ${showName} ep ${announcedBreak.episode} (${announcedBreak.newDate ?? 'TBA'})`

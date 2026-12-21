@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'vite-plus/test'
+import { createAlertRecorder } from './alerts.ts'
 import type { AnnNewsItem } from './ann-feed.ts'
 import { applyBreakReading, syncAnnouncedBreaks } from './announced-breaks.ts'
 import type { Show, ShowState, StateFile } from '../shared/types.ts'
@@ -25,7 +26,6 @@ const ANN: AnnNewsItem = {
   url: 'https://www.animenewsnetwork.com/news/2026-09-13/frieren/.1',
   publishedAt: '2026-09-13T12:00:00.000Z',
 }
-const DISCORD = { webhookUrl: 'https://discord.test/webhook' }
 
 const DATED =
   '2026.09.13\n第3話 放送延期のお知らせ。第3話は9月22日より放送いたします。'
@@ -62,24 +62,25 @@ async function run(
     now?: Date
   } = {}
 ) {
-  const posts: string[] = []
+  const alerts = createAlertRecorder()
   const pages: string[] = []
-  globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
-    posts.push(JSON.parse(String(init?.body)).content ?? '')
-    return new Response(null, { status: 204 })
-  }) as typeof fetch
   const result = await syncAnnouncedBreaks({
     shows: [SHOW],
     state,
-    discord: DISCORD,
+    alerts,
     now,
-    dryRun: false,
     fetchNews: async () => news,
     fetchPage: async (url) => {
       pages.push(url)
       return page
     },
   })
+  // "ep 3 → 2026-09-22" for each announced break alert.
+  const posts = alerts.sent.map((alert) =>
+    alert.kind === 'announced-break'
+      ? `ep ${alert.episodeNumber} → ${alert.newDate ?? 'TBA'}`
+      : alert.kind
+  )
   return { ...result, posts, pages }
 }
 
@@ -87,9 +88,7 @@ test('an announced break is saved and alerted once per episode and date', async 
   const state = makeState()
   const first = await run(state, { page: DATED })
   assert.deepEqual(first.pages, [SITE])
-  assert.deepEqual(first.posts, [
-    '⏸️ **Sousou no Frieren** — Episode 3 postponed (announced): new broadcast date Tue, Sep 22 (JST).',
-  ])
+  assert.deepEqual(first.posts, ['ep 3 → 2026-09-22'])
   assert.deepEqual(state.shows.frieren!.announcedBreak, {
     episode: 3,
     newDate: '2026-09-22',
@@ -145,10 +144,7 @@ test('without an official site, an ANN headline since the last drop is a TBA bre
   const state = makeState({ officialSiteUrl: null })
   const result = await run(state, { news: [ANN] })
   assert.deepEqual(result.pages, [])
-  assert.match(
-    result.posts[0]!,
-    /Episode 3 postponed \(announced\): new date TBA/
-  )
+  assert.deepEqual(result.posts, ['ep 3 → TBA'])
   assert.equal(state.shows.frieren!.announcedBreak!.sourceUrl, ANN.url)
   assert.equal(state.shows.frieren!.announcementReadAt, NOW.toISOString())
 })

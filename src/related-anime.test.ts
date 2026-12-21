@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { onTestFinished, test, vi } from 'vite-plus/test'
+import { createAlertRecorder } from './alerts.ts'
 import type { MalRelatedAnime } from './mal.ts'
 import { diffRelatedAnime, syncRelatedAnimeAlerts } from './related-anime.ts'
 import { needsRelatedAnimeCheck } from '../shared/schedule.ts'
@@ -98,10 +99,8 @@ test('stops at the first MAL rate limit and alerts Discord once', async () => {
   })
 
   const relatedCalls: string[] = []
-  const webhookBodies: string[] = []
   const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation((async (
-    input: string,
-    init?: RequestInit
+    input: string
   ) => {
     const url = String(input)
     if (url.includes('oauth2/token')) {
@@ -118,10 +117,6 @@ test('stops at the first MAL rate limit and alerts Discord once', async () => {
         ? Response.json({ related_anime: [] })
         : new Response('Too Many Requests', { status: 429 })
     }
-    if (url.startsWith('https://discord.test/')) {
-      webhookBodies.push(String(init?.body))
-      return new Response(null, { status: 204 })
-    }
     throw new Error(`Unexpected fetch ${url}`)
   }) as typeof fetch)
   onTestFinished(() => fetchSpy.mockRestore())
@@ -131,16 +126,13 @@ test('stops at the first MAL rate limit and alerts Discord once', async () => {
     meta: { relatedAnimeSeen: { '2': [10], '3': [20] } },
   }
   const now = new Date('2026-10-11T14:00:00Z')
-  const result = await syncRelatedAnimeAlerts({
-    state,
-    discord: { webhookUrl: 'https://discord.test/hook' },
-    now,
-  })
+  const alerts = createAlertRecorder()
+  const result = await syncRelatedAnimeAlerts({ state, alerts, now })
 
   assert.equal(relatedCalls.length, 2, 'no requests after the 429')
-  assert.equal(webhookBodies.length, 1)
-  assert.match(webhookBodies[0], /HTTP 429/)
-  assert.match(webhookBodies[0], /1 of 3/)
+  assert.deepEqual(alerts.sent, [
+    { kind: 'mal-rate-limit', httpStatus: 429, checked: 1, total: 3 },
+  ])
   assert.equal(result.changed, true)
   assert.equal(state.meta?.relatedAnimeCheckedAt, now.toISOString())
   assert.deepEqual(state.meta?.relatedAnimeSeen, {

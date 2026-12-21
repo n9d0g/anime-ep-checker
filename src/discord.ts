@@ -1,4 +1,5 @@
 import { ADMIN_ORIGIN } from '../shared/admin-origin.ts'
+import { describeAlert, type Alert, type Alerts } from './alerts.ts'
 import { formatTimingLabel } from './compare.ts'
 import { createBotMessage } from './discord-api.ts'
 import {
@@ -133,7 +134,7 @@ export function hasDiscordBotConfig(
 }
 
 /** True when alerts can go out through either the bot or the webhook. */
-export function hasDiscordConfig(discord: DiscordConfig): boolean {
+function hasDiscordConfig(discord: DiscordConfig): boolean {
   return hasDiscordBotConfig(discord) || Boolean(discord.webhookUrl?.trim())
 }
 
@@ -161,7 +162,6 @@ async function postWebhook(
  * Sends one message through the bot when configured, else the webhook.
  * Link buttons only work for bot messages, so `components` is added to the
  * bot payload alone; `webhookPayload` replaces the payload for webhooks.
- * `botOnly` names the alert for an error when no bot is configured.
  */
 async function deliverDiscordMessage(
   discord: DiscordConfig,
@@ -169,11 +169,9 @@ async function deliverDiscordMessage(
   {
     components,
     webhookPayload,
-    botOnly,
   }: {
     components?: DiscordActionRow[]
     webhookPayload?: DiscordPayload
-    botOnly?: string
   } = {}
 ): Promise<void> {
   if (hasDiscordBotConfig(discord)) {
@@ -183,12 +181,6 @@ async function deliverDiscordMessage(
       components ? { ...payload, components } : payload
     )
     return
-  }
-
-  if (botOnly) {
-    throw new Error(
-      `${botOnly} requires DISCORD_BOT_TOKEN + DISCORD_CHANNEL_ID.`
-    )
   }
 
   if (discord.webhookUrl?.trim()) {
@@ -280,7 +272,7 @@ function buildEpisodeLinks({
   return links
 }
 
-export async function sendMalScoreAlert({
+async function sendMalScoreAlert({
   discord,
   show,
   previousScore,
@@ -324,7 +316,7 @@ export async function sendMalScoreAlert({
   await deliverDiscordMessage(discord, payload)
 }
 
-export async function sendRedditPostAlert({
+async function sendRedditPostAlert({
   discord,
   source,
   post,
@@ -417,7 +409,7 @@ function formatKarmaRankingRow(
  * karma (AnimeKarmaList), each row linking its thread, plus an r/anime search
  * for u/Abysswatcherbel's ranking post.
  */
-export async function sendKarmaRankingAlert({
+async function sendKarmaRankingAlert({
   discord,
   week,
   entries,
@@ -464,7 +456,7 @@ export async function sendKarmaRankingAlert({
   })
 }
 
-export async function sendPlanToWatchAlert({
+async function sendPlanToWatchAlert({
   discord,
   entry,
   reason,
@@ -531,7 +523,7 @@ function formatMalEnum(value: string): string {
     .join(' ')
 }
 
-export async function sendRelatedAnimeAlert({
+async function sendRelatedAnimeAlert({
   discord,
   source,
   related,
@@ -593,7 +585,7 @@ export async function sendRelatedAnimeAlert({
   await deliverDiscordMessage(discord, payload, { components })
 }
 
-export async function sendMalRateLimitAlert({
+async function sendMalRateLimitAlert({
   discord,
   httpStatus,
   checked,
@@ -631,7 +623,7 @@ function formatOutageDuration(ms: number): string {
   return rest ? `${hours}h ${rest}m` : `${hours}h`
 }
 
-export async function sendMalStatusAlert({
+async function sendMalStatusAlert({
   discord,
   status,
   downSince,
@@ -694,9 +686,7 @@ function outNowHeadline(
   return episodeTitle ? `${headline} — "${episodeTitle}"` : headline
 }
 
-export async function sendEpisodeAlert(
-  input: EpisodeAlertInput
-): Promise<void> {
+async function sendEpisodeAlert(input: EpisodeAlertInput): Promise<void> {
   const embed = buildEpisodeEmbed(input)
   const links = buildEpisodeLinks(input)
 
@@ -733,7 +723,7 @@ export async function sendEpisodeAlert(
   )
 }
 
-export async function sendWaitingAlert({
+async function sendWaitingAlert({
   discord,
   show,
   episodeNumber,
@@ -773,7 +763,7 @@ export async function sendWaitingAlert({
   })
 }
 
-export async function sendRedditFeedErrorAlert({
+async function sendRedditFeedErrorAlert({
   discord,
   source,
   status,
@@ -806,9 +796,7 @@ export async function sendRedditFeedErrorAlert({
   await deliverDiscordMessage(discord, payload)
 }
 
-export async function sendNetflixCookieAlert(
-  discord: DiscordConfig
-): Promise<void> {
+async function sendNetflixCookieAlert(discord: DiscordConfig): Promise<void> {
   const payload = {
     embeds: [
       {
@@ -821,14 +809,10 @@ export async function sendNetflixCookieAlert(
     ],
   }
 
-  await deliverDiscordMessage(discord, payload, {
-    botOnly: 'Netflix cookie alert',
-  })
+  await deliverDiscordMessage(discord, payload)
 }
 
-export async function sendDisneyAuthAlert(
-  discord: DiscordConfig
-): Promise<void> {
+async function sendDisneyAuthAlert(discord: DiscordConfig): Promise<void> {
   const payload = {
     embeds: [
       {
@@ -841,12 +825,10 @@ export async function sendDisneyAuthAlert(
     ],
   }
 
-  await deliverDiscordMessage(discord, payload, {
-    botOnly: 'Disney+ auth alert',
-  })
+  await deliverDiscordMessage(discord, payload)
 }
 
-export async function sendAnnouncedBreakAlert({
+async function sendAnnouncedBreakAlert({
   discord,
   show,
   episodeNumber,
@@ -885,7 +867,7 @@ export async function sendAnnouncedBreakAlert({
 
 const ADMIN_ON_HOLD_URL = `${ADMIN_ORIGIN}/on-hold`
 
-export async function sendReturnAnnouncementAlert({
+async function sendReturnAnnouncementAlert({
   discord,
   show,
   announcement,
@@ -919,4 +901,64 @@ export async function sendReturnAnnouncementAlert({
       discordLinkButton('On hold', onHoldUrl),
     ]),
   })
+}
+
+async function deliverAlert(
+  discord: DiscordConfig,
+  alert: Alert
+): Promise<void> {
+  switch (alert.kind) {
+    case 'drop': {
+      const { kind: _, loadExtras, ...input } = alert
+      const extras = (await loadExtras?.()) ?? {}
+      return sendEpisodeAlert({ discord, ...input, ...extras })
+    }
+    case 'still-waiting':
+      return sendWaitingAlert({ discord, ...alert })
+    case 'announced-break':
+      return sendAnnouncedBreakAlert({ discord, ...alert })
+    case 'return-announcement':
+      return sendReturnAnnouncementAlert({ discord, ...alert })
+    case 'mal-score':
+      return sendMalScoreAlert({ discord, ...alert })
+    case 'mal-status':
+      return sendMalStatusAlert({ discord, ...alert })
+    case 'mal-rate-limit':
+      return sendMalRateLimitAlert({ discord, ...alert })
+    case 'plan-to-watch':
+      return sendPlanToWatchAlert({ discord, ...alert })
+    case 'related-anime':
+      return sendRelatedAnimeAlert({ discord, ...alert })
+    case 'feed-post':
+      return sendRedditPostAlert({ discord, ...alert })
+    case 'feed-error':
+      return sendRedditFeedErrorAlert({ discord, ...alert })
+    case 'karma-ranking':
+      return sendKarmaRankingAlert({ discord, ...alert })
+    case 'provider-login':
+      return alert.provider === 'netflix'
+        ? sendNetflixCookieAlert(discord)
+        : sendDisneyAuthAlert(discord)
+  }
+}
+
+/**
+ * Alerts delivered to Discord: through the bot when DISCORD_BOT_TOKEN and
+ * DISCORD_CHANNEL_ID are set (with link buttons), else the webhook (links in
+ * the text). With neither, every alert is skipped and counts as handled.
+ */
+export function discordAlerts(discord: DiscordConfig): Alerts {
+  return {
+    async send(alert) {
+      if (!hasDiscordConfig(discord)) {
+        console.log(
+          `  Discord not configured; skipping ${describeAlert(alert)}`
+        )
+        return 'skipped'
+      }
+      await deliverAlert(discord, alert)
+      console.log(`  Sent ${describeAlert(alert)}`)
+      return 'sent'
+    },
+  }
 }

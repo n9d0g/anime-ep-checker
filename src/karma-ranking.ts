@@ -4,8 +4,7 @@
  * links to Reddit; the checker never fetches it.
  */
 
-import { hasDiscordConfig, sendKarmaRankingAlert } from './discord.ts'
-import type { DiscordConfig } from './discord.ts'
+import type { Alerts } from './alerts.ts'
 import {
   getPendingKarmaRankingWeek,
   type KarmaRankingWeek,
@@ -106,15 +105,13 @@ export async function fetchKarmaRanking(
  */
 export async function syncKarmaRanking({
   state,
-  discord,
+  alerts,
   now = new Date(),
-  dryRun = false,
   fetchRanking = fetchKarmaRanking,
 }: {
   state: StateFile
-  discord: DiscordConfig
+  alerts: Alerts
   now?: Date
-  dryRun?: boolean
   fetchRanking?: typeof fetchKarmaRanking
 }): Promise<{ changed: boolean; reasons: string[] }> {
   const week = getPendingKarmaRankingWeek(state, now)
@@ -133,17 +130,7 @@ export async function syncKarmaRanking({
     return { changed: false, reasons: [] }
   }
 
-  if (dryRun) {
-    console.log(`  Would send karma ranking (${result.entries.length} rows)`)
-    return { changed: false, reasons: [] }
-  }
-  if (!hasDiscordConfig(discord)) {
-    console.log('  Discord not configured; skipping karma ranking')
-    return { changed: false, reasons: [] }
-  }
-
-  await sendKarmaRankingAlert({ discord, week, entries: result.entries })
-  console.log('  Karma ranking sent')
+  await alerts.send({ kind: 'karma-ranking', week, entries: result.entries })
 
   state.meta = {
     ...state.meta,
