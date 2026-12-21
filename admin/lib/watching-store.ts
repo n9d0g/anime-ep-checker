@@ -26,6 +26,17 @@ import type { PlanToWatchSnapshotEntry, Show } from '@shared/types'
 
 export type ShowStates = Record<string, ShowStateSummary>
 
+/**
+ * An episode step's save: pending while the stepper waits to send it, saving
+ * while it is sent (the stepper is disabled), then saved or error.
+ */
+export type EpisodeSaveStatus = 'pending' | 'saving' | 'saved' | 'error' | ''
+
+/** The episode fields a step changes. */
+export type EpisodeProgress = Partial<
+  Pick<ShowStateSummary, 'watchedEpisode' | 'lastEpisodeNumber'>
+>
+
 export interface WatchingState {
   rows: ShowRow[]
   /** The rows as last loaded or saved; null until the first load. */
@@ -38,6 +49,12 @@ export interface WatchingState {
   malDown: boolean
   /** The row whose Setup is being saved, if any. */
   savingKey: string | null
+  episodeSaveStatus: Record<string, EpisodeSaveStatus>
+  /**
+   * Each show's state before its unsaved steps (null: it had none), so a
+   * failed save can put it back.
+   */
+  confirmedStates: Record<string, ShowStateSummary | null>
 }
 
 export type WatchingEvent =
@@ -86,6 +103,17 @@ export type WatchingEvent =
       update: (current: ShowStateSummary | undefined) => ShowStateSummary | null
     }
   | { type: 'airingPlanToWatchRemoved'; malId: number }
+  /** The stepper moved: shown at once, saved after the debounce. */
+  | { type: 'episodeStepped'; showId: string; progress: EpisodeProgress }
+  | { type: 'episodeSaveStarted'; showId: string }
+  /** The save came back: ok with the server's values, or failed. */
+  | {
+      type: 'episodeSaveSettled'
+      showId: string
+      ok: true
+      progress?: Partial<ShowStateSummary>
+    }
+  | { type: 'episodeSaveSettled'; showId: string; ok: false }
 
 export function emptyWatchingState(): WatchingState {
   return {
@@ -96,7 +124,32 @@ export function emptyWatchingState(): WatchingState {
     returningShows: [],
     malDown: false,
     savingKey: null,
+    episodeSaveStatus: {},
+    confirmedStates: {},
   }
+}
+
+/** The state of a show the checker hasn't seen yet. */
+export function emptyShowState(): ShowStateSummary {
+  return { lastEpisodeNumber: '', lastEpisodeTitle: '', lastNotifiedAt: '' }
+}
+
+/** Whether an episode step is waiting to be saved or being saved. */
+export function hasPendingEpisodeSave(state: WatchingState): boolean {
+  return Object.values(state.episodeSaveStatus).some(
+    (status) => status === 'pending' || status === 'saving'
+  )
+}
+
+function isEpisodeUnsettled(state: WatchingState, showId: string): boolean {
+  const status = state.episodeSaveStatus[showId]
+  return status === 'pending' || status === 'saving'
+}
+
+function without<T>(record: Record<string, T>, key: string): Record<string, T> {
+  const next = { ...record }
+  delete next[key]
+  return next
 }
 
 /** Whether any row differs from what was last loaded or saved. */
@@ -108,9 +161,16 @@ export function hasUnsavedEdits(state: WatchingState): boolean {
   )
 }
 
-/** A background refresh may replace the rows: no save running, no edits. */
+/**
+ * A background refresh may replace the rows: no Setup save running, no
+ * unsaved edits, and no episode step waiting to be saved.
+ */
 export function canRefreshSilently(state: WatchingState): boolean {
-  return state.savingKey === null && !hasUnsavedEdits(state)
+  return (
+    state.savingKey === null &&
+    !hasUnsavedEdits(state) &&
+    !hasPendingEpisodeSave(state)
+  )
 }
 
 // Loads never include MAL watched counts, so carry the last known values
@@ -188,12 +248,19 @@ export function reduce(
       }
       return withLoadedShows(next, event.shows)
     }
-    case 'watchedArrived':
+    case 'watchedArrived': {
+      // A step not yet saved stays on screen over MAL's older count.
+      const watchedByShowId = Object.fromEntries(
+        Object.entries(event.watchedByShowId).filter(
+          ([showId]) => !isEpisodeUnsettled(state, showId)
+        )
+      )
       return {
         ...state,
         malDown: event.malDown,
-        showStates: withWatched(state.showStates, event.watchedByShowId),
+        showStates: withWatched(state.showStates, watchedByShowId),
       }
+    }
     case 'malSynced':
       return canRefreshSilently(state)
         ? withLoadedShows(state, event.shows)
@@ -257,13 +324,13 @@ export function reduce(
     }
     case 'showRemoved': {
       const keep = (row: ShowRow) => row.values.id !== event.showId
-      const showStates = { ...state.showStates }
-      delete showStates[event.showId]
       return {
         ...state,
         rows: state.rows.filter(keep),
         savedRows: state.savedRows?.filter(keep) ?? null,
-        showStates,
+        showStates: without(state.showStates, event.showId),
+        episodeSaveStatus: without(state.episodeSaveStatus, event.showId),
+        confirmedStates: without(state.confirmedStates, event.showId),
       }
     }
     case 'stateSummaryPatched':
@@ -282,11 +349,66 @@ export function reduce(
           (entry) => entry.malId !== event.malId
         ),
       }
+    case 'episodeStepped': {
+      const { showId } = event
+      const current = state.showStates[showId]
+      return {
+        ...state,
+        showStates: {
+          ...state.showStates,
+          [showId]: { ...(current ?? emptyShowState()), ...event.progress },
+        },
+        episodeSaveStatus: { ...state.episodeSaveStatus, [showId]: 'pending' },
+        // The first step of a run remembers what to go back to.
+        confirmedStates: isEpisodeUnsettled(state, showId)
+          ? state.confirmedStates
+          : { ...state.confirmedStates, [showId]: current ?? null },
+      }
+    }
+    case 'episodeSaveStarted':
+      return {
+        ...state,
+        episodeSaveStatus: {
+          ...state.episodeSaveStatus,
+          [event.showId]: 'saving',
+        },
+      }
+    case 'episodeSaveSettled': {
+      const { showId } = event
+      if (!(showId in state.confirmedStates)) {
+        return state
+      }
+      const confirmedStates = without(state.confirmedStates, showId)
+      if (event.ok) {
+        return {
+          ...state,
+          showStates: {
+            ...state.showStates,
+            [showId]: { ...state.showStates[showId], ...event.progress },
+          },
+          episodeSaveStatus: { ...state.episodeSaveStatus, [showId]: 'saved' },
+          confirmedStates,
+        }
+      }
+      const confirmed = state.confirmedStates[showId]
+      return {
+        ...state,
+        showStates: confirmed
+          ? { ...state.showStates, [showId]: confirmed }
+          : without(state.showStates, showId),
+        episodeSaveStatus: { ...state.episodeSaveStatus, [showId]: 'error' },
+        confirmedStates,
+      }
+    }
   }
 }
 
 /** Keeps the stored copy of the list in step with an event. */
-function persist(before: WatchingState, event: WatchingEvent): void {
+function persist(
+  before: WatchingState,
+  after: WatchingState,
+  event: WatchingEvent
+): void {
   switch (event.type) {
     case 'loaded': {
       if (event.fromCache || (event.silent && !canRefreshSilently(before))) {
@@ -335,6 +457,18 @@ function persist(before: WatchingState, event: WatchingEvent): void {
         ),
       }))
       return
+    case 'episodeSaveSettled': {
+      // Only a saved value reaches the stored copy; a failed step never did.
+      const saved = after.showStates[event.showId]
+      if (!event.ok || !saved || after === before) {
+        return
+      }
+      updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) => ({
+        ...cached,
+        showStates: { ...cached.showStates, [event.showId]: saved },
+      }))
+      return
+    }
     default:
       return
   }
@@ -357,7 +491,7 @@ export function createWatchingStore(initial = emptyWatchingState()) {
     dispatch: (event: WatchingEvent): void => {
       const before = state
       state = reduce(state, event)
-      persist(before, event)
+      persist(before, state, event)
       if (state !== before) {
         for (const listener of listeners) {
           listener()

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CompleteRatingModal } from '@/app/components/CompleteRatingModal'
 import { Inbox } from '@/app/components/Inbox'
 import { ShowList } from '@/app/components/ListGroup'
@@ -54,14 +54,8 @@ export default function AdminPage() {
       setOpenSheet({ showId: elementId.slice('show-'.length) })
     }
   })
-  // Lets background refreshes wait for episode saves; the progress hook
-  // needs the shows hook's state, so it's wired up after both exist.
-  const episodeSavePendingRef = useRef<() => boolean>(() => false)
-  const shows = useWatchingShows({
-    isEpisodeSavePending: () => episodeSavePendingRef.current(),
-  })
+  const shows = useWatchingShows()
   const progress = useEpisodeProgress(shows)
-  episodeSavePendingRef.current = progress.hasPendingSave
   const toast = useToast()
   const aniList = useAniListMedia(
     shows.savedShows.map((show) => Number(show.malId)).filter(Boolean)
