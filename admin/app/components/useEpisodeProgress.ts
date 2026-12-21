@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  useEffect,
-  useRef,
-  useState,
-  type Dispatch,
-  type SetStateAction,
-} from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CompletePrompt } from '@/app/components/CompleteRatingModal'
 import { useToast } from '@/app/components/Toast'
 import { useConfirm } from '@/app/components/Confirm'
@@ -29,12 +23,15 @@ function validMalId(show: ShowFormValues): number | null {
 // that take a show off the list.
 export function useEpisodeProgress({
   showStates,
-  setShowStates,
+  patchShowState,
   setMalDown,
   removeShowRow,
 }: {
   showStates: Record<string, ShowStateSummary>
-  setShowStates: Dispatch<SetStateAction<Record<string, ShowStateSummary>>>
+  patchShowState: (
+    showId: string,
+    update: (current: ShowStateSummary | undefined) => ShowStateSummary | null
+  ) => void
   setMalDown: (malDown: boolean) => void
   removeShowRow: (showId: string) => void
 }) {
@@ -109,13 +106,10 @@ export function useEpisodeProgress({
       }
 
       if (typeof data.watched === 'number') {
-        setShowStates((current) => ({
-          ...current,
-          [showId]: {
-            ...current[showId],
-            watchedEpisode: data.watched,
-          },
-        }))
+        const watched = data.watched
+        patchShowState(showId, (current) =>
+          current ? { ...current, watchedEpisode: watched } : null
+        )
       }
 
       setEpisodeSaveStatus((current) => ({ ...current, [showId]: 'saved' }))
@@ -147,13 +141,8 @@ export function useEpisodeProgress({
       })
 
       if (data.show) {
-        setShowStates((current) => ({
-          ...current,
-          [showId]: {
-            ...current[showId],
-            ...data.show!,
-          },
-        }))
+        const summary = data.show
+        patchShowState(showId, (current) => ({ ...current, ...summary }))
       }
 
       setEpisodeSaveStatus((current) => ({ ...current, [showId]: 'saved' }))
@@ -276,16 +265,13 @@ export function useEpisodeProgress({
         return
       }
 
-      setShowStates((currentStates) => ({
-        ...currentStates,
-        [show.id]: {
-          ...(currentStates[show.id] ?? {
-            lastEpisodeNumber: '',
-            lastEpisodeTitle: '',
-            lastNotifiedAt: '',
-          }),
-          watchedEpisode: next,
-        },
+      patchShowState(show.id, (current) => ({
+        ...(current ?? {
+          lastEpisodeNumber: '',
+          lastEpisodeTitle: '',
+          lastNotifiedAt: '',
+        }),
+        watchedEpisode: next,
       }))
 
       const existingTimer = episodeDebounceRefs.current[show.id]
@@ -305,16 +291,13 @@ export function useEpisodeProgress({
       return
     }
 
-    setShowStates((currentStates) => ({
-      ...currentStates,
-      [show.id]: {
-        ...(currentStates[show.id] ?? {
-          lastEpisodeNumber: String(base),
-          lastEpisodeTitle: '',
-          lastNotifiedAt: '',
-        }),
-        lastEpisodeNumber: String(next),
-      },
+    patchShowState(show.id, (current) => ({
+      ...(current ?? {
+        lastEpisodeNumber: String(base),
+        lastEpisodeTitle: '',
+        lastNotifiedAt: '',
+      }),
+      lastEpisodeNumber: String(next),
     }))
 
     const existingTimer = episodeDebounceRefs.current[show.id]
