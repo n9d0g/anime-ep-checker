@@ -15,11 +15,7 @@ import { useAniListMedia } from '@/app/components/useAniListMedia'
 import { apiErrorMessage, apiFetch } from '@/lib/api-fetch'
 import { formatReturn } from '@/lib/awaiting-return'
 import { cacheKeys, withoutOnHoldEntry } from '@/lib/client-cache'
-import {
-  moveToWatchingMessage,
-  type MoveToWatchingResult,
-} from '@/lib/ptw-move'
-import { searchIndex } from '@/lib/search-index-store'
+import { restore } from '@/lib/list-moves'
 import type {
   OnHoldSnapshot,
   OnHoldSnapshotEntry,
@@ -315,16 +311,9 @@ export default function OnHoldPage() {
     setRestoringId(showId)
 
     try {
-      const data = await apiFetch<MoveToWatchingResult>('/api/on-hold', {
-        method: 'POST',
-        json: { showId },
-        errorMessage: 'Failed to restore to watching',
-      })
-
+      const { message } = await restore(showId)
       onHold.update((current) => withoutOnHoldEntry(current, showId))
-      searchIndex.invalidate()
-
-      toast.success(moveToWatchingMessage(data))
+      toast.success(message)
     } catch (error) {
       toast.error(apiErrorMessage(error, 'Failed to restore to watching'))
     } finally {

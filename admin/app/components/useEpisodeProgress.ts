@@ -11,6 +11,7 @@ import type { CompletePrompt } from '@/app/components/CompleteRatingModal'
 import { useToast } from '@/app/components/Toast'
 import { useConfirm } from '@/app/components/Confirm'
 import { ApiError, apiErrorMessage, apiFetch } from '@/lib/api-fetch'
+import { finish, putOnHold } from '@/lib/list-moves'
 import type { ShowFormValues, ShowStateSummary } from '@/lib/types'
 import { getWatchedEpisode, stepEpisode, usesMalProgress } from '@/lib/watching'
 
@@ -30,12 +31,12 @@ export function useEpisodeProgress({
   showStates,
   setShowStates,
   setMalDown,
-  removeShowFromLocal,
+  removeShowRow,
 }: {
   showStates: Record<string, ShowStateSummary>
   setShowStates: Dispatch<SetStateAction<Record<string, ShowStateSummary>>>
   setMalDown: (malDown: boolean) => void
-  removeShowFromLocal: (showId: string) => void
+  removeShowRow: (showId: string) => void
 }) {
   const toast = useToast()
   const confirm = useConfirm()
@@ -77,7 +78,7 @@ export function useEpisodeProgress({
   }
 
   function removeShow(showId: string) {
-    removeShowFromLocal(showId)
+    removeShowRow(showId)
     setEpisodeSaveStatus((current) => {
       const next = { ...current }
       delete next[showId]
@@ -211,23 +212,10 @@ export function useEpisodeProgress({
     setCompletingShow(true)
 
     try {
-      const data = await apiFetch<{ cleanupTriggered?: boolean }>(
-        '/api/mal/complete',
-        {
-          method: 'POST',
-          json: { malId: prompt.malId, showId: prompt.showId, score },
-          errorMessage: 'Failed to mark show completed',
-        }
-      )
-
+      const { message } = await finish(prompt.showId, score)
       removeShow(prompt.showId)
       setCompletePrompt(null)
-
-      toast.success(
-        data.cleanupTriggered
-          ? 'Marked completed on MAL. Discord and calendar cleanup will run shortly.'
-          : 'Marked completed on MAL and removed from Watching.'
-      )
+      toast.success(message)
     } catch (error) {
       toast.error(apiErrorMessage(error, 'Failed to mark show completed'))
     } finally {
@@ -260,24 +248,9 @@ export function useEpisodeProgress({
     setHoldingShowId(show.id)
 
     try {
-      const data = await apiFetch<{
-        changed?: boolean
-        cleanupTriggered?: boolean
-      }>('/api/mal/on-hold', {
-        method: 'POST',
-        json: { malId, showId: show.id },
-        errorMessage: 'Failed to put show on hold',
-      })
-
+      const { message } = await putOnHold(show.id)
       removeShow(show.id)
-
-      toast.success(
-        data.changed === false
-          ? 'Already on hold.'
-          : data.cleanupTriggered
-            ? 'On hold on MAL. Discord and calendar cleanup will run shortly.'
-            : 'On hold on MAL and removed from Watching.'
-      )
+      toast.success(message)
     } catch (error) {
       toast.error(apiErrorMessage(error, 'Failed to put show on hold'))
     } finally {

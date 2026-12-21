@@ -24,24 +24,15 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { apiErrorMessage } from '@/lib/api-fetch'
-import {
-  cacheKeys,
-  updateJsonCache,
-  withoutPtwEntry,
-  type BootstrapCache,
-} from '@/lib/client-cache'
 import { buildInbox } from '@/lib/inbox'
 import {
   inboxCount,
   readDismissedInboxKeys,
   writeDismissedInboxKeys,
 } from '@/lib/inbox-store'
-import { moveToWatchingMessage, requestMoveToWatching } from '@/lib/ptw-move'
-import { searchIndex } from '@/lib/search-index-store'
-import type {
-  PlanToWatchSnapshot,
-  PlanToWatchSnapshotEntry,
-} from '@shared/types'
+import { startWatching } from '@/lib/list-moves'
+import type { ShowFormValues } from '@/lib/types'
+import type { PlanToWatchSnapshotEntry } from '@shared/types'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 
@@ -113,25 +104,16 @@ export default function AdminPage() {
 
   async function moveToWatching(
     entry: PlanToWatchSnapshotEntry,
-    values: Parameters<typeof requestMoveToWatching>[1]
+    values: ShowFormValues
   ) {
     setMoving(true)
     try {
-      const data = await requestMoveToWatching(entry, values)
-      const remaining = shows.airingPlanToWatch.filter(
-        (airing) => airing.malId !== entry.malId
+      const { message } = await startWatching(entry, values)
+      shows.setAiringPlanToWatch(
+        shows.airingPlanToWatch.filter((airing) => airing.malId !== entry.malId)
       )
-      shows.setAiringPlanToWatch(remaining)
-      updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) => ({
-        ...cached,
-        airingPlanToWatch: remaining,
-      }))
-      updateJsonCache<PlanToWatchSnapshot>(cacheKeys.ptw, (cached) =>
-        withoutPtwEntry(cached, entry.malId)
-      )
-      searchIndex.invalidate()
       setMoveEntry(null)
-      toast.success(moveToWatchingMessage(data))
+      toast.success(message)
       void shows.reload()
     } catch (error) {
       toast.error(apiErrorMessage(error, 'Failed to move show to watching'))
