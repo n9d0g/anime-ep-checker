@@ -1,16 +1,20 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 import { useToast } from '@/app/components/Toast'
 import { useConfirm } from '@/app/components/Confirm'
 import { ApiError, apiErrorMessage, apiFetch } from '@/lib/api-fetch'
 import {
   cacheKeys,
   readJsonCache,
-  replaceBootstrapShow,
   updateJsonCache,
   withoutBootstrapShow,
-  writeJsonCache,
   type BootstrapCache,
 } from '@/lib/client-cache'
 import { getAnnouncedBreakSuggestion } from '@/lib/announced-break'
@@ -19,7 +23,7 @@ import type { ReturningShow } from '@/lib/awaiting-return'
 import { describeBreak, getBreakAfterEpisode } from '@/lib/schedule-break'
 import { getAniListGapWeeks } from '@shared/schedule'
 import { searchIndex } from '@/lib/search-index-store'
-import { emptyShowForm, showToForm } from '@/lib/show-form'
+import { emptyShowForm } from '@/lib/show-form'
 import { formatEasternDateTime } from '@/lib/time'
 import type { PlanToWatchSnapshotEntry, Show } from '@shared/types'
 import type { ShowFormValues, ShowStateSummary } from '@/lib/types'
@@ -28,14 +32,18 @@ import {
   formScheduleToSchedule,
   newShowRow,
   orderRowsBySavedNextDrop,
-  replaceShowInRows,
   serializeShows,
   showRowKey,
   showRowValues,
-  toShowRows,
   type ShowRow,
   type ShowViewModel,
 } from '@/lib/watching'
+import {
+  canRefreshSilently,
+  createWatchingStore,
+  type ShowStates,
+  type WatchingEvent,
+} from '@/lib/watching-store'
 
 const AUTO_REFRESH_MS = 15 * 60 * 1000
 const FOCUS_REFRESH_MIN_INTERVAL_MS = 60 * 1000
@@ -45,30 +53,13 @@ type WatchedResult = {
   malDown: boolean
 } | null
 
-export type ShowStates = Record<string, ShowStateSummary>
+export type { ShowStates }
 
 export interface DisplayRow {
   row: ShowRow
   index: number
   liveState: ShowStateSummary | undefined
   view: ShowViewModel
-}
-
-// Bootstrap/state responses never include MAL watched counts, so carry the
-// last known values forward instead of resetting badges to grey.
-function withKnownWatched(
-  incoming: ShowStates,
-  current: ShowStates
-): ShowStates {
-  const next: ShowStates = {}
-  for (const [showId, state] of Object.entries(incoming)) {
-    next[showId] = {
-      ...state,
-      watchedEpisode:
-        state.watchedEpisode ?? current[showId]?.watchedEpisode ?? null,
-    }
-  }
-  return next
 }
 
 async function fetchWatched(): Promise<WatchedResult> {
@@ -97,35 +88,22 @@ export function useWatchingShows(options: {
 }) {
   const toast = useToast()
   const confirm = useConfirm()
-  const [rows, setRows] = useState<ShowRow[]>([])
-  // The rows as last loaded or saved; null until the first load.
-  const [savedRows, setSavedRows] = useState<ShowRow[] | null>(null)
-  const [showStates, setShowStates] = useState<ShowStates>({})
-  const [airingPlanToWatch, setAiringPlanToWatch] = useState<
-    PlanToWatchSnapshotEntry[]
-  >([])
-  const [returningShows, setReturningShows] = useState<ReturningShow[]>([])
+  const [store] = useState(createWatchingStore)
+  const state = useSyncExternalStore(
+    store.subscribe,
+    store.getState,
+    store.getState
+  )
+  const { rows, savedRows, showStates, malDown, savingKey } = state
+  const dispatch = (event: WatchingEvent) => store.dispatch(event)
   const [loading, setLoading] = useState(true)
-  // The row whose Setup is being saved, if any.
-  const [savingKey, setSavingKey] = useState<string | null>(null)
-  const [malDown, setMalDown] = useState(false)
   // Set once MAL progress has loaded fresh this session (not from the cache),
   // so the App badge is never set from stale counts.
   const [watchedFresh, setWatchedFresh] = useState(false)
-  const baseline = useMemo(
-    () => (savedRows ? serializeShows(showRowValues(savedRows)) : ''),
-    [savedRows]
-  )
-  const rowsRef = useRef(rows)
-  const baselineRef = useRef(baseline)
-  const savingRef = useRef(savingKey !== null)
   const optionsRef = useRef(options)
   const loadInFlightRef = useRef(false)
   const lastFetchAtRef = useRef(0)
 
-  rowsRef.current = rows
-  baselineRef.current = baseline
-  savingRef.current = savingKey !== null
   optionsRef.current = options
 
   const savedShows = useMemo(() => showRowValues(savedRows ?? []), [savedRows])
@@ -160,48 +138,12 @@ export function useWatchingShows(options: {
     [rows, savedRows, showStates, malDown, now]
   )
 
-  function setLoadedShows(shows: ShowFormValues[]) {
-    const loadedRows = toShowRows(shows)
-    setRows(loadedRows)
-    setSavedRows(loadedRows)
-  }
-
-  function hasUnsavedLocalEdits(): boolean {
-    return (
-      baselineRef.current !== '' &&
-      serializeShows(showRowValues(rowsRef.current)) !== baselineRef.current
-    )
-  }
-
   function applyWatched(result: WatchedResult) {
     if (!result) {
       return
     }
-
-    const { watchedByShowId } = result
-    setMalDown(result.malDown)
     setWatchedFresh(true)
-
-    setShowStates((current) => {
-      const next = { ...current }
-      for (const [showId, watched] of Object.entries(watchedByShowId)) {
-        if (!next[showId]) {
-          continue
-        }
-        next[showId] = { ...next[showId], watchedEpisode: watched }
-      }
-      return next
-    })
-
-    const cached = readJsonCache<BootstrapCache>(cacheKeys.bootstrap)
-    if (cached?.showStates) {
-      for (const [showId, watched] of Object.entries(watchedByShowId)) {
-        if (cached.showStates[showId]) {
-          cached.showStates[showId].watchedEpisode = watched
-        }
-      }
-      writeJsonCache(cacheKeys.bootstrap, cached)
-    }
+    dispatch({ type: 'watchedArrived', ...result })
   }
 
   async function applyMalBackground() {
@@ -231,9 +173,7 @@ export function useWatchingShows(options: {
       }
 
       if (syncData.changed && syncData.shows) {
-        if (!savingRef.current && !hasUnsavedLocalEdits()) {
-          setLoadedShows(syncData.shows.map(showToForm))
-        }
+        dispatch({ type: 'malSynced', shows: syncData.shows })
 
         const parts: string[] = []
         if (syncData.resolvedIds?.length) {
@@ -275,14 +215,12 @@ export function useWatchingShows(options: {
       return
     }
 
-    if (silent) {
-      if (
-        savingRef.current ||
-        hasUnsavedLocalEdits() ||
-        optionsRef.current.isEpisodeSavePending()
-      ) {
-        return
-      }
+    if (
+      silent &&
+      (!canRefreshSilently(store.getState()) ||
+        optionsRef.current.isEpisodeSavePending())
+    ) {
+      return
     }
 
     loadInFlightRef.current = true
@@ -291,9 +229,7 @@ export function useWatchingShows(options: {
     }
 
     try {
-      const previousSerialized = silent
-        ? serializeShows(showRowValues(rowsRef.current))
-        : null
+      const rowsBefore = serializeShows(showRowValues(store.getState().rows))
 
       // Start the slow MAL watched lookup alongside bootstrap, not after it.
       // A MAL sync returns watched counts from its own per-show requests, so
@@ -307,43 +243,19 @@ export function useWatchingShows(options: {
         returningShows?: ReturningShow[]
       }>('/api/bootstrap', { errorMessage: 'Failed to load shows' })
 
-      const loadedShows = (bootstrapData.shows ?? []).map(showToForm)
-      setAiringPlanToWatch(bootstrapData.airingPlanToWatch ?? [])
-      setReturningShows(bootstrapData.returningShows ?? [])
-
-      if (silent && (savingRef.current || hasUnsavedLocalEdits())) {
-        setShowStates((current) =>
-          withKnownWatched(bootstrapData.showStates ?? {}, current)
-        )
-        lastFetchAtRef.current = Date.now()
-        void watchedPromise?.then(applyWatched)
-        return
-      }
-
-      const nextSerialized = serializeShows(loadedShows)
-      setLoadedShows(loadedShows)
-      setShowStates((current) =>
-        withKnownWatched(bootstrapData.showStates ?? {}, current)
-      )
-      lastFetchAtRef.current = Date.now()
-
-      const cachedStates =
-        readJsonCache<{ showStates: ShowStates }>(cacheKeys.bootstrap)
-          ?.showStates ?? {}
-      writeJsonCache<BootstrapCache>(cacheKeys.bootstrap, {
+      dispatch({
+        type: 'loaded',
         shows: bootstrapData.shows ?? [],
+        showStates: bootstrapData.showStates ?? {},
         airingPlanToWatch: bootstrapData.airingPlanToWatch ?? [],
         returningShows: bootstrapData.returningShows ?? [],
-        showStates: withKnownWatched(
-          bootstrapData.showStates ?? {},
-          cachedStates
-        ),
+        silent,
       })
+      lastFetchAtRef.current = Date.now()
 
       if (
         silent &&
-        previousSerialized !== null &&
-        previousSerialized !== nextSerialized
+        serializeShows(showRowValues(store.getState().rows)) !== rowsBefore
       ) {
         toast.success('Shows updated.')
       }
@@ -374,10 +286,14 @@ export function useWatchingShows(options: {
     const cached = readJsonCache<BootstrapCache>(cacheKeys.bootstrap)
 
     if (cached?.shows?.length) {
-      setLoadedShows(cached.shows.map(showToForm))
-      setShowStates(cached.showStates ?? {})
-      setAiringPlanToWatch(cached.airingPlanToWatch ?? [])
-      setReturningShows(cached.returningShows ?? [])
+      dispatch({
+        type: 'loaded',
+        shows: cached.shows,
+        showStates: cached.showStates ?? {},
+        airingPlanToWatch: cached.airingPlanToWatch ?? [],
+        returningShows: cached.returningShows ?? [],
+        fromCache: true,
+      })
       setLoading(false)
     }
 
@@ -416,11 +332,7 @@ export function useWatchingShows(options: {
     key: string,
     update: (values: ShowFormValues) => ShowFormValues
   ) {
-    setRows((current) =>
-      current.map((row) =>
-        row.key === key ? { ...row, values: update(row.values) } : row
-      )
-    )
+    dispatch({ type: 'rowEdited', key, update })
   }
 
   function updateShow<K extends keyof ShowFormValues>(
@@ -445,22 +357,14 @@ export function useWatchingShows(options: {
   /** Adds an empty row and returns its key, so its sheet can open. */
   function addShow(): string {
     const row = newShowRow()
-    setRows((current) => [...current, row])
+    dispatch({ type: 'rowAdded', row })
     return row.key
   }
 
   // Drops a show the server already took out of Watching from the screen.
   // Moves (lib/list-moves.ts) update the stored lists themselves.
   function removeShowRow(showId: string): void {
-    setRows((current) => current.filter((row) => row.values.id !== showId))
-    setSavedRows((current) =>
-      current ? current.filter((row) => row.values.id !== showId) : current
-    )
-    setShowStates((current) => {
-      const next = { ...current }
-      delete next[showId]
-      return next
-    })
+    dispatch({ type: 'showRemoved', showId })
   }
 
   /** The row as last loaded or saved; undefined for a show not yet saved. */
@@ -478,39 +382,18 @@ export function useWatchingShows(options: {
     return serializeShows([row.values]) !== serializeShows([baselineValues])
   }
 
-  /** Puts the server's copy of a saved show into its row and the cache. */
-  function applySavedShow(key: string, show: Show, isNew: boolean): string {
-    const values = showToForm(show)
-    const savedRow = { key: isNew ? showRowKey(values.id) : key, values }
-    setRows((current) =>
-      current.map((row) => (row.key === key ? savedRow : row))
-    )
-    setSavedRows((current) =>
-      isNew
-        ? [...(current ?? []), savedRow]
-        : (current ?? []).map((row) => (row.key === key ? savedRow : row))
-    )
-    updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) =>
-      isNew
-        ? { ...cached, shows: [...(cached.shows ?? []), show] }
-        : replaceBootstrapShow(cached, show)
-    )
-    searchIndex.invalidate()
-    return savedRow.key
-  }
-
   /**
    * Saves one show's Setup: one Save, one commit. Returns the row's key after
    * saving (a new show's key changes once it has an ID), or null on failure.
    */
   async function saveShow(key: string): Promise<string | null> {
-    const row = rowsRef.current.find((entry) => entry.key === key)
+    const row = store.getState().rows.find((entry) => entry.key === key)
     if (!row) {
       return null
     }
     const loaded = savedRowFor(key)?.values ?? null
 
-    setSavingKey(key)
+    dispatch({ type: 'saveStarted', key })
     try {
       // A 409 (this show changed elsewhere) throws here, keeping the edits.
       const data = await apiFetch<{ show?: Show }>('/api/shows/show', {
@@ -521,7 +404,9 @@ export function useWatchingShows(options: {
       if (!data.show) {
         return null
       }
-      const savedKey = applySavedShow(key, data.show, !loaded)
+      const isNew = !loaded
+      dispatch({ type: 'showSaved', key, show: data.show, isNew })
+      const savedKey = isNew ? showRowKey(data.show.id) : key
       toast.success(
         loaded
           ? 'Saved to GitHub. The checker uses it on its next run.'
@@ -532,25 +417,20 @@ export function useWatchingShows(options: {
       toast.error(apiErrorMessage(error, 'Failed to save show'))
       return null
     } finally {
-      setSavingKey(null)
+      dispatch({ type: 'saveEnded' })
     }
   }
 
   /** Drops unsaved Setup edits; a show that was never saved goes away. */
   function revertShow(key: string) {
-    const saved = savedRowFor(key)
-    setRows((current) =>
-      saved
-        ? current.map((row) => (row.key === key ? saved : row))
-        : current.filter((row) => row.key !== key)
-    )
+    dispatch({ type: 'rowReverted', key })
   }
 
   /** Removes a show from shows.json, after a confirm; true once it's gone. */
   async function removeShow(key: string): Promise<boolean> {
     const loaded = savedRowFor(key)?.values
     if (!loaded) {
-      setRows((current) => current.filter((row) => row.key !== key))
+      dispatch({ type: 'rowReverted', key })
       return true
     }
     const label = loaded.title || loaded.id
@@ -628,24 +508,7 @@ export function useWatchingShows(options: {
       if (!data.show) {
         return
       }
-      const values = showToForm(data.show)
-      setSavedRows((current) =>
-        (current ?? []).map((row) => (row.key === key ? { key, values } : row))
-      )
-      // Keep any other unsaved Setup edits on the row.
-      updateRow(key, (row) => {
-        const { breaks: _removed, ...schedule } = row.schedule
-        return {
-          ...row,
-          schedule: values.schedule.breaks
-            ? { ...schedule, breaks: values.schedule.breaks }
-            : schedule,
-        }
-      })
-      const updatedShow = data.show
-      updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) =>
-        replaceBootstrapShow(cached, updatedShow)
-      )
+      dispatch({ type: 'breaksChanged', show: data.show })
       toast.success('Break removed. Later drops move back.')
     } catch (error) {
       toast.error(apiErrorMessage(error, 'Failed to remove break'))
@@ -698,17 +561,9 @@ export function useWatchingShows(options: {
       })
 
       // Apply the server's copy of just this show: no refetch, and unsaved
-      // edits on other shows stay on screen.
+      // edits stay on screen.
       if (data.show) {
-        const updated = showToForm(data.show)
-        setRows((current) => replaceShowInRows(current, updated))
-        setSavedRows((current) =>
-          current ? replaceShowInRows(current, updated) : current
-        )
-        const updatedShow = data.show
-        updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) =>
-          replaceBootstrapShow(cached, updatedShow)
-        )
+        dispatch({ type: 'breaksChanged', show: data.show })
       }
 
       toast.success(
@@ -721,27 +576,20 @@ export function useWatchingShows(options: {
     }
   }
 
-  /** Updates the show's state summary on screen and in the cache. */
+  /** Updates a show's state summary on screen and in the cache. */
+  function patchShowState(
+    showId: string,
+    update: (summary: ShowStateSummary | undefined) => ShowStateSummary | null
+  ) {
+    dispatch({ type: 'stateSummaryPatched', showId, update })
+  }
+
+  /** Updates a show's state summary, only if it has one. */
   function setLocalAnnouncedBreak(
     showId: string,
     update: (summary: ShowStateSummary) => ShowStateSummary
   ) {
-    setShowStates((current) =>
-      current[showId]
-        ? { ...current, [showId]: update(current[showId]) }
-        : current
-    )
-    updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) =>
-      cached.showStates?.[showId]
-        ? {
-            ...cached,
-            showStates: {
-              ...cached.showStates,
-              [showId]: update(cached.showStates[showId]),
-            },
-          }
-        : cached
-    )
+    patchShowState(showId, (current) => (current ? update(current) : null))
   }
 
   async function confirmAnnouncedBreak(show: ShowFormValues) {
@@ -778,15 +626,7 @@ export function useWatchingShows(options: {
       })
 
       if (data.show) {
-        const updated = showToForm(data.show)
-        setRows((current) => replaceShowInRows(current, updated))
-        setSavedRows((current) =>
-          current ? replaceShowInRows(current, updated) : current
-        )
-        const updatedShow = data.show
-        updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) =>
-          replaceBootstrapShow(cached, updatedShow)
-        )
+        dispatch({ type: 'breaksChanged', show: data.show })
       }
       setLocalAnnouncedBreak(show.id, (current) => ({
         ...current,
@@ -841,13 +681,15 @@ export function useWatchingShows(options: {
     displayRows,
     showStates,
     savedShows,
-    airingPlanToWatch,
-    setAiringPlanToWatch,
-    returningShows,
+    airingPlanToWatch: state.airingPlanToWatch,
+    removeAiringPlanToWatch: (malId: number) =>
+      dispatch({ type: 'airingPlanToWatchRemoved', malId }),
+    returningShows: state.returningShows,
     reload: () => loadRemoteData({ silent: true }),
-    setShowStates,
+    patchShowState,
     malDown,
-    setMalDown,
+    setMalDown: (next: boolean) =>
+      dispatch({ type: 'malDownSet', malDown: next }),
     loading,
     savingKey,
     isRowDirty,

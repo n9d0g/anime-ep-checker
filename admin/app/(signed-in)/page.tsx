@@ -109,9 +109,7 @@ export default function AdminPage() {
     setMoving(true)
     try {
       const { message } = await startWatching(entry, values)
-      shows.setAiringPlanToWatch(
-        shows.airingPlanToWatch.filter((airing) => airing.malId !== entry.malId)
-      )
+      shows.removeAiringPlanToWatch(entry.malId)
       setMoveEntry(null)
       toast.success(message)
       void shows.reload()
