@@ -20,6 +20,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
+      show: result.show,
       changed: result.changed,
       cleanupTriggered: result.workflowTriggered,
       showsVersion: result.versions['shows.json'],

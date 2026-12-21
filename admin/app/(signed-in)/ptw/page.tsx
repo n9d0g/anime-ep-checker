@@ -44,7 +44,7 @@ import type {
 } from '@shared/types'
 import type { PtwDetails, PtwDetailsList, ShowFormValues } from '@/lib/types'
 import { formatUpdatedAgo } from '@/lib/time'
-import { moveToWatchingMessage, requestMoveToWatching } from '@/lib/ptw-move'
+import { startWatching } from '@/lib/list-moves'
 import { FieldDescription } from '@/components/ui/field'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -394,12 +394,10 @@ export default function PlanToWatchPage() {
     setMoving(true)
 
     try {
-      const data = await requestMoveToWatching(entry, values)
-
+      const { message } = await startWatching(entry, values)
       ptw.update((current) => withoutPtwEntry(current, entry.malId))
-      searchIndex.invalidate()
       setWatchEntry(null)
-      toast.success(moveToWatchingMessage(data))
+      toast.success(message)
     } catch (error) {
       toast.error(apiErrorMessage(error, 'Failed to move show to watching'))
     } finally {

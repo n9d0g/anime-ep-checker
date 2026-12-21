@@ -449,8 +449,9 @@ export function useWatchingShows(options: {
     return row.key
   }
 
-  // Drops a show the server already removed (completed or on hold).
-  function removeShowFromLocal(showId: string): void {
+  // Drops a show the server already took out of Watching from the screen.
+  // Moves (lib/list-moves.ts) update the stored lists themselves.
+  function removeShowRow(showId: string): void {
     setRows((current) => current.filter((row) => row.values.id !== showId))
     setSavedRows((current) =>
       current ? current.filter((row) => row.values.id !== showId) : current
@@ -460,12 +461,6 @@ export function useWatchingShows(options: {
       delete next[showId]
       return next
     })
-    // Keep it out of the cached list too, or the next visit shows it again
-    // until the fetch lands.
-    updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) =>
-      withoutBootstrapShow(cached, showId)
-    )
-    searchIndex.invalidate()
   }
 
   /** The row as last loaded or saved; undefined for a show not yet saved. */
@@ -580,7 +575,13 @@ export function useWatchingShows(options: {
           errorMessage: 'Failed to remove show',
         }
       )
-      removeShowFromLocal(loaded.id)
+      removeShowRow(loaded.id)
+      // Keep it out of the cached list too, or the next visit shows it again
+      // until the fetch lands.
+      updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) =>
+        withoutBootstrapShow(cached, loaded.id)
+      )
+      searchIndex.invalidate()
       toast.success(
         data.cleanupTriggered
           ? `Removed "${label}". Calendar and Discord cleanup will run shortly.`
@@ -856,7 +857,7 @@ export function useWatchingShows(options: {
     saveShow,
     revertShow,
     removeShow,
-    removeShowFromLocal,
+    removeShowRow,
     addBreak,
     removeBreak,
     confirmAnnouncedBreak,
