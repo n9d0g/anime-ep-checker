@@ -1,25 +1,19 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { syncAnnouncedBreaks } from './announced-breaks.ts'
 import {
   refreshAiringSchedule,
   shouldSaveAiringSchedule,
 } from './airing-schedule.ts'
 import { getShowState, getTimingStatus } from './compare.ts'
 import { createAlerts, type Alerts } from './alerts.ts'
-import { syncWatchingDashboard } from './discord-dashboard.ts'
+import { JOBS, runJobs, type Job } from './jobs.ts'
 import {
   clearGoogleCalendarEventForEpisode,
-  clearGoogleCalendarEventsForShow,
   getGoogleCalendarConfigFromEnv,
-  syncGoogleCalendarEvents,
   type GoogleCalendarConfig,
 } from './google-calendar.ts'
 import { fetchMalAnimeDetails } from './mal.ts'
-import { syncMalScoreAlerts } from './mal-score.ts'
-import { syncMalStatusAlerts } from './mal-status.ts'
-import { syncPlanToWatchAlerts } from './plan-to-watch.ts'
 import {
   getAppBadgePushConfigFromEnv,
   notifyAppBadgeDrop,
@@ -32,11 +26,7 @@ import {
   resolveProviderId,
   type FetchEpisode,
 } from './provider-lookup.ts'
-import { syncKarmaRanking } from './karma-ranking.ts'
-import { syncRedditUserFeeds } from './reddit-feeds.ts'
 import { findAnimeDiscussionUrl } from './reddit.ts'
-import { syncRelatedAnimeAlerts } from './related-anime.ts'
-import { syncReturnAnnouncements } from './return-announcements.ts'
 import {
   decideShow,
   planShowLookup,
@@ -44,12 +34,6 @@ import {
   type ShowDecision,
 } from './show-decision.ts'
 import { writeStateCommitMessage } from './state-commit.ts'
-import {
-  hasOrphanedShows,
-  needsPlanToWatchCheck,
-  needsRelatedAnimeCheck,
-  needsReturnCheck,
-} from '../shared/schedule.ts'
 import { normalizeShowProvider, providerLabel } from '../shared/shows.ts'
 import type { EpisodeSnapshot } from './types.ts'
 import type { Show, ShowsFile, StateFile } from '../shared/types.ts'
@@ -97,8 +81,8 @@ export interface CheckOptions {
   force?: boolean
   /** Where to tell the admin about drops for the App badge push. */
   appBadge?: AppBadgePushConfig
-  /** Run due announcement checks (they fetch each show's official site). */
-  announcementChecks?: boolean
+  /** The jobs to run after the shows; defaults to all of them. */
+  jobs?: Job[]
 }
 
 async function announceEpisode({
@@ -308,13 +292,6 @@ async function applyDecision(
   }
 }
 
-function getDiscordDashboardConfigFromEnv() {
-  return {
-    botToken: process.env.DISCORD_BOT_TOKEN,
-    watchingChannelId: process.env.DISCORD_WATCHING_CHANNEL_ID,
-  }
-}
-
 export async function checkShows({
   showsPath = SHOWS_PATH,
   statePath = STATE_PATH,
@@ -324,12 +301,14 @@ export async function checkShows({
   alerts = createAlerts({ dryRun }),
   force = false,
   appBadge: appBadgeConfig = getAppBadgePushConfigFromEnv(),
-  announcementChecks = true,
+  jobs = JOBS,
 }: CheckOptions = {}): Promise<{
   stateChanged: boolean
   state: StateFile
   /** IDs of shows whose check threw; the rest of the run still completed. */
   failedShows: string[]
+  /** The due jobs that ran. */
+  ranJobs: string[]
 }> {
   const showsFile = await readJson<ShowsFile>(showsPath, { shows: [] })
   const state = await readJson<StateFile>(statePath, { shows: {} })
@@ -353,38 +332,6 @@ export async function checkShows({
     noteStateChange,
     fetchEpisode,
   })
-
-  if (hasOrphanedShows(shows, state)) {
-    for (const showId of Object.keys(state.shows)) {
-      if (shows.some((show) => show.id === showId)) {
-        continue
-      }
-
-      console.log(`Untracking removed show ${showId}...`)
-      try {
-        await clearGoogleCalendarEventsForShow(
-          calendarConfig,
-          showId,
-          state,
-          dryRun
-        )
-      } catch (error) {
-        console.warn(
-          `Google Calendar cleanup failed for ${showId}: ${
-            error instanceof Error ? error.message : error
-          }`
-        )
-      }
-
-      if (dryRun) {
-        noteStateChange(`would untrack ${showId}`)
-        continue
-      }
-
-      delete state.shows[showId]
-      noteStateChange(`untracked ${showId}`)
-    }
-  }
 
   for (const show of shows) {
     try {
@@ -506,213 +453,13 @@ export async function checkShows({
     }
   }
 
-  try {
-    const malStatusResult = await syncMalStatusAlerts({
-      state,
-      alerts,
-      now,
-    })
-    if (malStatusResult.changed) {
-      stateChangeReasons.push(...malStatusResult.reasons)
-      stateChanged = true
-    }
-  } catch (error) {
-    console.warn(
-      `MAL status check failed: ${
-        error instanceof Error ? error.message : error
-      }`
-    )
-  }
-
-  if (force || needsPlanToWatchCheck(state, now)) {
-    try {
-      const ptwResult = await syncPlanToWatchAlerts({
-        state,
-        alerts,
-        now,
-        dryRun,
-      })
-      if (ptwResult.changed) {
-        stateChangeReasons.push(...ptwResult.reasons)
-        stateChanged = true
-      }
-    } catch (error) {
-      console.warn(
-        `Plan-to-watch sync failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
-  }
-
-  // Daily only, even on forced runs: marking a show awaiting return clears
-  // the last check, so the next run reads its news straight away.
-  if (needsReturnCheck(state, now)) {
-    try {
-      const returnResult = await syncReturnAnnouncements({
-        state,
-        alerts,
-        now,
-      })
-      if (returnResult.changed) {
-        stateChangeReasons.push(...returnResult.reasons)
-        stateChanged = true
-      }
-    } catch (error) {
-      console.warn(
-        `Return announcement check failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
-  }
-
-  // Weekly only, even on forced runs: the admin forces a check on every show
-  // edit, and this makes one MAL request per completed title.
-  if (needsRelatedAnimeCheck(state, now)) {
-    try {
-      const relatedResult = await syncRelatedAnimeAlerts({
-        state,
-        alerts,
-        now,
-        dryRun,
-      })
-      if (relatedResult.changed) {
-        stateChangeReasons.push(...relatedResult.reasons)
-        stateChanged = true
-      }
-    } catch (error) {
-      console.warn(
-        `Related anime sync failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
-  }
-
-  // Once a week (Sunday evening, Eastern); a no-op when not due or sent.
-  try {
-    const karmaResult = await syncKarmaRanking({
-      state,
-      alerts,
-      now,
-    })
-    if (karmaResult.changed) {
-      stateChangeReasons.push(...karmaResult.reasons)
-      stateChanged = true
-    }
-  } catch (error) {
-    console.warn(
-      `Karma ranking failed: ${error instanceof Error ? error.message : error}`
-    )
-  }
-
-  // The Actions gate sets REDDIT_FEED_CHECK=false when no feed needs a fetch,
-  // so drop-window runs don't hit Reddit again.
-  if (force || process.env.REDDIT_FEED_CHECK !== 'false') {
-    try {
-      const redditResult = await syncRedditUserFeeds({
-        state,
-        alerts,
-        now,
-        dryRun,
-        force,
-      })
-      if (redditResult.changed) {
-        stateChangeReasons.push(...redditResult.reasons)
-        stateChanged = true
-      }
-    } catch (error) {
-      console.warn(
-        `Reddit user feed sync failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
-  }
-
-  // Not on forced runs: the admin forces a check on every show edit, and
-  // each read fetches the show's official site.
-  if (announcementChecks) {
-    try {
-      const announcedResult = await syncAnnouncedBreaks({
-        shows,
-        state,
-        alerts,
-        now,
-      })
-      if (announcedResult.changed) {
-        stateChangeReasons.push(...announcedResult.reasons)
-        stateChanged = true
-      }
-    } catch (error) {
-      console.warn(
-        `Announced-break check failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
-  }
-
-  if (!dryRun) {
-    try {
-      const scoreResult = await syncMalScoreAlerts({
-        shows,
-        state,
-        alerts,
-        now,
-      })
-      if (scoreResult.changed) {
-        stateChangeReasons.push(...scoreResult.reasons)
-        stateChanged = true
-      }
-    } catch (error) {
-      console.warn(
-        `MAL score sync failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
-
-    try {
-      const dashboardResult = await syncWatchingDashboard({
-        config: getDiscordDashboardConfigFromEnv(),
-        shows,
-        state,
-        now,
-        dryRun,
-      })
-      if (dashboardResult.changed) {
-        stateChangeReasons.push(...dashboardResult.reasons)
-        stateChanged = true
-      }
-    } catch (error) {
-      console.warn(
-        `Watching dashboard sync failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
-
-    try {
-      const calendarChanged = await syncGoogleCalendarEvents({
-        config: calendarConfig,
-        shows,
-        state,
-        now,
-        dryRun,
-      })
-      if (calendarChanged) {
-        stateChangeReasons.push('Google Calendar events updated')
-        stateChanged = true
-      }
-    } catch (error) {
-      console.warn(
-        `Google Calendar sync failed: ${
-          error instanceof Error ? error.message : error
-        }`
-      )
-    }
+  const jobResult = await runJobs(
+    { shows, state, now, force, dryRun, alerts, calendar: calendarConfig },
+    jobs
+  )
+  if (jobResult.changed) {
+    stateChangeReasons.push(...jobResult.reasons)
+    stateChanged = true
   }
 
   if (stateChanged && !dryRun) {
@@ -720,7 +467,7 @@ export async function checkShows({
     writeStateCommitMessage(stateChangeReasons)
   }
 
-  return { stateChanged, state, failedShows }
+  return { stateChanged, state, failedShows, ranJobs: jobResult.ran }
 }
 
 const isMain =

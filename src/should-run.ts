@@ -4,114 +4,20 @@
 import { appendFileSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import {
-  REDDIT_USER_FEEDS,
-  feedSourceLabel,
-  getRedditFeedWindowStart,
-  isRedditFeedDue,
-  isRedditFeedPollSlot,
-  matchesRedditFeedTitle,
-  shouldSendFeedErrorAlert,
-  type UserFeedSource,
-} from '../shared/reddit-feeds.ts'
-import { isAnnouncementCheckDue } from '../shared/announced-break.ts'
-import {
-  getPendingKarmaRankingWeek,
-  isKarmaRankingPollSlot,
-} from '../shared/karma-ranking.ts'
-import {
-  getDropWindowMode,
-  getNextDrop,
-  hasOrphanedShows,
-  needsPlanToWatchCheck,
-  needsRelatedAnimeCheck,
-  needsReturnCheck,
-  type DropWindowMode,
-} from '../shared/schedule.ts'
+import { findDueJobs, JOBS, type Job } from './jobs.ts'
+import type { FetchFeed } from './reddit-feeds.ts'
+import { planShowLookup } from './show-decision.ts'
+import type { DropWindowMode } from '../shared/schedule.ts'
 import type { Show, StateFile } from '../shared/types.ts'
-import type { RedditUserFetchResult } from './reddit.ts'
 import { fetchUserFeed } from './site-feed.ts'
-
-type FetchRedditFeed = (
-  source: UserFeedSource
-) => Promise<RedditUserFetchResult>
 
 interface GateDecision {
   /** Run the full check (`should_check`). */
   shouldCheck: boolean
-  /** The full check should fetch Reddit user feeds (`reddit_check`). */
-  redditCheck: boolean
+  /** The due jobs, by name; the check runs exactly these. */
+  dueJobs: string[]
   /** Human-readable reasons, for the job log. */
   reasons: string[]
-}
-
-/** Whether the show's next drop puts it in its drop window or a late slot now. */
-function getShowDropWindowMode(
-  show: Show,
-  state: StateFile,
-  now: Date
-): DropWindowMode | null {
-  const showState = state.shows[show.id]
-  const nextDrop = getNextDrop(
-    show.schedule,
-    showState?.lastEpisodeNumber,
-    showState?.airingSchedule
-  )
-  if (!nextDrop?.expectedAt) {
-    return null
-  }
-  return getDropWindowMode(nextDrop.expectedAt, now)
-}
-
-async function needsRedditFeedCheck(
-  state: StateFile,
-  now: Date,
-  fetchRedditFeed: FetchRedditFeed
-): Promise<boolean> {
-  const feedStates = state.meta?.redditUserFeeds ?? {}
-
-  for (const feed of REDDIT_USER_FEEDS) {
-    const feedState = feedStates[feed.id]
-    if (!feedState) {
-      // No baseline yet; the full check records one.
-      return true
-    }
-
-    // Only poll on the account's posting day (+1 grace day, Eastern), every
-    // 15 minutes, until this window's post has been seen.
-    if (!isRedditFeedDue(feed, feedState, now) || !isRedditFeedPollSlot(now)) {
-      continue
-    }
-
-    const result = await fetchRedditFeed(feed.source)
-    if (!result.ok) {
-      // A full run is only worth it when the checker would send the stale
-      // feed alert; otherwise wait for the next poll slot.
-      if (
-        shouldSendFeedErrorAlert(
-          feedState,
-          now,
-          getRedditFeedWindowStart(feed, now)
-        )
-      ) {
-        console.log(
-          `Feed ${feedSourceLabel(feed.source)} fetch failed; last success is stale — running full check`
-        )
-        return true
-      }
-      continue
-    }
-
-    const seen = new Set(feedState.seenPostIds ?? [])
-    const hasNew = result.posts.some(
-      (post) => matchesRedditFeedTitle(feed, post.title) && !seen.has(post.id)
-    )
-    if (hasNew) {
-      return true
-    }
-  }
-
-  return false
 }
 
 export async function decideGate({
@@ -119,19 +25,27 @@ export async function decideGate({
   state,
   now,
   fetchRedditFeed = fetchUserFeed,
+  jobs = JOBS,
 }: {
   shows: Show[]
   state: StateFile
   now: Date
-  fetchRedditFeed?: FetchRedditFeed
+  fetchRedditFeed?: FetchFeed
+  jobs?: Job[]
 }): Promise<GateDecision> {
   const reasons: string[] = []
 
+  // The same per-show plan the check uses to decide on a provider lookup.
   const dropWindowModes = new Set<DropWindowMode>()
   for (const show of shows) {
-    const mode = getShowDropWindowMode(show, state, now)
-    if (mode) {
-      dropWindowModes.add(mode)
+    const plan = planShowLookup({
+      show,
+      previousState: state.shows[show.id] ?? null,
+      now,
+      force: false,
+    })
+    if (plan.kind === 'look_up' && plan.mode) {
+      dropWindowModes.add(plan.mode)
     }
   }
   if (dropWindowModes.size > 0) {
@@ -141,57 +55,15 @@ export async function decideGate({
     reasons.push(`At least one show is in its ${modeLabel}.`)
   }
 
-  const needsPtwCheck = needsPlanToWatchCheck(state, now)
-  if (needsPtwCheck) {
-    reasons.push('Plan-to-watch check is due (24h cadence).')
-  }
-
-  const needsRelatedCheck = needsRelatedAnimeCheck(state, now)
-  if (needsRelatedCheck) {
-    reasons.push('Related anime check is due (weekly, Sundays).')
-  }
-
-  const returnCheck = needsReturnCheck(state, now)
-  if (returnCheck) {
-    reasons.push('Return check is due for shows awaiting return (24h cadence).')
-  }
-
-  const announcementCheck = shows.some((show) =>
-    isAnnouncementCheckDue(show, state.shows[show.id], now)
+  const dueJobs = await findDueJobs(
+    { shows, state, now, force: false, fetchFeed: fetchRedditFeed },
+    jobs
   )
-  if (announcementCheck) {
-    reasons.push('Announced-break check is due for at least one show.')
-  }
-
-  // Sunday from 20:00 through Monday (Eastern), every 30 minutes until sent.
-  const karmaRanking =
-    getPendingKarmaRankingWeek(state, now) !== null &&
-    isKarmaRankingPollSlot(now)
-  if (karmaRanking) {
-    reasons.push('Karma ranking is due (weekly, Sunday evenings).')
-  }
-
-  const hasOrphans = hasOrphanedShows(shows, state)
-  if (hasOrphans) {
-    reasons.push('Removed show still present in state; running cleanup.')
-  }
-
-  const redditCheck = await needsRedditFeedCheck(state, now, fetchRedditFeed)
-  if (redditCheck) {
-    reasons.push('Reddit user feed check needed (new post or baseline).')
-  }
+  reasons.push(...dueJobs.map((job) => job.reason))
 
   return {
-    shouldCheck:
-      dropWindowModes.size > 0 ||
-      needsPtwCheck ||
-      needsRelatedCheck ||
-      returnCheck ||
-      announcementCheck ||
-      karmaRanking ||
-      hasOrphans ||
-      redditCheck,
-    redditCheck,
+    shouldCheck: dropWindowModes.size > 0 || dueJobs.length > 0,
+    dueJobs: dueJobs.map((job) => job.name),
     reasons,
   }
 }
@@ -224,7 +96,6 @@ async function main(): Promise<void> {
   const outputFile = process.env.GITHUB_OUTPUT
   if (outputFile) {
     appendFileSync(outputFile, `should_check=${decision.shouldCheck}\n`)
-    appendFileSync(outputFile, `reddit_check=${decision.redditCheck}\n`)
   }
 
   if (decision.shouldCheck) {
@@ -233,7 +104,7 @@ async function main(): Promise<void> {
     }
   } else {
     console.log(
-      'No shows in their drop window, plan-to-watch/related/return/announcement checks and karma ranking not due, and no new Reddit posts; skipping full check.'
+      'No show in its drop window or late slot, and no job due; skipping full check.'
     )
   }
 }

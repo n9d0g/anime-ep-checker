@@ -134,7 +134,7 @@ for (const [time, shouldCheck] of DROP_WINDOW_CASES) {
       makeState(now, { show: lastEpisode(3) })
     )
     assert.equal(result.shouldCheck, shouldCheck)
-    assert.equal(result.redditCheck, false)
+    assert.equal(result.dueJobs.includes('Ranking posts'), false)
     assert.equal(result.fetches, 0)
   })
 }
@@ -236,7 +236,7 @@ test('gate runs when the plan-to-watch check is due', async () => {
     meta: { redditUserFeeds: FEEDS },
   })
   assert.equal(result.shouldCheck, true)
-  assert.equal(result.redditCheck, false)
+  assert.equal(result.dueJobs.includes('Ranking posts'), false)
 })
 
 test('gate runs once a day while a show is awaiting return', async () => {
@@ -355,7 +355,7 @@ test('gate asks for a Reddit check when a feed has no baseline', async () => {
     makeState(now, {}, { redditUserFeeds: {} })
   )
   assert.equal(result.shouldCheck, true)
-  assert.equal(result.redditCheck, true)
+  assert.equal(result.dueJobs.includes('Ranking posts'), true)
   assert.equal(result.fetches, 0)
 })
 
@@ -381,7 +381,7 @@ test('gate asks for a Reddit check on a new matching post', async () => {
     { id: 't3_new', title: 'Fall 2026 Anime Rankings – Week 2' },
   ])
   assert.equal(result.shouldCheck, true)
-  assert.equal(result.redditCheck, true)
+  assert.equal(result.dueJobs.includes('Ranking posts'), true)
   assert.equal(result.fetches, 1)
 })
 
@@ -428,7 +428,7 @@ test('failing feed runs a full check once stale since the window opened', async 
     null
   )
   assert.equal(result.shouldCheck, true)
-  assert.equal(result.redditCheck, true)
+  assert.equal(result.dueJobs.includes('Ranking posts'), true)
 })
 
 test('failing feed waits for the shared 6h staleness limit (was 2h)', async () => {
@@ -439,7 +439,7 @@ test('failing feed waits for the shared 6h staleness limit (was 2h)', async () =
     null
   )
   assert.equal(result.shouldCheck, false)
-  assert.equal(result.redditCheck, false)
+  assert.equal(result.dueJobs.includes('Ranking posts'), false)
 })
 
 test('failing feed does not rerun once the stale alert was sent', async () => {
@@ -466,7 +466,7 @@ test('failing feed reruns when the last alert predates the last success', async 
     null
   )
   assert.equal(result.shouldCheck, true)
-  assert.equal(result.redditCheck, true)
+  assert.equal(result.dueJobs.includes('Ranking posts'), true)
 })
 
 test('gate runs once a day for announcement checks in the 3 days before a drop', async () => {

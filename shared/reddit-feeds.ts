@@ -23,7 +23,7 @@ export type UserFeedSource =
   | { kind: 'reddit'; username: string }
   | { kind: 'rss'; url: string; name: string }
 
-interface RedditUserFeedConfig {
+export interface RedditUserFeedConfig {
   id: string
   source: UserFeedSource
   titlePattern?: RegExp
