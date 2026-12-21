@@ -1,3 +1,6 @@
+import type { TimingStatus } from './types.ts'
+import { formatEasternTime } from './time.ts'
+
 export function formatMalScoreLabel(score: number | null | undefined): string {
   if (score === null || score === undefined || Number.isNaN(score)) {
     return '—'
@@ -106,4 +109,27 @@ export function discordLinkButtonRow(
   buttons: DiscordLinkButton[]
 ): DiscordActionRow[] | undefined {
   return buttons.length > 0 ? [{ type: 1, components: buttons }] : undefined
+}
+
+export function formatTimingLabel(
+  status: TimingStatus,
+  expectedDropAt: string | null | undefined,
+  actualDropAt: string | null | undefined
+): string {
+  if (status === 'unknown') {
+    return expectedDropAt
+      ? `Expected ${formatEasternTime(expectedDropAt)}`
+      : 'No expected drop time set'
+  }
+
+  const expected = formatEasternTime(expectedDropAt)
+  const actual = formatEasternTime(actualDropAt)
+
+  if (status === 'on-time') {
+    return `On time (expected ${expected}, dropped ${actual})`
+  }
+  if (status === 'early') {
+    return `Early (expected ${expected}, dropped ${actual})`
+  }
+  return `Late (expected ${expected}, dropped ${actual})`
 }

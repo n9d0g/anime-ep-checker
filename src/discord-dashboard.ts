@@ -14,7 +14,6 @@ import {
 import { hasDiscordBotConfig } from './discord.ts'
 import type { ShowDashboardRow } from './dashboard.ts'
 import type { Show, StateFile } from '../shared/types.ts'
-import { getShowState } from './compare.ts'
 
 // MAL mean scores drift by ±0.01 between runs; only re-render for bigger moves.
 const MAL_SCORE_REFRESH_DELTA = 0.1
@@ -109,13 +108,13 @@ export async function syncWatchingDashboard({
   }
 
   const messageIds = {
-    ...(state.meta?.watchingDashboardMessageIds ?? {}),
+    ...state.meta?.watchingDashboardMessageIds,
   }
   const payloadHashes = {
-    ...(state.meta?.watchingDashboardHashes ?? {}),
+    ...state.meta?.watchingDashboardHashes,
   }
   const shownScores = {
-    ...(state.meta?.watchingDashboardScores ?? {}),
+    ...state.meta?.watchingDashboardScores,
   }
   const activeShowIds = new Set(shows.map((show) => show.id))
 
@@ -132,7 +131,7 @@ export async function syncWatchingDashboard({
   }
 
   for (const show of shows) {
-    const showState = getShowState(state, show.id)
+    const showState = state.shows[show.id] ?? null
     const row = await buildShowDashboardRow(show, showState, now)
 
     const payload = buildShowDashboardPayload(row)

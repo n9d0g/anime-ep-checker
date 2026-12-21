@@ -1,4 +1,3 @@
-import { getShowState } from './compare.ts'
 import type { Alerts } from './alerts.ts'
 import { fetchMalAnimeDetails } from './mal.ts'
 import type { Show, StateFile } from '../shared/types.ts'
@@ -28,7 +27,7 @@ export async function syncMalScoreAlerts({
   for (const show of shows) {
     if (!show.malId) continue
 
-    const showState = getShowState(state, show.id)
+    const showState = state.shows[show.id] ?? null
     if (!showState) continue
 
     const result = await fetchMalAnimeDetails(show.malId)

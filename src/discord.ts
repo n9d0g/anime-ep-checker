@@ -1,6 +1,5 @@
 import { ADMIN_ORIGIN } from '../shared/admin-origin.ts'
 import { describeAlert, type Alert, type Alerts } from './alerts.ts'
-import { formatTimingLabel } from './compare.ts'
 import { createBotMessage } from './discord-api.ts'
 import {
   discordFooter,
@@ -11,6 +10,7 @@ import {
   formatAnnouncedBreak,
   formatMalScoreLabel,
   formatReturnAnnouncement,
+  formatTimingLabel,
   type DiscordActionRow,
 } from './discord-format.ts'
 import type {

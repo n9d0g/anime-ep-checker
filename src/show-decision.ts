@@ -1,11 +1,10 @@
 // The per-show decisions of a check run, as pure functions: given a show, its
-// saved state, the time and (once looked up) an episode snapshot, say what the
-// run should do. `check.ts` performs the I/O for the returned action.
+// saved state, its AniList refresh, the time and (once looked up) an episode
+// snapshot, say what the run should do. `check.ts` performs the I/O around it.
 import {
-  createBaselineState,
-  createPreviousSeasonBaseline,
-  createUpdatedState,
-} from './compare.ts'
+  shouldSaveAiringSchedule,
+  type AiringScheduleRefresh,
+} from './airing-schedule.ts'
 import { resolveEpisodeOffset, toRelativeSnapshot } from './episode-offset.ts'
 import {
   getBroadcastAt,
@@ -16,13 +15,96 @@ import {
   parseEpisodeNumber,
   type DropWindowMode,
 } from '../shared/schedule.ts'
-import type { EpisodeSnapshot } from './types.ts'
+import type { EpisodeSnapshot, TimingStatus } from './types.ts'
 import type {
   AiringSchedule,
   AnnouncedBreak,
   Show,
   ShowState,
 } from '../shared/types.ts'
+
+function createBaselineState(
+  latestSnapshot: EpisodeSnapshot,
+  options: {
+    notifiedAt: string
+    episodeOffset?: number | null
+  }
+): ShowState {
+  const { notifiedAt } = options
+  return {
+    lastEpisodeId: latestSnapshot.episode.id,
+    lastEpisodeNumber: String(latestSnapshot.episode.episode ?? ''),
+    lastEpisodeTitle: latestSnapshot.episode.title ?? '',
+    lastNotifiedAt: notifiedAt,
+    seasonId: latestSnapshot.seasonId,
+    seasonTitle: latestSnapshot.seasonTitle,
+    waitingNotifiedForEpisode: null,
+    ...(options.episodeOffset !== undefined
+      ? { episodeOffset: options.episodeOffset }
+      : {}),
+  }
+}
+
+function createUpdatedState(
+  latestSnapshot: EpisodeSnapshot,
+  episodeNumber: number,
+  options: {
+    notifiedAt: string
+    episodeOffset?: number | null
+    previousState?: ShowState | null
+  }
+): ShowState {
+  const { notifiedAt } = options
+  const episodeOffset =
+    options.episodeOffset ?? options.previousState?.episodeOffset ?? undefined
+
+  return {
+    // Keep fields owned by other features (MAL score, discussion link,
+    // calendar entries); only the episode fields change on a drop.
+    ...options.previousState,
+    lastEpisodeId: latestSnapshot.episode.id,
+    lastEpisodeNumber: String(episodeNumber),
+    lastEpisodeTitle: latestSnapshot.episode.title ?? '',
+    lastNotifiedAt: notifiedAt,
+    seasonId: latestSnapshot.seasonId,
+    seasonTitle: latestSnapshot.seasonTitle,
+    waitingNotifiedForEpisode: null,
+    ...(episodeOffset !== undefined ? { episodeOffset } : {}),
+  }
+}
+
+function createPreviousSeasonBaseline(
+  show: Show,
+  notifiedAt: string
+): ShowState {
+  const beforeStart = Math.max(0, show.schedule.startEpisode - 1)
+  return {
+    lastEpisodeId: 'previous-season',
+    lastEpisodeNumber: String(beforeStart),
+    lastEpisodeTitle: '',
+    lastNotifiedAt: notifiedAt,
+    seasonId: '',
+    seasonTitle: '',
+    waitingNotifiedForEpisode: null,
+  }
+}
+
+export function getTimingStatus(
+  expectedDropAt: string | null | undefined,
+  actualDropAt: string | null | undefined
+): TimingStatus {
+  if (!expectedDropAt || !actualDropAt) {
+    return 'unknown'
+  }
+
+  const expected = new Date(expectedDropAt).getTime()
+  const actual = new Date(actualDropAt).getTime()
+  const diffMinutes = Math.round((actual - expected) / 60_000)
+
+  if (Math.abs(diffMinutes) <= 5) return 'on-time'
+  if (diffMinutes < 0) return 'early'
+  return 'late'
+}
 
 /** A next drop with a known expected time. */
 export interface PlannedDrop {
@@ -166,7 +248,8 @@ function toRelativeEpisodeResult(
   return { kind: 'snapshot', snapshot, episodeOffset: resolved }
 }
 
-export function decideShow({
+/** The snapshot step of `decideShow`: what the episode snapshot means. */
+export function decideSnapshot({
   show,
   previousState,
   snapshot: providerSnapshot,
@@ -278,4 +361,172 @@ export function decideShow({
     episodeNumber: nextDrop.episode,
     snapshotEpisode,
   }
+}
+
+/** The alert a show's decision asks the check to send. */
+export type ShowAlert =
+  | {
+      kind: 'drop'
+      catchUp: boolean
+      latestSnapshot: EpisodeSnapshot
+      episodeNumber: number
+      timingStatus: TimingStatus
+      expectedDropAt: string
+      actualDropAt: string | null
+    }
+  | {
+      kind: 'still-waiting'
+      episodeNumber: number
+      expectedDropAt: string
+      airedAt: string | null
+      announcedBreak: AnnouncedBreak | null
+    }
+
+/** Everything a check run does to one show, decided in one place. */
+export interface ShowOutcome {
+  /** The show's complete next state; null while it is still untracked. */
+  state: ShowState | null
+  /** Why the state changed, for the commit message; empty when it didn't. */
+  reasons: string[]
+  alert: ShowAlert | null
+  /** What the snapshot meant; null when the show wasn't looked up. */
+  decision: ShowDecision | null
+}
+
+/** The refreshed AniList fields on a state the decision made from scratch. */
+function withAniList(
+  state: ShowState,
+  { airingSchedule, officialSiteUrl }: AiringScheduleRefresh
+): ShowState {
+  return {
+    ...state,
+    ...(airingSchedule && !state.airingSchedule ? { airingSchedule } : {}),
+    ...(officialSiteUrl !== undefined && state.officialSiteUrl === undefined
+      ? { officialSiteUrl }
+      : {}),
+  }
+}
+
+/**
+ * One show's check, as a pure function: its next state, the reasons it
+ * changed and the alert to send. `plan` is from `planShowLookup`; `snapshot`
+ * is the provider's episode when the show was looked up, otherwise null.
+ */
+export function decideShow({
+  show,
+  previousState,
+  aniList,
+  plan,
+  snapshot,
+  now,
+}: {
+  show: Show
+  previousState: ShowState | null
+  aniList: AiringScheduleRefresh
+  plan: LookupPlan
+  snapshot: EpisodeSnapshot | null
+  now: Date
+}): ShowOutcome {
+  const name = show.title || show.id
+  const reasons: string[] = []
+  const { airingSchedule, episodesChanged, officialSiteUrl } = aniList
+
+  // A tracked show takes the refreshed AniList data whether or not it is
+  // looked up; it is worth a commit when the times changed or once a day.
+  let base = previousState
+  if (base && airingSchedule) {
+    if (
+      shouldSaveAiringSchedule(
+        base.airingSchedule,
+        airingSchedule,
+        episodesChanged,
+        now
+      )
+    ) {
+      reasons.push(
+        episodesChanged
+          ? `AniList airing schedule ${name}`
+          : `AniList airing schedule checked ${name}`
+      )
+    }
+    base = { ...base, airingSchedule }
+  }
+  if (
+    base &&
+    officialSiteUrl !== undefined &&
+    officialSiteUrl !== base.officialSiteUrl
+  ) {
+    base = { ...base, officialSiteUrl }
+    reasons.push(`AniList official site ${name}`)
+  }
+
+  if (plan.kind !== 'look_up' || !snapshot) {
+    return { state: base, reasons, alert: null, decision: null }
+  }
+
+  const decision = decideSnapshot({
+    show,
+    previousState: base,
+    snapshot,
+    nextDrop: plan.nextDrop,
+    now,
+    airingSchedule,
+  })
+
+  let state: ShowState | null = base
+  let alert: ShowAlert | null = null
+  switch (decision.kind) {
+    case 'previous_season_baseline':
+      state = withAniList(decision.state, aniList)
+      reasons.push(`previous season baseline ${name}`)
+      break
+    case 'previous_season_on_provider':
+    case 'not_out_yet':
+      break
+    case 'baseline':
+      state = withAniList(decision.state, aniList)
+      reasons.push(`baseline ${name} ep ${decision.snapshot.episode.episode}`)
+      break
+    case 'episode_alert': {
+      const actualDropAt = decision.snapshot.episode.availableAt ?? null
+      state = withAniList(decision.state, aniList)
+      reasons.push(
+        `${decision.catchUp ? 'catch-up episode alert' : 'episode alert'} ${name} ep ${decision.episodeNumber}`
+      )
+      alert = {
+        kind: 'drop',
+        catchUp: decision.catchUp,
+        latestSnapshot: decision.snapshot,
+        episodeNumber: decision.episodeNumber,
+        timingStatus: getTimingStatus(decision.expectedDropAt, actualDropAt),
+        expectedDropAt: decision.expectedDropAt,
+        actualDropAt,
+      }
+      break
+    }
+    case 'still_waiting':
+      state = decision.state
+      reasons.push(`still-waiting alert ${name} ep ${decision.episodeNumber}`)
+      alert = {
+        kind: 'still-waiting',
+        episodeNumber: decision.episodeNumber,
+        expectedDropAt: decision.expectedDropAt,
+        airedAt: decision.airedAt,
+        announcedBreak: decision.announcedBreak,
+      }
+      break
+  }
+
+  // Saved so the dashboard keeps a stable status between drop windows.
+  if (
+    state &&
+    'snapshotEpisode' in decision &&
+    decision.snapshotEpisode > 0 &&
+    state.lastSnapshotEpisode !== decision.snapshotEpisode
+  ) {
+    state = { ...state, lastSnapshotEpisode: decision.snapshotEpisode }
+    reasons.push(`latest snapshot ${show.id} ep ${decision.snapshotEpisode}`)
+  }
+
+  return { state, reasons, alert, decision }
 }
