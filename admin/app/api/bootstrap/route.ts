@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server'
 import { withErrorResponse } from '@/lib/api-route'
 import { getReturningShows } from '@/lib/awaiting-return'
-import { getRepoFiles, NO_STORE_HEADERS } from '@/lib/github'
-import type { PlanToWatchSnapshotEntry, Show, StateFile } from '@shared/types'
+import { NO_STORE_HEADERS, readRepoFiles } from '@/lib/github'
+import type { PlanToWatchSnapshotEntry, StateFile } from '@shared/types'
 import type { ShowStateSummary } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -37,27 +37,16 @@ export async function GET() {
   return withErrorResponse(
     { status: 500, headers: NO_STORE_HEADERS },
     async () => {
-      const { files } = await getRepoFiles(['shows.json', 'state.json'])
-      const showsFile = files['shows.json']
-      const stateFile = files['state.json']
-
-      if (!showsFile?.content) {
-        throw new Error('shows.json not found in repository')
-      }
-
-      const shows = ((showsFile.content as { shows?: Show[] }).shows ?? []).map(
-        (show) => ({
-          ...show,
-          provider: show.provider ?? 'crunchyroll',
-        })
-      )
-
-      const state = (stateFile?.content ?? { shows: {} }) as StateFile
+      const { files, versions } = await readRepoFiles([
+        'shows.json',
+        'state.json',
+      ])
+      const state = files['state.json']
 
       return NextResponse.json(
         {
-          shows,
-          showsVersion: showsFile.sha,
+          shows: files['shows.json'].shows,
+          showsVersion: versions['shows.json'],
           showStates: toSummaryMap(state),
           airingPlanToWatch: airingPlanToWatch(state),
           returningShows: getReturningShows(state),

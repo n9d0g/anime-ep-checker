@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server'
 import { withErrorResponse } from '@/lib/api-route'
-import { getShowsFile, NO_STORE_HEADERS } from '@/lib/github'
-import type { Show } from '@shared/types'
+import { NO_STORE_HEADERS, readRepoFiles } from '@/lib/github'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,13 +8,12 @@ export async function GET() {
   return withErrorResponse(
     { status: 500, headers: NO_STORE_HEADERS },
     async () => {
-      const { content, sha } = await getShowsFile()
-      const shows = (content.shows ?? []).map((show: Show) => ({
-        ...show,
-        provider: show.provider ?? 'crunchyroll',
-      }))
+      const { files, versions } = await readRepoFiles(['shows.json'])
       return NextResponse.json(
-        { shows, showsVersion: sha },
+        {
+          shows: files['shows.json'].shows,
+          showsVersion: versions['shows.json'],
+        },
         { headers: NO_STORE_HEADERS }
       )
     }

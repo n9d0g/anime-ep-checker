@@ -1,16 +1,16 @@
 import { NextResponse } from 'next/server'
 import { tryDispatchCheckWorkflow, withErrorResponse } from '@/lib/api-route'
 import { setAwaitingReturn } from '@/lib/awaiting-return'
-import { getStateFile, updateRepoFiles } from '@/lib/github'
+import { readRepoFiles, updateRepoFiles } from '@/lib/github'
 import { moveErrorStatus, restore } from '@/lib/moves'
-import type { OnHoldSnapshotEntry, StateFile } from '@shared/types'
+import type { OnHoldSnapshotEntry } from '@shared/types'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
   return withErrorResponse({ status: 500 }, async () => {
-    const { content } = await getStateFile()
-    const state = content as StateFile
+    const { files } = await readRepoFiles(['state.json'])
+    const state = files['state.json']
     return NextResponse.json({
       onHold: state.meta?.onHold ?? null,
       returnAnnouncements: state.meta?.returnAnnouncements ?? {},

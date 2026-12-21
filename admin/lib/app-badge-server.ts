@@ -5,19 +5,17 @@ import {
   type DropNotice,
   type PushSubscriptionStore,
 } from './app-badge'
-import { getRepoFiles } from './github'
+import { readRepoFiles } from './github'
 import { fetchWatchedByShowId } from './mal-watched'
 import { base64UrlEncode, type PushSubscriptionJson } from './web-push'
-import type { Show, StateFile } from '@shared/types'
 
 /** The App badge count from shows.json, state.json (plus the run's drops) and MAL. */
 export async function loadAppBadgeCount(
   drops: DropNotice[] = []
 ): Promise<number | null> {
-  const { files } = await getRepoFiles(['shows.json', 'state.json'])
-  const shows = ((files['shows.json']?.content as { shows?: Show[] })?.shows ??
-    []) as Show[]
-  const state = (files['state.json']?.content ?? { shows: {} }) as StateFile
+  const { files } = await readRepoFiles(['shows.json', 'state.json'])
+  const shows = files['shows.json'].shows
+  const state = files['state.json']
 
   const latestEpisodeByShowId: Record<string, string | undefined> = {}
   for (const show of shows) {

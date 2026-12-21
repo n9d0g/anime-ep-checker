@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server'
 import { withErrorResponse } from '@/lib/api-route'
-import { getStateFile, updateRepoFiles } from '@/lib/github'
+import { readRepoFiles, updateRepoFiles } from '@/lib/github'
 import { fetchPlanToWatchList } from '@/lib/mal'
-import type { PlanToWatchSnapshot, StateFile } from '@shared/types'
+import type { PlanToWatchSnapshot } from '@shared/types'
 import type { PtwDetailsList } from '@/lib/types'
 
 export async function GET() {
   return withErrorResponse({ status: 500 }, async () => {
-    const { content } = await getStateFile()
-    const state = content as StateFile
+    const { files } = await readRepoFiles(['state.json'])
+    const state = files['state.json']
     return NextResponse.json({
       planToWatch: state.meta?.planToWatch ?? null,
     })
