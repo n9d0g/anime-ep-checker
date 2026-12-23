@@ -174,11 +174,13 @@ Do **not** connect this repo in the Cloudflare dashboard (Workers Builds). That 
 
 ```bash
 cd admin
-npx wrangler secret put ADMIN_PASSWORD --name anime-ep-checker-admin
-npx wrangler secret put ADMIN_SESSION_SECRET --name anime-ep-checker-admin
-npx wrangler secret put GITHUB_TOKEN --name anime-ep-checker-admin
+pnpm dlx wrangler secret put ADMIN_PASSWORD --name anime-ep-checker-admin
+pnpm dlx wrangler secret put ADMIN_SESSION_SECRET --name anime-ep-checker-admin
+pnpm dlx wrangler secret put GITHUB_TOKEN --name anime-ep-checker-admin
 # …repeat for every key in .env.example
 ```
+
+Use `pnpm dlx`, not `npx`: the repo only allows pnpm, so npm refuses to run. If pnpm asks which packages to build, press Enter with none selected.
 
 | Variable               | Description                                                                                            |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -208,7 +210,7 @@ npx wrangler secret put GITHUB_TOKEN --name anime-ep-checker-admin
 1. Create an API client at [myanimelist.net/apiconfig](https://myanimelist.net/apiconfig)
 2. Set redirect URI to your admin callback URL
 3. Open **/mal** on your deployed admin and connect your account
-4. Copy the refresh token into Worker secrets as `MAL_REFRESH_TOKEN` (`npx wrangler secret put MAL_REFRESH_TOKEN --name anime-ep-checker-admin`)
+4. Copy the refresh token into Worker secrets as `MAL_REFRESH_TOKEN` (`pnpm dlx wrangler secret put MAL_REFRESH_TOKEN --name anime-ep-checker-admin`)
 
 **Finding a MAL anime ID:** open the anime on MyAnimeList and copy the number from the URL:
 
