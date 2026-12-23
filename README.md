@@ -184,7 +184,7 @@ npx wrangler secret put GITHUB_TOKEN --name anime-ep-checker-admin
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
 | `ADMIN_PASSWORD`       | Password for the admin UI                                                                              |
 | `ADMIN_SESSION_SECRET` | Random string (e.g. `openssl rand -hex 32`) that signs the login cookie; changing it logs everyone out |
-| `GITHUB_TOKEN`         | PAT with `contents: write` on this repo                                                                |
+| `GITHUB_TOKEN`         | Fine-grained PAT on this repo with **Contents: Write** and **Actions: Write** (to start checks)        |
 | `GITHUB_REPO`          | `your-username/anime-ep-checker`                                                                       |
 | `GITHUB_BRANCH`        | `main` (optional)                                                                                      |
 | `MAL_CLIENT_ID`        | MAL API client ID                                                                                      |
@@ -387,7 +387,7 @@ Releases happen in the deploy, with nothing to merge (ADR 0004):
 8. **Save** in **Setup** commits that one show to `shows.json` on GitHub (one Save, one commit); closing the sheet with unsaved edits asks to discard them
 9. **Add break** (saved shows only, in **Schedule**) adds a 1-week break after the last dropped episode (`schedule.breaks`), so later drops shift by 7 days and earlier ones stay; it clears Calendar event state so the checker rebuilds Discord/Calendar events on the next forced run. Existing breaks are listed with **Remove**, which saves straight away
 
-For **Add break**, the admin `GITHUB_TOKEN` PAT should include **Actions: Write** so a forced check workflow starts automatically. Otherwise run **Actions → Check anime episodes → Run workflow** with **force** after adding a break.
+The admin `GITHUB_TOKEN` PAT needs **Actions: Write** so that **Add break** and every move between lists can start a check straight away. Without it, a move waits for the next scheduled check (the toast says so); for **Add break**, run **Actions → Check anime episodes → Run workflow** with **force** after adding a break.
 
 ### Plan to watch page (`/ptw`)
 

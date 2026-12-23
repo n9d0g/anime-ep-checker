@@ -174,10 +174,12 @@ export function canRefreshSilently(state: WatchingState): boolean {
 }
 
 // Loads never include MAL watched counts, so carry the last known values
-// forward instead of resetting badges to grey.
+// forward instead of resetting badges to grey. A show the checker hasn't seen
+// yet has no incoming state; its count is kept too.
 export function withKnownWatched(
   incoming: ShowStates,
-  current: ShowStates
+  current: ShowStates,
+  shows: Show[]
 ): ShowStates {
   const next: ShowStates = {}
   for (const [showId, state] of Object.entries(incoming)) {
@@ -185,6 +187,12 @@ export function withKnownWatched(
       ...state,
       watchedEpisode:
         state.watchedEpisode ?? current[showId]?.watchedEpisode ?? null,
+    }
+  }
+  for (const { id } of shows) {
+    const watchedEpisode = current[id]?.watchedEpisode
+    if (!next[id] && watchedEpisode != null) {
+      next[id] = { ...emptyShowState(), watchedEpisode }
     }
   }
   return next
@@ -195,14 +203,19 @@ function withLoadedShows(state: WatchingState, shows: Show[]): WatchingState {
   return { ...state, rows, savedRows: rows }
 }
 
+/** MAL's counts on the listed shows, including any the checker hasn't seen yet. */
 function withWatched(
   states: ShowStates,
-  watchedByShowId: Record<string, number | null>
+  watchedByShowId: Record<string, number | null>,
+  showIds: string[]
 ): ShowStates {
   const next = { ...states }
   for (const [showId, watched] of Object.entries(watchedByShowId)) {
-    if (next[showId]) {
-      next[showId] = { ...next[showId], watchedEpisode: watched }
+    if (next[showId] || (watched !== null && showIds.includes(showId))) {
+      next[showId] = {
+        ...(next[showId] ?? emptyShowState()),
+        watchedEpisode: watched,
+      }
     }
   }
   return next
@@ -241,7 +254,11 @@ export function reduce(
         ...state,
         airingPlanToWatch: event.airingPlanToWatch,
         returningShows: event.returningShows,
-        showStates: withKnownWatched(event.showStates, state.showStates),
+        showStates: withKnownWatched(
+          event.showStates,
+          state.showStates,
+          event.shows
+        ),
       }
       if (event.silent && !canRefreshSilently(state)) {
         return next
@@ -258,7 +275,11 @@ export function reduce(
       return {
         ...state,
         malDown: event.malDown,
-        showStates: withWatched(state.showStates, watchedByShowId),
+        showStates: withWatched(
+          state.showStates,
+          watchedByShowId,
+          state.rows.map((row) => row.values.id)
+        ),
       }
     }
     case 'malSynced':
@@ -420,14 +441,22 @@ function persist(
         shows: event.shows,
         airingPlanToWatch: event.airingPlanToWatch,
         returningShows: event.returningShows,
-        showStates: withKnownWatched(event.showStates, cachedStates),
+        showStates: withKnownWatched(
+          event.showStates,
+          cachedStates,
+          event.shows
+        ),
       })
       return
     }
     case 'watchedArrived':
       updateJsonCache<BootstrapCache>(cacheKeys.bootstrap, (cached) => ({
         ...cached,
-        showStates: withWatched(cached.showStates ?? {}, event.watchedByShowId),
+        showStates: withWatched(
+          cached.showStates ?? {},
+          event.watchedByShowId,
+          (cached.shows ?? []).map((show) => show.id)
+        ),
       }))
       return
     case 'showSaved': {

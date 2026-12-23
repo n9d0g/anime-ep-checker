@@ -568,3 +568,27 @@ test('the plan follows the AniList schedule, so a break moves the drop window', 
 
   assert.equal(plan.kind, 'outside_drop_window')
 })
+
+test('after a hold, several missed episodes get one alert, for the latest', () => {
+  const decide = (previousState: ShowState, latest: number) =>
+    decideShow({
+      show: SHOW,
+      previousState,
+      aniList: { airingSchedule: null, episodesChanged: false },
+      plan: { kind: 'look_up', nextDrop: EP3, mode: null },
+      snapshot: snapshot(latest),
+      now: NOW,
+    })
+  const alerted = ({ alert, state: next }: ReturnType<typeof decide>) => [
+    alert?.kind === 'drop' ? [alert.episodeNumber, alert.catchUp] : null,
+    next?.lastEpisodeNumber,
+    next?.restored,
+  ]
+
+  const restored = state(2, { restored: true, waitingNotifiedForEpisode: 3 })
+  assert.deepEqual(alerted(decide(restored, 5)), [[5, true], '5', undefined])
+  assert.deepEqual(alerted(decide(restored, 3)), [[3, false], '3', undefined])
+  assert.deepEqual(alerted(decide(restored, 2)), [null, '2', undefined])
+  // Never held: one alert per episode, in order.
+  assert.deepEqual(alerted(decide(state(2), 5)), [[3, false], '3', undefined])
+})

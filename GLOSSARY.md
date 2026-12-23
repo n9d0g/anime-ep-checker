@@ -42,7 +42,7 @@ _Avoid_: Transition, list change
 The move from Watching to On hold.
 
 **Restore**:
-The move from On hold back to Watching.
+The move from On hold back to Watching. The show picks up where it left off: an episode already alerted isn't alerted again, and if several dropped while it was on hold, only the latest is.
 _Avoid_: Resume, unpause
 
 **Start watching**:

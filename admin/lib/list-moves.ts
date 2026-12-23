@@ -40,6 +40,9 @@ export interface MoveOutOfWatchingResult {
 
 export type MoveOutcome<T> = T & { message: string }
 
+const CLEANUP_NOT_STARTED =
+  "The Discord and calendar cleanup couldn't start; the next scheduled check will do it."
+
 /** The toast after a move into Watching, by what the server did. */
 export function moveToWatchingMessage(result: MoveToWatchingResult): string {
   if (result.alreadyWatching) {
@@ -47,7 +50,7 @@ export function moveToWatchingMessage(result: MoveToWatchingResult): string {
   }
   return result.workflowTriggered
     ? 'Moved to watching. The dashboard will refresh shortly.'
-    : 'Moved to watching.'
+    : "Moved to Watching, but the check couldn't start. The next scheduled check will pick it up."
 }
 
 function intoWatchingCache(show: Show | undefined) {
@@ -171,7 +174,7 @@ export async function putOnHold(
       ? 'Already on hold.'
       : result.cleanupTriggered
         ? 'On hold on MAL. Discord and calendar cleanup will run shortly.'
-        : 'On hold on MAL and removed from Watching.'
+        : `On hold on MAL. ${CLEANUP_NOT_STARTED}`
   return { ...result, message }
 }
 
@@ -229,6 +232,6 @@ export async function finish(
 
   const message = result.cleanupTriggered
     ? 'Marked completed on MAL. Discord and calendar cleanup will run shortly.'
-    : 'Marked completed on MAL and removed from Watching.'
+    : `Marked completed on MAL. ${CLEANUP_NOT_STARTED}`
   return { ...result, message }
 }

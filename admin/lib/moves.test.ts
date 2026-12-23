@@ -18,6 +18,7 @@ import type {
   PlanToWatchSnapshotEntry,
   Show,
   ShowsFile,
+  ShowState,
   StateFile,
 } from '@shared/types'
 
@@ -149,6 +150,35 @@ test('restore moves a show from On hold back to Watching', () => {
   )
   assert.deepEqual(plan.files?.['state.json']?.meta?.onHold?.entries, [])
   assert.equal(plan.alreadyWatching, false)
+})
+
+test("restore puts back the checker's state from before the hold", () => {
+  const checked = {
+    lastEpisodeNumber: '11',
+    episodeOffset: 48,
+    googleCalendarEvents: { '12': { eventId: 'e', startAt: 's' } },
+  } as unknown as ShowState
+  const start = files([frieren])
+  start['state.json'].shows = { frieren: checked }
+
+  const held = planPutOnHold(start, 'frieren', NOW).files!
+  const heldFiles = {
+    'shows.json': held['shows.json']!,
+    'state.json': held['state.json']!,
+  }
+  const restoredState = (from: typeof heldFiles) =>
+    planRestore(from, 'frieren', NOW).files?.['state.json']?.shows.frieren
+
+  // The cleanup run deleted the state and its Calendar events.
+  assert.deepEqual(
+    restoredState({
+      ...heldFiles,
+      'state.json': { ...heldFiles['state.json'], shows: {} },
+    }),
+    { ...checked, googleCalendarEvents: null, restored: true }
+  )
+  // Restored before the cleanup: the state never left.
+  assert.deepEqual(restoredState(heldFiles), { ...checked, restored: true })
 })
 
 test('a move into Watching keeps a show already there and still clears its source', () => {

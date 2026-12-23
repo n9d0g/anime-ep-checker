@@ -130,7 +130,7 @@ test('start watching takes the show off Plan to watch and the inbox, onto Watchi
 
   const outcome = await startWatching(kaijuEntry, {} as ShowFormValues)
 
-  assert.equal(outcome.message, 'Moved to watching.')
+  assert.match(outcome.message, /check couldn't start/)
   assert.deepEqual(ptwIds(), [1])
   assert.deepEqual(
     cached<BootstrapCache>(cacheKeys.bootstrap).airingPlanToWatch,
@@ -175,7 +175,7 @@ test('put on hold takes the show off Watching, onto On hold in title order', asy
 
   const outcome = await putOnHold('frieren')
 
-  assert.equal(outcome.message, 'On hold on MAL and removed from Watching.')
+  assert.match(outcome.message, /^On hold on MAL\. .*cleanup couldn't start/)
   assert.deepEqual(watchingIds(), ['apothecary'])
   assert.equal(
     cached<BootstrapCache>(cacheKeys.bootstrap).showStates.frieren,

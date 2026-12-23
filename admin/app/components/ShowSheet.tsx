@@ -212,7 +212,7 @@ export function ShowSheet({
             </div>
           ) : null}
 
-          {liveState ? (
+          {liveState || view.malLinked ? (
             <div className="flex w-full min-w-0 items-center gap-2">
               <span className="text-[0.82rem] text-(--text-secondary)">
                 Current episode

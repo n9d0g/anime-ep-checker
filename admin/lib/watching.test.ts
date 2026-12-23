@@ -469,3 +469,13 @@ test('buildShowViewModel never names the latest episode for shows not on MAL', (
 
   assert.equal(vm.behindEpisodeLine, null)
 })
+
+test('episodeBadge gives no number for a MAL-linked show until its watched count is known', () => {
+  const linked = form({ id: 'a', malId: '1' })
+  const unknown = { label: 'Ep –/12', behind: false }
+  assert.deepEqual(episodeBadge(linked, undefined, false), unknown)
+  assert.deepEqual(
+    episodeBadge(linked, state({ lastEpisodeNumber: '4' }), false),
+    unknown
+  )
+})

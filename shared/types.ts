@@ -96,6 +96,11 @@ export interface ShowState {
     string,
     { eventId: string; startAt: string }
   > | null
+  /**
+   * Set by Restore, until the show's next snapshot: episodes that dropped
+   * while it was on hold get one alert, for the latest.
+   */
+  restored?: boolean
 }
 
 export type PlanToWatchAlertReason = 'airing' | 'upcoming'
@@ -122,6 +127,8 @@ export interface PlanToWatchSnapshot {
 export interface OnHoldSnapshotEntry {
   show: Show
   heldAt: string
+  /** The checker's state for the show when it was held; Restore puts it back. */
+  state?: ShowState
   /** Set when the show's broadcast is suspended: checked for its return. */
   awaitingReturn?: AwaitingReturn | null
 }
