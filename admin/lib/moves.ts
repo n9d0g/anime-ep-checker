@@ -13,7 +13,12 @@ import {
 } from './mal'
 import { normalizeShow } from './normalize-show'
 import { uniqueShowId } from './ptw-watch'
-import type { Show, StateFile } from '@shared/types'
+import type {
+  OnHoldSnapshotEntry,
+  Show,
+  ShowState,
+  StateFile,
+} from '@shared/types'
 import type { ShowFormValues } from './types'
 
 // A Move takes a show from one list to another with MyAnimeList kept in step
@@ -100,7 +105,7 @@ export function planPutOnHold(
   const heldAt = now.toISOString()
   const entries = [
     ...held.filter((entry) => entry.show.id !== showId),
-    { show, heldAt },
+    { show, heldAt, ...heldState(state.shows?.[showId]) },
   ].sort(byTitle)
 
   return {
@@ -119,6 +124,16 @@ export function planPutOnHold(
   }
 }
 
+/**
+ * The checker's state kept with a held show, because the cleanup run deletes
+ * it. The cleanup also deletes the show's Calendar events, so not those.
+ */
+function heldState(
+  current: ShowState | undefined
+): Pick<OnHoldSnapshotEntry, 'state'> {
+  return current ? { state: { ...current, googleCalendarEvents: null } } : {}
+}
+
 export function planRestore(
   files: MoveFiles,
   showId: string,
@@ -127,7 +142,8 @@ export function planRestore(
   const shows = files['shows.json'].shows ?? []
   const held = files['state.json'].meta?.onHold?.entries ?? []
 
-  const show = held.find((entry) => entry.show.id === showId)?.show
+  const entry = held.find((item) => item.show.id === showId)
+  const show = entry?.show
   if (!show) {
     const watching = shows.find((entry) => entry.id === showId)
     if (watching) return { show: watching, files: null, alreadyWatching: true }
@@ -137,7 +153,22 @@ export function planRestore(
     throw new Error('Show must have a MAL ID to restore to watching')
   }
 
-  return intoWatching(files, show, now)
+  const plan = intoWatching(files, show, now)
+  const state = plan.files?.['state.json']
+  // State still there means the cleanup hasn't run, and it's the newer copy.
+  const saved = state?.shows?.[showId] ?? entry.state
+  if (!state || !saved || plan.alreadyWatching) return plan
+
+  return {
+    ...plan,
+    files: {
+      ...plan.files,
+      'state.json': {
+        ...state,
+        shows: { ...state.shows, [showId]: { ...saved, restored: true } },
+      },
+    },
+  }
 }
 
 /** The Plan to watch show to start watching, as the request describes it. */

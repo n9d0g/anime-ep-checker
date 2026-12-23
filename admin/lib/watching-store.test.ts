@@ -337,3 +337,23 @@ test('stepping a show with no state starts from the empty summary', () => {
     watchedEpisode: 1,
   })
 })
+
+test("a restored show's MAL count shows before the checker has seen it, and survives a refresh", () => {
+  const store = createWatchingStore()
+  const refresh = loaded([frieren, dandadan], { dandadan: summary('2') })
+  store.dispatch(refresh)
+  store.dispatch({
+    type: 'watchedArrived',
+    watchedByShowId: { frieren: 11, dandadan: null, removed: 4 },
+    malDown: false,
+  })
+
+  const watched = () => store.getState().showStates.frieren?.watchedEpisode
+  assert.equal(watched(), 11)
+  assert.equal(cachedBootstrap().showStates?.frieren?.watchedEpisode, 11)
+  assert.equal(store.getState().showStates.removed, undefined)
+
+  store.dispatch({ ...refresh, silent: true } as WatchingEvent)
+  assert.equal(watched(), 11)
+  assert.equal(cachedBootstrap().showStates?.frieren?.watchedEpisode, 11)
+})

@@ -176,6 +176,11 @@ function episodeBadgeFor(
     }
   }
 
+  // Progress not known yet: any number here would read as episodes watched.
+  if (usesMalProgress(show)) {
+    return { label: withTotal('–'), behind: false }
+  }
+
   if (latestOut !== null) {
     return { label: withTotal(latestOut), behind: false }
   }

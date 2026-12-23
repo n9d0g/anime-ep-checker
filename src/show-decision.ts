@@ -173,8 +173,8 @@ export type ShowDecision =
     }
   /**
    * The next drop is out: alert `episodeNumber`, then save `state`. A catch-up
-   * is the first sight of a show already at or past its next drop, and alerts
-   * the snapshot's episode.
+   * is the first sight of a show already at or past its next drop, or of a
+   * restored show past it, and alerts the snapshot's episode.
    */
   | {
       kind: 'episode_alert'
@@ -312,17 +312,23 @@ export function decideSnapshot({
     }
   }
 
-  const expectedDropAt = nextDrop.expectedAt.toISOString()
-
   if (snapshotEpisode >= nextDrop.episode) {
+    // Several episodes dropped while it was on hold: one alert, for the latest.
+    const catchUp =
+      previousState.restored === true && snapshotEpisode > nextDrop.episode
+    const episodeNumber = catchUp ? snapshotEpisode : nextDrop.episode
+    const expectedAt =
+      (catchUp
+        ? getExpectedDropAt(show.schedule, episodeNumber, airingSchedule)
+        : null) ?? nextDrop.expectedAt
     return {
       kind: 'episode_alert',
-      catchUp: false,
-      episodeNumber: nextDrop.episode,
-      expectedDropAt,
+      catchUp,
+      episodeNumber,
+      expectedDropAt: expectedAt.toISOString(),
       snapshot,
       snapshotEpisode,
-      state: createUpdatedState(snapshot, nextDrop.episode, {
+      state: createUpdatedState(snapshot, episodeNumber, {
         notifiedAt,
         episodeOffset,
         previousState,
@@ -339,7 +345,7 @@ export function decideSnapshot({
     return {
       kind: 'still_waiting',
       episodeNumber: nextDrop.episode,
-      expectedDropAt,
+      expectedDropAt: nextDrop.expectedAt.toISOString(),
       airedAt:
         broadcastAt && broadcastAt <= now ? broadcastAt.toISOString() : null,
       announcedBreak:
@@ -511,6 +517,17 @@ export function decideShow({
         announcedBreak: decision.announcedBreak,
       }
       break
+  }
+
+  // The snapshot covered whatever dropped on hold; later drops alert as usual.
+  if (
+    state?.restored &&
+    'snapshotEpisode' in decision &&
+    decision.snapshotEpisode > 0
+  ) {
+    const { restored: _restored, ...rest } = state
+    state = rest
+    reasons.push(`checked ${name} after its hold`)
   }
 
   // Saved so the dashboard keeps a stable status between drop windows.
