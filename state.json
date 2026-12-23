@@ -740,28 +740,8 @@
       "ao-no-hako-season-2": "42e788adbb45aa991774cf202c28baeab7fb14b9"
     },
     "onHold": {
-      "updatedAt": "2026-12-20T13:03:26.507Z",
+      "updatedAt": "2026-12-23T02:42:45.530Z",
       "entries": [
-        {
-          "show": {
-            "id": "kusuriya-no-hitorigoto-3rd-season",
-            "title": "Kusuriya no Hitorigoto 3rd Season",
-            "provider": "crunchyroll",
-            "schedule": {
-              "mode": "finite",
-              "startAt": "2026-10-02T15:00:00.000Z",
-              "startEpisode": 1,
-              "episodeCount": 12,
-              "premiereBatchSize": 1
-            },
-            "crunchyrollUrl": "https://crunchyroll.com/series/G3KHEVDJ7/the-apothecary-diaries",
-            "seriesId": "G3KHEVDJ7",
-            "malId": 61987,
-            "redditSearchTitle": "the_apothecary_diaries_season_3_kusuriya_no_hitorigoto_season_3",
-            "titleEnglish": "The Apothecary Diaries Season 3"
-          },
-          "heldAt": "2026-12-20T13:03:26.507Z"
-        },
         {
           "show": {
             "id": "one-piece",
