@@ -47,6 +47,14 @@
     },
     "disneyCookieAlertSentAt": "2026-07-27T16:30:34.187Z",
     "planToWatchAlerts": {
+      "59873": {
+        "alertedAt": "2026-12-25T02:50:57.633Z",
+        "reason": "upcoming"
+      },
+      "61203": {
+        "alertedAt": "2026-12-25T02:50:57.633Z",
+        "reason": "upcoming"
+      },
       "61483": {
         "alertedAt": "2026-08-10T15:45:42.943Z",
         "reason": "airing"
@@ -58,9 +66,29 @@
       "62844": {
         "alertedAt": "2026-12-04T19:15:36.950Z",
         "reason": "upcoming"
+      },
+      "63136": {
+        "alertedAt": "2026-12-25T02:50:57.633Z",
+        "reason": "upcoming"
+      },
+      "64463": {
+        "alertedAt": "2026-12-25T02:50:57.633Z",
+        "reason": "upcoming"
+      },
+      "65077": {
+        "alertedAt": "2026-12-25T02:50:57.633Z",
+        "reason": "upcoming"
+      },
+      "65302": {
+        "alertedAt": "2026-12-25T02:50:57.633Z",
+        "reason": "upcoming"
+      },
+      "65351": {
+        "alertedAt": "2026-12-25T02:50:57.633Z",
+        "reason": "upcoming"
       }
     },
-    "planToWatchCheckedAt": "2026-12-24T02:46:02.134Z",
+    "planToWatchCheckedAt": "2026-12-25T02:50:57.633Z",
     "planToWatch": {
       "updatedAt": "2026-12-23T02:43:55.845Z",
       "entries": [
