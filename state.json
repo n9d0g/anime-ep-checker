@@ -799,6 +799,7 @@
     "redditUserFeeds": {
       "animecorner-site": {
         "seenPostIds": [
+          "https://animecorner.me/fall-2026-anime-rankings-week-12/",
           "https://animecorner.me/fall-2026-anime-rankings-week-11/",
           "https://animecorner.me/fall-2026-anime-rankings-week-10/",
           "https://animecorner.me/fall-2026-anime-rankings-week-9/",
@@ -806,8 +807,8 @@
           "https://animecorner.me/fall-2026-anime-rankings-week-7/",
           "https://animecorner.me/fall-2026-anime-rankings-week-6/"
         ],
-        "checkedAt": "2026-12-18T12:31:13.080Z",
-        "lastPostPublishedAt": "2026-12-18T12:17:36.000Z"
+        "checkedAt": "2026-12-25T12:31:04.018Z",
+        "lastPostPublishedAt": "2026-12-25T12:30:00.000Z"
       }
     },
     "relatedAnimeCheckedAt": "2026-12-20T05:00:56.940Z",
