@@ -17,7 +17,7 @@
         }
       },
       "airingSchedule": {
-        "fetchedAt": "2026-12-25T10:45:59.540Z",
+        "fetchedAt": "2026-12-26T10:50:51.451Z",
         "episodes": {
           "1": "2026-10-04T07:30:00.000Z",
           "2": "2026-10-11T07:30:00.000Z",
@@ -2081,7 +2081,7 @@
     "watchingDashboardScores": {
       "ao-no-hako-season-2": "8.29"
     },
-    "returnCheckedAt": "2026-12-25T10:45:59.540Z",
+    "returnCheckedAt": "2026-12-26T10:50:51.451Z",
     "returnAnnouncements": {
       "one-piece": {
         "returnsOn": "2027-02-04",
