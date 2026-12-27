@@ -1,23 +1,18 @@
 {
   "shows": {
     "ao-no-hako-season-2": {
-      "lastEpisodeId": "82716341",
-      "lastEpisodeNumber": "11",
-      "lastEpisodeTitle": "As Time Goes By",
-      "lastNotifiedAt": "2026-12-20T08:25:52.854Z",
+      "lastEpisodeId": "82716342",
+      "lastEpisodeNumber": "12",
+      "lastEpisodeTitle": "My Boyfriend Is...",
+      "lastNotifiedAt": "2026-12-27T08:25:51.735Z",
       "seasonId": "82715728",
       "seasonTitle": "Season 2",
       "waitingNotifiedForEpisode": null,
       "episodeOffset": 25,
-      "malMeanScore": 8.29,
-      "googleCalendarEvents": {
-        "12": {
-          "eventId": "s1so7ebf6f4g8r9ql7ni003scc",
-          "startAt": "2026-12-27T08:30:00.000Z"
-        }
-      },
+      "malMeanScore": 8.34,
+      "googleCalendarEvents": null,
       "airingSchedule": {
-        "fetchedAt": "2026-12-26T10:50:51.451Z",
+        "fetchedAt": "2026-12-27T08:25:51.735Z",
         "episodes": {
           "1": "2026-10-04T07:30:00.000Z",
           "2": "2026-10-11T07:30:00.000Z",
@@ -33,11 +28,11 @@
           "12": "2026-12-27T07:30:00.000Z"
         }
       },
-      "lastSnapshotEpisode": 11,
+      "lastSnapshotEpisode": 12,
       "officialSiteUrl": "https://aonohako-anime.com/",
       "announcementCheckedAt": "2026-12-27T05:45:49.593Z",
       "announcementReadAt": "2026-12-27T05:45:49.593Z",
-      "malScoreAlertedAt": "2026-12-12T19:55:34.495Z"
+      "malScoreAlertedAt": "2026-12-27T08:25:51.735Z"
     }
   },
   "meta": {
@@ -765,7 +760,7 @@
       ]
     },
     "watchingDashboardHashes": {
-      "ao-no-hako-season-2": "d6c0ee9c2b8e2ae6c2651932385c0b4ec43ae95e"
+      "ao-no-hako-season-2": "184f4503d781f9f9128f2858289cbd4c62d55ec2"
     },
     "onHold": {
       "updatedAt": "2026-12-23T02:42:45.530Z",
@@ -2086,7 +2081,7 @@
       ]
     },
     "watchingDashboardScores": {
-      "ao-no-hako-season-2": "8.29"
+      "ao-no-hako-season-2": "8.34"
     },
     "returnCheckedAt": "2026-12-26T10:50:51.451Z",
     "returnAnnouncements": {
