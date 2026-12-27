@@ -1,45 +1,8 @@
 {
-  "shows": {
-    "ao-no-hako-season-2": {
-      "lastEpisodeId": "82716342",
-      "lastEpisodeNumber": "12",
-      "lastEpisodeTitle": "My Boyfriend Is...",
-      "lastNotifiedAt": "2026-12-27T08:25:51.735Z",
-      "seasonId": "82715728",
-      "seasonTitle": "Season 2",
-      "waitingNotifiedForEpisode": null,
-      "episodeOffset": 25,
-      "malMeanScore": 8.34,
-      "googleCalendarEvents": null,
-      "airingSchedule": {
-        "fetchedAt": "2026-12-27T08:25:51.735Z",
-        "episodes": {
-          "1": "2026-10-04T07:30:00.000Z",
-          "2": "2026-10-11T07:30:00.000Z",
-          "3": "2026-10-18T07:30:00.000Z",
-          "4": "2026-10-25T07:30:00.000Z",
-          "5": "2026-11-08T07:30:00.000Z",
-          "6": "2026-11-15T07:30:00.000Z",
-          "7": "2026-11-22T07:30:00.000Z",
-          "8": "2026-11-29T07:30:00.000Z",
-          "9": "2026-12-06T07:30:00.000Z",
-          "10": "2026-12-13T07:30:00.000Z",
-          "11": "2026-12-20T07:30:00.000Z",
-          "12": "2026-12-27T07:30:00.000Z"
-        }
-      },
-      "lastSnapshotEpisode": 12,
-      "officialSiteUrl": "https://aonohako-anime.com/",
-      "announcementCheckedAt": "2026-12-27T05:45:49.593Z",
-      "announcementReadAt": "2026-12-27T05:45:49.593Z",
-      "malScoreAlertedAt": "2026-12-27T08:25:51.735Z"
-    }
-  },
+  "shows": {},
   "meta": {
     "watchingDashboardMessageId": null,
-    "watchingDashboardMessageIds": {
-      "ao-no-hako-season-2": "1554207496888131635"
-    },
+    "watchingDashboardMessageIds": {},
     "disneyCookieAlertSentAt": "2026-07-27T16:30:34.187Z",
     "planToWatchAlerts": {
       "59873": {
@@ -759,9 +722,7 @@
         }
       ]
     },
-    "watchingDashboardHashes": {
-      "ao-no-hako-season-2": "2495896fa11a3060569ab2ccfc6b25e6607816b5"
-    },
+    "watchingDashboardHashes": {},
     "onHold": {
       "updatedAt": "2026-12-23T02:42:45.530Z",
       "entries": [
@@ -2080,9 +2041,7 @@
         65161
       ]
     },
-    "watchingDashboardScores": {
-      "ao-no-hako-season-2": "8.35"
-    },
+    "watchingDashboardScores": {},
     "returnCheckedAt": "2026-12-27T10:55:43.814Z",
     "returnAnnouncements": {
       "one-piece": {
