@@ -1,21 +1,3 @@
 {
-  "shows": [
-    {
-      "id": "ao-no-hako-season-2",
-      "title": "Ao no Hako Season 2",
-      "provider": "netflix",
-      "schedule": {
-        "mode": "finite",
-        "startAt": "2026-10-04T08:30:00.000Z",
-        "startEpisode": 1,
-        "episodeCount": 12,
-        "premiereBatchSize": 1
-      },
-      "netflixUrl": "https://www.netflix.com/title/81663323?shareUuid=2FE83D9D-BB1B-4DC7-A9D8-2B9ECBFCEFF0",
-      "netflixId": "81663323",
-      "malId": 61323,
-      "redditSearchTitle": "blue_box_season_2_ao_no_hako_season_2",
-      "titleEnglish": "Blue Box Season 2"
-    }
-  ]
+  "shows": []
 }
