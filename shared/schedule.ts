@@ -15,6 +15,7 @@ const CRON_INTERVAL_MS = 5 * 60 * 1000
 const WAITING_GRACE_MS = 15 * 60 * 1000
 const PTW_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 const RETURN_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
+const PLATFORMS_CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000
 
 function getPremiereBatchSize(schedule: ShowSchedule): number {
   return schedule.premiereBatchSize > 0 ? schedule.premiereBatchSize : 1
@@ -371,6 +372,18 @@ export function needsReturnCheck(
   }
 
   return now.getTime() - checkedMs >= RETURN_CHECK_INTERVAL_MS
+}
+
+/** Daily: new shows get their platforms, and week-old ones are refreshed. */
+export function needsPlatformsCheck(
+  state: StateFile,
+  now: Date = new Date()
+): boolean {
+  const checkedMs = Date.parse(state.meta?.platformsCheckedAt ?? '')
+  return (
+    Number.isNaN(checkedMs) ||
+    now.getTime() - checkedMs >= PLATFORMS_CHECK_INTERVAL_MS
+  )
 }
 
 export function hasOrphanedShows(shows: Show[], state: StateFile): boolean {

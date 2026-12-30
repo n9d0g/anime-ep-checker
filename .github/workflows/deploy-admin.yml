@@ -8,6 +8,7 @@ on:
     paths-ignore:
       - 'state.json'
       - 'shows.json'
+      - 'platforms.json'
 
 # Deploys run one at a time, in order, and are never cancelled partway, so a
 # released version is always the one live.

@@ -129,8 +129,10 @@ async function setup(shows: Show[], state: StateFile) {
         calendar: {},
         force: true,
         providers: fakeProviders(shows, fetchEpisode),
-        // Covered by announced-breaks.test.ts.
-        jobs: JOBS.filter((job) => job.name !== 'Announced breaks'),
+        // Covered by announced-breaks.test.ts and platforms.test.ts.
+        jobs: JOBS.filter(
+          (job) => job.name !== 'Announced breaks' && job.name !== 'Platforms'
+        ),
         ...options,
       })
     } finally {

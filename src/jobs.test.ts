@@ -36,6 +36,7 @@ function quietState(
     meta: {
       planToWatchCheckedAt: hoursBefore(now, 1),
       relatedAnimeCheckedAt: now,
+      platformsCheckedAt: hoursBefore(now, 1),
       redditUserFeeds: {
         'animecorner-site': {
           seenPostIds: ['t3_old'],
@@ -90,6 +91,7 @@ async function ranByCheck(
       alerts: createAlertRecorder(),
       dryRun: true,
       calendar: {},
+      platforms: { shows: {} },
     },
     stubbedJobs
   )
@@ -180,6 +182,13 @@ const SCENARIOS: Array<{
     due: ['Announced breaks'],
   },
   {
+    name: 'platforms a day old',
+    now: '2026-10-22T12:00:00.000Z',
+    state: (now) =>
+      quietState(now, { platformsCheckedAt: hoursBefore(now, 24) }),
+    due: ['Platforms'],
+  },
+  {
     name: 'a removed show still in state',
     now: '2026-10-22T12:00:00.000Z',
     state: (now) => quietState(now, {}, { gone: showState({}) }),
@@ -248,6 +257,7 @@ test('piggyback jobs never make the gate run, and run on every check run', async
       alerts: createAlertRecorder(),
       dryRun: true,
       calendar: {},
+      platforms: { shows: {} },
     },
     jobs
   )

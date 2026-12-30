@@ -2,7 +2,7 @@
 
 - PR titles are conventional commits with a gitmoji shortcode (`feat: :sparkles: …`, `fix: :bug: …`, `chore: :wrench: …`). PRs are squash-merged, so the title becomes the commit the deploy reads to choose the next version and write the Release notes (ADR 0004). See the README's "CI, deploys and releases".
 - `pnpm check` and `pnpm test` touch nothing live. `pnpm episodes` is the real checker: it sends Discord alerts and writes `state.json`. Never run it, and never dispatch `check-episodes.yml`.
-- `state.json` belongs to the checker and the admin (ADR 0001); `shows.json` is admin data. Don't edit or commit either by hand.
+- `state.json` belongs to the checker and the admin (ADR 0001); `shows.json` is admin data; `platforms.json` is the checker's alone (ADR 0006). Don't edit or commit any of them by hand.
 - Admin UI uses shadcn/ui on Tailwind v4 (preflight on): primitives in `admin/components/ui`, styled with Tailwind classes. `admin/app/styles.css` is the one stylesheet: the tokens (`--bg`, `--panel`, `--accent`, …), their shadcn mappings, the `page-column` utility and a few element rules. Style new UI with classes, not new CSS there.
 - Check UI changes at phone (375px), tablet (820px) and desktop (1280px) widths. Below 900px is "phone or tablet" (the floating tab bar, drawers).
 - The Node version lives only in `.node-version` at the repo root. vite-plus reads it in the root and in `admin/`, and the workflows read it with `node-version-file`. To bump Node, change that file and nothing else. Keep it an exact version: a range resolves to the newest match at run time.
