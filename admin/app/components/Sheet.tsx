@@ -142,7 +142,7 @@ export const SHEET_SECTION_TITLE_CLASS =
   'm-0 text-[0.72rem] font-[650] tracking-[0.08em] text-(--text-secondary) uppercase'
 
 /** A form's fields in a sheet, stacked. */
-export const SHEET_FIELDS_CLASS = 'mt-3 grid gap-[14px]'
+export const SHEET_FIELDS_CLASS = 'mt-3 grid gap-5'
 
 /** A titled section of a sheet, e.g. Watch or Manage. */
 export function SheetSection({
