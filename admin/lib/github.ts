@@ -1,4 +1,5 @@
 import { normalizeShowProvider } from '@shared/shows'
+import type { PlatformsFile } from '@shared/platforms'
 import type { ShowsFile, StateFile } from '@shared/types'
 
 const GITHUB_API = 'https://api.github.com'
@@ -100,12 +101,14 @@ async function getRepoFileAtRef(path: string, ref: string) {
 export interface RepoFiles {
   'shows.json': ShowsFile
   'state.json': StateFile
+  'platforms.json': PlatformsFile
 }
 
 export type RepoPath = keyof RepoFiles
 
 const MISSING_FILE_DEFAULTS: Partial<RepoFiles> = {
   'state.json': { shows: {} },
+  'platforms.json': { shows: {} },
 }
 
 interface GitHubCommitResponse {
@@ -124,8 +127,8 @@ function normalizeRepoFile<P extends RepoPath>(
 }
 
 /**
- * A repo file at `ref`, typed and normalised: a missing state.json reads as
- * empty, a missing shows.json throws. The read and write paths both use it.
+ * A repo file at `ref`, typed and normalised: a missing state.json or
+ * platforms.json reads as empty, a missing shows.json throws. The read and write paths both use it.
  */
 async function readRepoFileAtRef<P extends RepoPath>(
   path: P,

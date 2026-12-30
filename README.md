@@ -406,6 +406,12 @@ The admin `GITHUB_TOKEN` PAT needs **Actions: Write** so that **Add break** and 
 
 Shows your MAL plan-to-watch list from `state.meta.planToWatch`, grouped into **Airing**, **Not yet aired**, and **Aired**. Use **Refresh** to fetch the latest list from MAL and save a new snapshot to `state.json`. The checker also refreshes this snapshot during its plan-to-watch alert pass.
 
+When you move a show to Watching, the form preselects Crunchyroll, Netflix or Disney+ (in that order) when the show is known to be there, and fills in the URL when it names the title. Old-style Crunchyroll links (`crunchyroll.com/naruto`) don't, so that URL is left for you to paste.
+
+### Platforms in the admin
+
+Rows on every list end with the logos of the show's [platforms](#platforms) in Canada, and its sheet has a button for each. On Watching and On hold, the provider comes first with your saved URL. A platform with no direct link opens TMDB's page of where to watch the show. Plan to watch can be filtered to one platform. `GET /api/platforms` reads them from `platforms.json`.
+
 ### Link previews and icons
 
 Pasting the admin's address into Notion, Slack or Discord shows a card with the title, the description and `admin/public/icons/og.png`. These come from the generic Open Graph and Twitter tags in [`admin/app/layout.tsx`](admin/app/layout.tsx), always on `https://anime.njil.dev` (`shared/admin-origin.ts`). The card names no shows and shows no progress: nothing behind the password gets out, and every page stays `noindex`.

@@ -7,6 +7,7 @@ import {
 } from '@/app/components/ListRow'
 import { ScheduleChipBadge } from '@/app/components/ScheduleChipBadge'
 import type { AniListMedia } from '@/lib/anilist'
+import type { Platform } from '@shared/platforms'
 import type { DisplayRow } from '@/app/components/useWatchingShows'
 import { MAL_DOWN_MESSAGE } from '@/lib/watching'
 
@@ -16,11 +17,13 @@ import { MAL_DOWN_MESSAGE } from '@/lib/watching'
 export function ShowRow({
   displayRow,
   art,
+  platforms,
   onOpen,
 }: {
   displayRow: DisplayRow
   /** The show's AniList banner and cover, once known. */
   art: AniListMedia | null
+  platforms: Platform[]
   onOpen: () => void
 }) {
   const { row, index, view } = displayRow
@@ -45,6 +48,7 @@ export function ShowRow({
           </>
         ) : null
       }
+      platforms={platforms}
       secondaryMeta={view.behindEpisodeLine}
       trailing={
         <ListRowCount

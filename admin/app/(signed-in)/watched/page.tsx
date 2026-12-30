@@ -13,7 +13,10 @@ import { SegmentedControl } from '@/app/components/SegmentedControl'
 import { PtwListSkeleton } from '@/app/components/ListSkeleton'
 import { SheetSection } from '@/app/components/Sheet'
 import { useToast } from '@/app/components/Toast'
+import { PlatformsSection } from '@/app/components/Platforms'
 import { useAniListMedia } from '@/app/components/useAniListMedia'
+import { usePlatforms } from '@/app/components/usePlatforms'
+import type { ShowPlatforms } from '@shared/platforms'
 import { useCachedResource } from '@/app/components/useCachedResource'
 import { useHashScrollHighlight } from '@/app/components/useHashScrollHighlight'
 import { apiFetch } from '@/lib/api-fetch'
@@ -81,12 +84,17 @@ function WatchedSheet({
   entry,
   producers,
   fullCoverUrl,
+  platforms,
+  platformsLoaded,
   onClose,
 }: {
   entry: WatchedEntry
   /** From AniList; empty until it answers. */
   producers: string[]
   fullCoverUrl: string | null | undefined
+  /** The platforms the checker found; null when not looked up. */
+  platforms: ShowPlatforms | null
+  platformsLoaded: boolean
   onClose: () => void
 }) {
   const finished = formatMalDate(entry.finishedAt)
@@ -137,6 +145,7 @@ function WatchedSheet({
       <SheetSection title="Your list">
         <AnimeFactList facts={yours} />
       </SheetSection>
+      <PlatformsSection found={platforms} loaded={platformsLoaded} />
       <SheetSection title="About">
         <AnimeFacts
           malId={entry.malId}
@@ -152,10 +161,12 @@ function WatchedSheet({
 function WatchedRow({
   entry,
   bannerUrl,
+  platforms,
   onOpen,
 }: {
   entry: WatchedEntry
   bannerUrl: string | null | undefined
+  platforms: ShowPlatforms | undefined
   onOpen: () => void
 }) {
   const date = entry.finishedAt
@@ -170,6 +181,7 @@ function WatchedRow({
       titleEnglish={entry.titleEnglish}
       bannerUrl={bannerUrl}
       coverUrl={entry.coverUrl}
+      platforms={platforms?.platforms.map((item) => item.platform)}
       meta={
         <ListRowMetaText>
           {[date ? `Finished ${date}` : null, formatEpisodes(entry)]
@@ -195,6 +207,7 @@ function WatchedRow({
 
 export default function WatchedPage() {
   const toast = useToast()
+  const platforms = usePlatforms()
   const watched = useCachedResource({
     cacheKey: cacheKeys.watched,
     fetch: fetchWatchedList,
@@ -298,6 +311,7 @@ export default function WatchedPage() {
                       key={entry.malId}
                       entry={entry}
                       bannerUrl={aniList(entry.malId)?.bannerUrl}
+                      platforms={platforms.shows[entry.malId]}
                       onOpen={() => setOpenId(entry.malId)}
                     />
                   ))}
@@ -309,6 +323,7 @@ export default function WatchedPage() {
                       key={entry.malId}
                       entry={entry}
                       bannerUrl={aniList(entry.malId)?.bannerUrl}
+                      platforms={platforms.shows[entry.malId]}
                       onOpen={() => setOpenId(entry.malId)}
                     />
                   ))}
@@ -328,6 +343,8 @@ export default function WatchedPage() {
           entry={openEntry}
           producers={aniList(openEntry.malId)?.producers ?? []}
           fullCoverUrl={aniList(openEntry.malId)?.fullCoverUrl}
+          platforms={platforms.shows[openEntry.malId] ?? null}
+          platformsLoaded={platforms.loaded}
           onClose={() => setOpenId(null)}
         />
       ) : null}
