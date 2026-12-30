@@ -23,6 +23,7 @@ export default defineConfig({
       // Written by the checker and the admin (ADR 0001), never by hand.
       'state.json',
       'shows.json',
+      'platforms.json',
     ],
   },
   // The pre-commit hook (.vite-hooks/pre-commit) fixes what it can in staged files.

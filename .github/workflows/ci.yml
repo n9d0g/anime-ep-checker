@@ -6,6 +6,7 @@ on:
     # The checker's state commits change nothing to check.
     paths-ignore:
       - 'state.json'
+      - 'platforms.json'
 
 # A new push to the same pull request cancels the older run.
 concurrency:

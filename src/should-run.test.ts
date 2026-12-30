@@ -62,6 +62,7 @@ function makeState(
       planToWatchCheckedAt: new Date(
         new Date(now).getTime() - 60 * 60 * 1000
       ).toISOString(),
+      platformsCheckedAt: now,
       redditUserFeeds: FEEDS,
       ...sentKarmaRanking(now),
       ...meta,

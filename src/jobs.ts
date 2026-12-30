@@ -14,6 +14,7 @@ import { syncKarmaRanking } from './karma-ranking.ts'
 import { syncMalScoreAlerts } from './mal-score.ts'
 import { syncMalStatusAlerts } from './mal-status.ts'
 import { syncPlanToWatchAlerts } from './plan-to-watch.ts'
+import { syncPlatforms } from './platforms.ts'
 import {
   planRankingPostCheck,
   syncRedditUserFeeds,
@@ -29,9 +30,11 @@ import {
 import {
   hasOrphanedShows,
   needsPlanToWatchCheck,
+  needsPlatformsCheck,
   needsRelatedAnimeCheck,
   needsReturnCheck,
 } from '../shared/schedule.ts'
+import type { PlatformsFile } from '../shared/platforms.ts'
 import type { Show, StateFile } from '../shared/types.ts'
 
 /** What a due rule reads. */
@@ -50,6 +53,8 @@ export interface RunContext extends DueContext {
   alerts: Alerts
   dryRun: boolean
   calendar: GoogleCalendarConfig
+  /** platforms.json; the Platforms job updates it in place. */
+  platforms: PlatformsFile
 }
 
 export interface JobResult {
@@ -169,6 +174,17 @@ export const JOBS: Job[] = [
       ),
     run: ({ shows, state, alerts, now }) =>
       syncAnnouncedBreaks({ shows, state, alerts, now }),
+  }),
+  dueJob({
+    name: 'Platforms',
+    reason: 'Platforms check is due (24h cadence).',
+    /**
+     * Daily. Force doesn't run it: the admin forces a check on every show
+     * edit, and this downloads the 7.6 MB MAL-to-TMDB list.
+     */
+    due: ({ state, now }) => needsPlatformsCheck(state, now),
+    run: ({ shows, state, platforms, now, dryRun }) =>
+      syncPlatforms({ shows, state, platforms, now, dryRun }),
   }),
   dueJob({
     name: 'Removed show cleanup',

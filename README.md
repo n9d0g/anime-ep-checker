@@ -142,6 +142,7 @@ Discord is **outbound only** (checker posts alerts and updates `#watching`). You
 | `DISCORD_DEPLOY_WEBHOOK_URL`  | Webhook for a separate **deploy** Discord channel; also gets GitHub outage posts (§2b)                                      |
 | `REDDIT_CLIENT_ID`            | Reddit “script” app client ID (user post alerts; see [Reddit user post alerts](#reddit-user-post-alerts))                   |
 | `REDDIT_CLIENT_SECRET`        | Reddit app secret                                                                                                           |
+| `TMDB_READ_TOKEN`             | TMDB **API Read Access Token** (themoviedb.org → Settings → API), for each show's [platforms](#platforms)                   |
 | `PUSH_TRIGGER_SECRET`         | Same value as the admin Worker's `PUSH_TRIGGER_SECRET`; lets drops update the App badge (see [App badge](#app-badge))       |
 
 The workflow uses the default `GITHUB_TOKEN` to commit `state.json` updates.
@@ -323,6 +324,16 @@ Once per day (or whenever a tracked show is in its drop window), the checker fet
 
 MAL is supposed to notify you when new related entries (sequels, spin-offs, etc.) are added to anime on your list, but it doesn't reliably. Once a week on **Sunday (Eastern)**, the checker fetches your MAL **completed** list (the admin **Watched** page), looks up each title's `related_anime` (about 1 request per second to respect MAL's undocumented rate limits), and posts a Discord alert for any related entry that wasn't there the previous week. Related titles already on your MAL list, and `character` / `other` relations, are skipped. The first check for each title baselines it without alerting. Seen IDs are stored in `state.meta.relatedAnimeSeen`. If MAL responds with **429** or **403** (rate limited), the run stops immediately, posts a Discord notice, and leaves unchecked titles for next Sunday. This pass ignores forced runs, so editing shows in the admin doesn't trigger extra MAL calls.
 
+### Platforms
+
+The checker finds which **platforms** carry each show on your four lists in Canada, for the admin to show ([ADR 0006](docs/adr/0006-platforms-from-tmdb-and-anilist.md)):
+
+- **When:** once a day for shows it hasn't looked up yet; every show is looked up again weekly.
+- **Sources:** TMDB (JustWatch data) says which subscriptions include the show in Canada, for its season when TMDB has one, else the whole series. [Fribb/anime-lists](https://github.com/Fribb/anime-lists) matches MAL IDs to TMDB, and AniList has the links. A show the list can't match uses AniList's platforms.
+- **Platforms:** Crunchyroll, Netflix, Disney+, Prime Video and HIDIVE. Amazon add-on channels count as the service itself; renting, buying and free-with-ads don't count.
+- **Saved to:** `platforms.json`, committed with `state.json`. A lookup that fails keeps the last known platforms and is tried again the next day.
+- **Setup:** needs the `TMDB_READ_TOKEN` secret; without it the check is skipped.
+
 ### Google Calendar sync
 
 The checker mirrors upcoming drops to a Google Calendar (your **Anime Drops** calendar):
@@ -365,7 +376,7 @@ Local secrets live in `.env` (root checker, see [`.env.example`](.env.example)) 
 ## CI, deploys and releases
 
 - **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) calls [n9d0g/baseline](https://github.com/n9d0g/baseline)'s shared workflow on every pull request to `main` (not when only `state.json` changes): `pnpm check`, `pnpm test`, then it records the tested code.
-- **Deploys:** every push to `main` except data-only commits (`state.json`, `shows.json`) runs [`.github/workflows/deploy-admin.yml`](.github/workflows/deploy-admin.yml), one at a time and never cancelled: check and test (skipped when the PR's CI already tested the same code), version, build, `vinext-cloudflare deploy`, release, and a Discord message to `DISCORD_DEPLOY_WEBHOOK_URL`. The steps other than the build and the deploy are n9d0g/baseline's shared actions.
+- **Deploys:** every push to `main` except data-only commits (`state.json`, `shows.json`, `platforms.json`) runs [`.github/workflows/deploy-admin.yml`](.github/workflows/deploy-admin.yml), one at a time and never cancelled: check and test (skipped when the PR's CI already tested the same code), version, build, `vinext-cloudflare deploy`, release, and a Discord message to `DISCORD_DEPLOY_WEBHOOK_URL`. The steps other than the build and the deploy are n9d0g/baseline's shared actions.
 - **The checker** has its own workflow, [`.github/workflows/check-episodes.yml`](.github/workflows/check-episodes.yml), dispatched by the external cron ([Reliable polling](#reliable-polling)).
 
 ### Releases
@@ -409,6 +420,7 @@ The art in `admin/public/icons/icon-512.png` (also `icon-180.png` and `icon-192.
 | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
 | [`shows.json`](shows.json)                                                     | Tracked series + weekly schedules                                                                             |
 | [`state.json`](state.json)                                                     | Last notified episode per show                                                                                |
+| [`platforms.json`](platforms.json)                                             | Each show's platforms in Canada                                                                               |
 | [`src/check.ts`](src/check.ts)                                                 | Main checker CLI                                                                                              |
 | [`shared/schedule.ts`](shared/schedule.ts)                                     | Expected drop times + drop windows                                                                            |
 | [`shared/`](shared/)                                                           | Pure modules imported by both the checker and the admin (types, provider URLs, watch URLs, Reddit search URL) |
@@ -429,6 +441,7 @@ The art in `admin/public/icons/icon-512.png` (also `icon-180.png` and `icon-192.
 | [`src/plan-to-watch.ts`](src/plan-to-watch.ts)                                 | MAL plan-to-watch airing alerts                                                                               |
 | [`src/related-anime.ts`](src/related-anime.ts)                                 | Weekly MAL related anime (sequel etc.) alerts                                                                 |
 | [`src/karma-ranking.ts`](src/karma-ranking.ts)                                 | Weekly r/anime karma ranking alert (AnimeKarmaList)                                                           |
+| [`src/platforms.ts`](src/platforms.ts)                                         | Daily lookup of each show's platforms in Canada (TMDB + AniList)                                              |
 | [`src/jobs.ts`](src/jobs.ts)                                                   | The checker's jobs: one due rule each, shared by the gate and the check                                       |
 | [`src/should-run.ts`](src/should-run.ts)                                       | Cheap gate for Actions (sparse checkout, no package install)                                                  |
 | [`admin/`](admin/)                                                             | Cloudflare CMS (vinext)                                                                                       |

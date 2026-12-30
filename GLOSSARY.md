@@ -52,6 +52,16 @@ The move from Plan to watch to Watching.
 The move from Watching to Watched, with a score.
 _Avoid_: Complete (except as MyAnimeList's own status name)
 
+### Streaming
+
+**Provider**:
+The one streaming service the checker watches for a show's drops. You choose it by hand.
+_Avoid_: Platform (that's any service carrying the show)
+
+**Platform**:
+A streaming service whose subscription includes a show in Canada, whether or not the checker watches it there. Renting or buying doesn't count. A show can have several, or none known; a show's provider is always one of its platforms.
+_Avoid_: Provider, streaming service, streamer
+
 ### Schedule
 
 **Drop**:
