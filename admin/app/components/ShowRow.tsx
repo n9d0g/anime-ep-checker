@@ -11,7 +11,7 @@ import type { Platform } from '@shared/platforms'
 import type { DisplayRow } from '@/app/components/useWatchingShows'
 import { MAL_DOWN_MESSAGE } from '@/lib/watching'
 
-// One show in the Watching list: the shared row with the provider dot, the
+// One show in the Watching list: the shared row with the
 // schedule chip and next drop, the latest episode's title while behind, and
 // the episode badge.
 export function ShowRow({
@@ -35,7 +35,6 @@ export function ShowRow({
       id={show.id ? `show-${show.id}` : undefined}
       title={show.title || `Show ${index + 1}`}
       titleEnglish={show.titleEnglish}
-      providerClass={view.providerDotClass}
       bannerUrl={art?.bannerUrl}
       coverUrl={art?.coverUrl}
       meta={
