@@ -506,19 +506,6 @@
           "numEpisodes": null
         },
         {
-          "malId": 63139,
-          "title": "Sakamoto Days 2nd Season",
-          "titleEnglish": "Sakamoto Days Season 2",
-          "status": "not_yet_aired",
-          "startDate": "2027-01-19",
-          "broadcast": {
-            "dayOfWeek": "tuesday",
-            "startTime": "00:00"
-          },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1247/162248l.jpg",
-          "numEpisodes": null
-        },
-        {
           "malId": 63816,
           "title": "Sousou no Frieren: Ougonkyou-hen",
           "titleEnglish": "Frieren: Beyond Journey's End - Golden Land Arc",

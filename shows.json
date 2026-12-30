@@ -47,6 +47,22 @@
       "seriesId": "G1XHJV08M",
       "malId": 59928,
       "titleEnglish": "Spice and Wolf: Merchant Meets the Wise Wolf Season 2"
+    },
+    {
+      "id": "sakamoto-days-2nd-season",
+      "title": "Sakamoto Days 2nd Season",
+      "provider": "netflix",
+      "schedule": {
+        "mode": "ongoing",
+        "startAt": "2027-01-18T16:00:00.000Z",
+        "startEpisode": 1,
+        "episodeCount": null,
+        "premiereBatchSize": 1
+      },
+      "netflixUrl": "https://www.netflix.com/title/81663325",
+      "netflixId": "81663325",
+      "malId": 63139,
+      "titleEnglish": "Sakamoto Days Season 2"
     }
   ]
 }
