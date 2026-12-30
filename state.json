@@ -46,9 +46,9 @@
         "reason": "upcoming"
       }
     },
-    "planToWatchCheckedAt": "2026-12-30T03:15:46.982Z",
+    "planToWatchCheckedAt": "2026-12-30T14:05:55.565Z",
     "planToWatch": {
-      "updatedAt": "2026-12-23T02:43:55.845Z",
+      "updatedAt": "2026-12-30T14:05:55.565Z",
       "entries": [
         {
           "malId": 63794,
@@ -58,6 +58,16 @@
           "startDate": null,
           "broadcast": null,
           "coverUrl": "https://cdn.myanimelist.net/images/anime/1052/159561l.jpg",
+          "numEpisodes": null
+        },
+        {
+          "malId": 65973,
+          "title": "Ao no Hako Season 3",
+          "titleEnglish": "Blue Box Season 3",
+          "status": "not_yet_aired",
+          "startDate": null,
+          "broadcast": null,
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1072/162478l.jpg",
           "numEpisodes": null
         },
         {
@@ -83,7 +93,7 @@
             "dayOfWeek": "friday",
             "startTime": "00:55"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1190/93472l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1190/93472l.jpg",
           "numEpisodes": 24
         },
         {
@@ -137,7 +147,7 @@
             "dayOfWeek": "friday",
             "startTime": "00:55"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/10/77957l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/10/77957l.jpg",
           "numEpisodes": 12
         },
         {
@@ -195,7 +205,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1080/160492l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1080/160492l.webp",
           "numEpisodes": null
         },
         {
@@ -228,7 +238,7 @@
             "dayOfWeek": "sunday",
             "startTime": "01:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1902/129579l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1902/129579l.jpg",
           "numEpisodes": 12
         },
         {
@@ -248,7 +258,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-05",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1068/161422l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1068/161422l.jpg",
           "numEpisodes": 1
         },
         {
@@ -284,7 +294,7 @@
             "dayOfWeek": "saturday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1160/122627l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1160/122627l.webp",
           "numEpisodes": 13
         },
         {
@@ -294,7 +304,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1477/160682l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1477/160682l.jpg",
           "numEpisodes": 1
         },
         {
@@ -307,7 +317,7 @@
             "dayOfWeek": "wednesday",
             "startTime": "21:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1784/106428l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1784/106428l.jpg",
           "numEpisodes": 12
         },
         {
@@ -343,7 +353,7 @@
             "dayOfWeek": "sunday",
             "startTime": "22:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1755/159708l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1755/159708l.webp",
           "numEpisodes": 12
         },
         {
@@ -356,7 +366,7 @@
             "dayOfWeek": "friday",
             "startTime": "23:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1892/158854l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1122/162496l.webp",
           "numEpisodes": null
         },
         {
@@ -442,7 +452,7 @@
             "dayOfWeek": "sunday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1442/162165l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1442/162165l.jpg",
           "numEpisodes": null
         },
         {
@@ -544,7 +554,7 @@
             "dayOfWeek": "wednesday",
             "startTime": "22:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1901/162064l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1901/162064l.jpg",
           "numEpisodes": 12
         },
         {
@@ -563,7 +573,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1420/162226l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1420/162226l.webp",
           "numEpisodes": 1
         },
         {
@@ -608,7 +618,17 @@
           "status": "not_yet_aired",
           "startDate": "2027-07",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1803/154473l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1905/162288l.jpg",
+          "numEpisodes": null
+        },
+        {
+          "malId": 65815,
+          "title": "Tensei shitara Slime Datta Ken 4th Season Part 3",
+          "titleEnglish": "That Time I Got Reincarnated as a Slime Season 4 Part 3",
+          "status": "not_yet_aired",
+          "startDate": "2028-04",
+          "broadcast": null,
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1591/162289l.jpg",
           "numEpisodes": null
         },
         {
@@ -628,7 +648,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-04",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1261/160258l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1573/162287l.jpg",
           "numEpisodes": null
         },
         {
@@ -697,7 +717,7 @@
             "dayOfWeek": "friday",
             "startTime": "00:55"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1864/93518l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1864/93518l.jpg",
           "numEpisodes": 11
         },
         {
