@@ -15,6 +15,22 @@
       "seriesId": "GDKHZEP8W",
       "malId": 58934,
       "titleEnglish": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc"
+    },
+    {
+      "id": "sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tens",
+      "title": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru Season 2",
+      "provider": "crunchyroll",
+      "schedule": {
+        "mode": "ongoing",
+        "startAt": "2027-01-13T14:30:00.000Z",
+        "startEpisode": 1,
+        "episodeCount": null,
+        "premiereBatchSize": 1
+      },
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GMEHME55K/the-worlds-finest-assassin-gets-reincarnated-in-another-world-as-an-aristocrat",
+      "seriesId": "GMEHME55K",
+      "malId": 56732,
+      "titleEnglish": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2"
     }
   ]
 }
