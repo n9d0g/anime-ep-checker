@@ -21,6 +21,7 @@ import { Field, FieldDescription } from '@/components/ui/field'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { cn } from '@/components/ui/utils'
 
 function providerUrlField(provider: ShowProvider): {
   key: 'crunchyrollUrl' | 'netflixUrl' | 'disneyUrl'
@@ -200,7 +201,12 @@ export function MoveToWatchingSheet({
               )}
             </Field>
 
-            <div className="field-row field-row-2">
+            <div
+              className={cn(
+                'grid items-start gap-x-3 gap-y-5',
+                form.schedule.mode === 'finite' && 'min-[480px]:grid-cols-2'
+              )}
+            >
               <Field>
                 <Label htmlFor="ptw-watch-start-ep">
                   Episode on start date

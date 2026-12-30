@@ -11,7 +11,7 @@ function Field({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="field"
-      className={cn('grid min-w-0 gap-[0.35rem]', className)}
+      className={cn('grid min-w-0 gap-2', className)}
       {...props}
     />
   )
@@ -23,7 +23,7 @@ function FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {
     <p
       data-slot="field-description"
       className={cn(
-        'mt-[0.2rem] text-[0.78rem] leading-[1.4] font-normal tracking-normal text-(--hint) normal-case [&_strong]:text-foreground',
+        'text-[0.8125rem] leading-[1.4] font-normal text-(--text-secondary) [&_strong]:text-foreground',
         className
       )}
       {...props}

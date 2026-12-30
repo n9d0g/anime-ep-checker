@@ -162,11 +162,7 @@ export function ShowEditForm({
             }
             required
           />
-          {startHint ? (
-            <FieldDescription className="schedule-start-hint">
-              {startHint}
-            </FieldDescription>
-          ) : null}
+          {startHint ? <FieldDescription>{startHint}</FieldDescription> : null}
         </Field>
 
         <Field>

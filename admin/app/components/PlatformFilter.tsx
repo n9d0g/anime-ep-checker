@@ -5,7 +5,10 @@ import { PLATFORM_LABELS } from '@/lib/platforms'
 import type { Platform } from '@shared/platforms'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
-/** All, or one platform. A phone has room for the logos only. */
+/**
+ * All, or one platform. A phone has room for the logos only; with names, each
+ * button is as wide as its name needs.
+ */
 export function PlatformFilter({
   value,
   platforms,
@@ -32,6 +35,7 @@ export function PlatformFilter({
           value={platform}
           aria-label={PLATFORM_LABELS[platform]}
           title={PLATFORM_LABELS[platform]}
+          className="px-2 whitespace-nowrap min-[700px]:flex-auto"
         >
           <PlatformLogo platform={platform} decorative />
           <span className="hidden min-[700px]:inline">
