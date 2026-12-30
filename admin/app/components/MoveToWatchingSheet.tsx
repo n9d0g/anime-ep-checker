@@ -14,6 +14,7 @@ import {
   unknownWatchFieldLabels,
   watchFormDefaults,
 } from '@/lib/ptw-watch'
+import type { ShowPlatforms } from '@shared/platforms'
 import type { PlanToWatchSnapshotEntry, ShowProvider } from '@shared/types'
 import type { ShowFormValues } from '@/lib/types'
 import { Field, FieldDescription } from '@/components/ui/field'
@@ -66,24 +67,32 @@ function formatUnknownList(labels: string[]): string {
 // from the Watching inbox.
 export function MoveToWatchingSheet({
   entry,
+  platforms,
   submitting,
   onClose,
   onSubmit,
 }: {
   entry: PlanToWatchSnapshotEntry
+  /** Known platforms, to preselect the provider; null when not looked up. */
+  platforms: ShowPlatforms | null
   submitting: boolean
   onClose: () => void
   onSubmit: (values: ShowFormValues) => void
 }) {
   const [form, setForm] = useState<ShowFormValues>(() =>
-    watchFormDefaults(entry)
+    watchFormDefaults(entry, platforms)
   )
 
+  // Not on `platforms`: they can reload while you're filling the form in.
   useEffect(() => {
-    setForm(watchFormDefaults(entry))
+    setForm(watchFormDefaults(entry, platforms))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entry])
 
-  const unknownLabels = useMemo(() => unknownWatchFieldLabels(entry), [entry])
+  const unknownLabels = useMemo(
+    () => unknownWatchFieldLabels(entry, platforms),
+    [entry, platforms]
+  )
   const startKnown = hasKnownStartAt(entry)
   const episodeCountKnown = hasKnownEpisodeCount(entry)
   const urlField = providerUrlField(form.provider)
@@ -118,8 +127,9 @@ export function MoveToWatchingSheet({
     >
       <SheetSection title="Setup">
         <FieldDescription>
-          Fill in {formatUnknownList(unknownLabels)}. Known details from
-          MyAnimeList are already filled in.
+          {unknownLabels.length > 0
+            ? `Fill in ${formatUnknownList(unknownLabels)}. Known details are already filled in.`
+            : 'Everything is filled in from what’s known. Check it before moving.'}
         </FieldDescription>
         <form
           onSubmit={(event) => {

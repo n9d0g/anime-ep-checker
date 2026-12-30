@@ -10,6 +10,7 @@ import {
   SheetActions,
   SheetSection,
 } from '@/app/components/Sheet'
+import { PlatformsSection } from '@/app/components/Platforms'
 import { ProviderDot } from '@/app/components/ListRow'
 import { ScheduleChipBadge } from '@/app/components/ScheduleChipBadge'
 import { ShowEditForm } from '@/app/components/ShowEditForm'
@@ -23,6 +24,7 @@ import { formatMalDate } from '@/lib/anime-format'
 import { describeBreak } from '@/lib/schedule-break'
 import { formScheduleToSchedule, MAL_DOWN_MESSAGE } from '@/lib/watching'
 import { getOfficialNewsUrl } from '@shared/shows'
+import type { ShowPlatforms } from '@shared/platforms'
 import type { ShowProvider } from '@shared/types'
 import { FieldDescription } from '@/components/ui/field'
 import { Button } from '@/components/ui/button'
@@ -47,6 +49,8 @@ const STEPPER_BUTTON_CLASS =
 export function ShowSheet({
   displayRow,
   art,
+  platforms,
+  platformsLoaded,
   episodeStatus,
   completingShow,
   holding,
@@ -65,6 +69,9 @@ export function ShowSheet({
   displayRow: DisplayRow
   /** The show's AniList art, for the cover up top. */
   art: AniListMedia | null
+  /** The platforms the checker found; null when not looked up. */
+  platforms: ShowPlatforms | null
+  platformsLoaded: boolean
   episodeStatus: EpisodeSaveStatus
   completingShow: boolean
   holding: boolean
@@ -261,6 +268,14 @@ export function ShowSheet({
             <FieldDescription>{MAL_DOWN_MESSAGE}</FieldDescription>
           ) : null}
         </SheetSection>
+      ) : null}
+
+      {show.id ? (
+        <PlatformsSection
+          found={platforms}
+          loaded={platformsLoaded}
+          own={{ provider: show.provider, url: view.watchUrl }}
+        />
       ) : null}
 
       {show.id ? (

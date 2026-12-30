@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/components/ui/utils'
+import { PlatformMarks } from '@/app/components/Platforms'
+import type { Platform } from '@shared/platforms'
 import {
   ROW_TITLE_CLASS,
   ShowTitleDisplay,
@@ -78,6 +80,7 @@ export function ListRow({
   bannerUrl,
   coverUrl,
   meta,
+  platforms = [],
   secondaryMeta,
   trailing,
   onOpen,
@@ -91,6 +94,8 @@ export function ListRow({
   bannerUrl?: string | null
   coverUrl?: string | null
   meta?: ReactNode
+  /** Shown as logos at the end of the `meta` line. */
+  platforms?: Platform[]
   /** A second, muted detail line under `meta`, cut off with an ellipsis. */
   secondaryMeta?: ReactNode
   trailing?: ReactNode
@@ -154,9 +159,16 @@ export function ListRow({
             )}
             subtitleClassName={art ? ART_TEXT_CLASS : undefined}
             belowSubtitle={
-              meta || secondaryMeta ? (
+              meta || secondaryMeta || platforms.length > 0 ? (
                 <>
-                  {meta ? <span className={lineClass}>{meta}</span> : null}
+                  {meta || platforms.length > 0 ? (
+                    <span className={lineClass}>
+                      {meta}
+                      {platforms.length > 0 ? (
+                        <PlatformMarks platforms={platforms} />
+                      ) : null}
+                    </span>
+                  ) : null}
                   {secondaryMeta ? (
                     <span
                       className={cn(
