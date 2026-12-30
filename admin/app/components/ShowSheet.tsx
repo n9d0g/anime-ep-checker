@@ -11,7 +11,6 @@ import {
   SheetSection,
 } from '@/app/components/Sheet'
 import { PlatformsSection } from '@/app/components/Platforms'
-import { ProviderDot } from '@/app/components/ListRow'
 import { ScheduleChipBadge } from '@/app/components/ScheduleChipBadge'
 import { ShowEditForm } from '@/app/components/ShowEditForm'
 import { SheetCover } from '@/app/components/SheetCover'
@@ -155,7 +154,6 @@ export function ShowSheet({
               'flex flex-wrap items-center gap-[0.45rem]'
             )}
           >
-            <ProviderDot providerClass={view.providerDotClass} />
             {PROVIDER_LABELS[show.provider]}
             {view.chip ? <ScheduleChipBadge chip={view.chip} /> : null}
             <span

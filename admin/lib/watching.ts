@@ -14,7 +14,7 @@ import {
   formatEasternDateTime,
   fromDatetimeLocalValue,
 } from './time'
-import type { Show, ShowProvider, ShowSchedule } from '@shared/types'
+import type { Show, ShowSchedule } from '@shared/types'
 import type { ShowFormValues, ShowStateSummary } from './types'
 
 export const MAL_DOWN_MESSAGE =
@@ -52,13 +52,6 @@ export function showRowValues(rows: ShowRow[]): ShowFormValues[] {
 
 export function serializeShows(shows: ShowFormValues[]): string {
   return JSON.stringify(shows)
-}
-
-/** The provider's colour, as a background class for its dot or bar. */
-export function providerDotClass(provider: ShowProvider): string {
-  if (provider === 'netflix') return 'bg-(--provider-nf)'
-  if (provider === 'disney') return 'bg-(--provider-disney)'
-  return 'bg-(--provider-cr)'
 }
 
 export function formScheduleToSchedule(show: ShowFormValues): ShowSchedule {
@@ -320,7 +313,6 @@ function getUpcomingDrops(
 }
 
 export interface ShowViewModel {
-  providerDotClass: string
   // "Ep 3 · in 2d · Wed 11:00 AM ET" under the title.
   nextDropLine: string | null
   // The row's one schedule state (announced break, still waiting, ...).
@@ -374,7 +366,6 @@ export function buildShowViewModel(
   }
 
   return {
-    providerDotClass: providerDotClass(show.provider),
     nextDropLine,
     chip: getScheduleChip(schedule, liveState, now),
     upcomingDrops: getUpcomingDrops(

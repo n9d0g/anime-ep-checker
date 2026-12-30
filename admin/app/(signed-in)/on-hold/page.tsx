@@ -30,7 +30,6 @@ import {
   formatShortDate,
   formatUpdatedAgo,
 } from '@/lib/time'
-import { providerDotClass } from '@/lib/watching'
 import { getShowWatchUrl } from '@shared/shows'
 import { Field, FieldDescription } from '@/components/ui/field'
 import { Button } from '@/components/ui/button'
@@ -371,9 +370,6 @@ export default function OnHoldPage() {
               id={`show-${entry.show.id}`}
               title={entry.show.title || entry.show.id}
               titleEnglish={entry.show.titleEnglish}
-              providerClass={providerDotClass(
-                entry.show.provider ?? 'crunchyroll'
-              )}
               bannerUrl={aniList(entry.show.malId)?.bannerUrl}
               coverUrl={aniList(entry.show.malId)?.coverUrl}
               meta={
