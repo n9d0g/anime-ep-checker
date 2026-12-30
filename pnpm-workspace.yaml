@@ -2,7 +2,7 @@ packages:
   - admin
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vite-plus: 1.8.0
+  vite-plus: 1.12.0
 overrides:
   vite@*: 'catalog:'
   # Security fixes upstream packages pin past: Cloudflare's tooling (ws) and
