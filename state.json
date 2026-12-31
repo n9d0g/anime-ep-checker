@@ -2,7 +2,12 @@
   "shows": {},
   "meta": {
     "watchingDashboardMessageId": null,
-    "watchingDashboardMessageIds": {},
+    "watchingDashboardMessageIds": {
+      "mashle-sanma-taisou-shinkakusha-saishuu-shiken-h": "1588153709034999901",
+      "sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tens": "1588153717771870300",
+      "ookami-to-koushinryou-merchant-meets-the-wise-wo": "1588153725233668107",
+      "sakamoto-days-2nd-season": "1588153733244522611"
+    },
     "disneyCookieAlertSentAt": "2026-07-27T16:30:34.187Z",
     "planToWatchAlerts": {
       "59873": {
@@ -690,7 +695,12 @@
         }
       ]
     },
-    "watchingDashboardHashes": {},
+    "watchingDashboardHashes": {
+      "mashle-sanma-taisou-shinkakusha-saishuu-shiken-h": "76df14fae988bbabaa870ad17a45dfc33c050915",
+      "sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tens": "e7d12584ee49b09e52428fd9e5fd31a2aa9ee007",
+      "ookami-to-koushinryou-merchant-meets-the-wise-wo": "3b1c9d353fa1b690a3de78703fa7a624cff2a038",
+      "sakamoto-days-2nd-season": "042271b0d782e296f2768947d5bb87fb3e93e47c"
+    },
     "onHold": {
       "updatedAt": "2026-12-23T02:42:45.530Z",
       "entries": [
@@ -2009,8 +2019,13 @@
         65161
       ]
     },
-    "watchingDashboardScores": {},
-    "returnCheckedAt": "2026-12-30T11:10:56.975Z",
+    "watchingDashboardScores": {
+      "mashle-sanma-taisou-shinkakusha-saishuu-shiken-h": "—",
+      "sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tens": "—",
+      "ookami-to-koushinryou-merchant-meets-the-wise-wo": "—",
+      "sakamoto-days-2nd-season": "—"
+    },
+    "returnCheckedAt": "2026-12-31T11:15:47.910Z",
     "returnAnnouncements": {
       "one-piece": {
         "returnsOn": "2027-02-04",
