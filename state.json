@@ -51,9 +51,9 @@
         "reason": "upcoming"
       }
     },
-    "planToWatchCheckedAt": "2026-12-30T14:05:55.565Z",
+    "planToWatchCheckedAt": "2026-12-31T14:10:50.916Z",
     "planToWatch": {
-      "updatedAt": "2026-12-30T14:05:55.565Z",
+      "updatedAt": "2026-12-31T14:10:50.916Z",
       "entries": [
         {
           "malId": 63794,
@@ -85,7 +85,7 @@
             "dayOfWeek": "wednesday",
             "startTime": "01:34"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1511/148642l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1511/148642l.webp",
           "numEpisodes": 12
         },
         {
@@ -111,7 +111,7 @@
             "dayOfWeek": "thursday",
             "startTime": "01:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/11/11636l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/11/11636l.webp",
           "numEpisodes": 26
         },
         {
@@ -162,7 +162,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-04",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1245/160886l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1245/160886l.webp",
           "numEpisodes": null
         },
         {
@@ -172,7 +172,7 @@
           "status": "finished_airing",
           "startDate": "2007-03-03",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1410/112994l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1410/112994l.webp",
           "numEpisodes": 3
         },
         {
@@ -210,7 +210,7 @@
           "status": "not_yet_aired",
           "startDate": null,
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1080/160492l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1080/160492l.jpg",
           "numEpisodes": null
         },
         {
@@ -220,7 +220,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-10",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1830/158890l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1830/158890l.webp",
           "numEpisodes": null
         },
         {
@@ -230,7 +230,7 @@
           "status": "finished_airing",
           "startDate": "2026-11-26",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1565/160885l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1565/160885l.webp",
           "numEpisodes": 12
         },
         {
@@ -243,7 +243,7 @@
             "dayOfWeek": "sunday",
             "startTime": "01:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1902/129579l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1902/129579l.webp",
           "numEpisodes": 12
         },
         {
@@ -299,7 +299,7 @@
             "dayOfWeek": "saturday",
             "startTime": "00:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1160/122627l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1160/122627l.jpg",
           "numEpisodes": 13
         },
         {
@@ -371,7 +371,7 @@
             "dayOfWeek": "friday",
             "startTime": "23:00"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1122/162496l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1122/162496l.jpg",
           "numEpisodes": null
         },
         {
@@ -381,7 +381,7 @@
           "status": "finished_airing",
           "startDate": "2025-04-25",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1482/146928l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1482/146928l.webp",
           "numEpisodes": 2
         },
         {
@@ -391,7 +391,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1353/159201l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1353/159201l.webp",
           "numEpisodes": null
         },
         {
@@ -448,6 +448,19 @@
           "numEpisodes": null
         },
         {
+          "malId": 58934,
+          "title": "Mashle: Sanma Taisou Shinkakusha Saishuu Shiken-hen",
+          "titleEnglish": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc",
+          "status": "not_yet_aired",
+          "startDate": "2027-01-10",
+          "broadcast": {
+            "dayOfWeek": "sunday",
+            "startTime": "00:00"
+          },
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1442/162165l.jpg",
+          "numEpisodes": null
+        },
+        {
           "malId": 65077,
           "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu Part 2",
           "titleEnglish": "Mushoku Tensei: Jobless Reincarnation Season 3 Part 2",
@@ -476,6 +489,19 @@
           "broadcast": null,
           "coverUrl": "https://cdn.myanimelist.net/images/anime/1108/162232l.jpg",
           "numEpisodes": 1
+        },
+        {
+          "malId": 59928,
+          "title": "Ookami to Koushinryou: Merchant Meets the Wise Wolf 2nd Season",
+          "titleEnglish": "Spice and Wolf: Merchant Meets the Wise Wolf Season 2",
+          "status": "not_yet_aired",
+          "startDate": "2027-01-14",
+          "broadcast": {
+            "dayOfWeek": "thursday",
+            "startTime": "00:00"
+          },
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1953/161238l.webp",
+          "numEpisodes": null
         },
         {
           "malId": 32729,
@@ -511,6 +537,19 @@
           "numEpisodes": null
         },
         {
+          "malId": 63139,
+          "title": "Sakamoto Days 2nd Season",
+          "titleEnglish": "Sakamoto Days Season 2",
+          "status": "not_yet_aired",
+          "startDate": "2027-01-19",
+          "broadcast": {
+            "dayOfWeek": "tuesday",
+            "startTime": "00:00"
+          },
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1247/162248l.jpg",
+          "numEpisodes": null
+        },
+        {
           "malId": 63816,
           "title": "Sousou no Frieren: Ougonkyou-hen",
           "titleEnglish": "Frieren: Beyond Journey's End - Golden Land Arc",
@@ -526,7 +565,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1420/162226l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1420/162226l.jpg",
           "numEpisodes": 1
         },
         {
@@ -535,7 +574,7 @@
           "status": "not_yet_aired",
           "startDate": "2027-10",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1806/160941l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1806/160941l.webp",
           "numEpisodes": null
         },
         {
@@ -611,7 +650,7 @@
           "status": "not_yet_aired",
           "startDate": "2027",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1711/156333l.jpg",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1711/156333l.webp",
           "numEpisodes": null
         },
         {
@@ -647,7 +686,7 @@
             "dayOfWeek": "sunday",
             "startTime": "16:30"
           },
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1120/152280l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1120/152280l.jpg",
           "numEpisodes": 10
         },
         {
@@ -657,7 +696,7 @@
           "status": "finished_airing",
           "startDate": "2020-09-18",
           "broadcast": null,
-          "coverUrl": "https://cdn.myanimelist.net/images/anime/1825/110716l.webp",
+          "coverUrl": "https://cdn.myanimelist.net/images/anime/1825/110716l.jpg",
           "numEpisodes": 1
         },
         {
@@ -697,8 +736,8 @@
     },
     "watchingDashboardHashes": {
       "mashle-sanma-taisou-shinkakusha-saishuu-shiken-h": "76df14fae988bbabaa870ad17a45dfc33c050915",
-      "sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tens": "e7d12584ee49b09e52428fd9e5fd31a2aa9ee007",
-      "ookami-to-koushinryou-merchant-meets-the-wise-wo": "3b1c9d353fa1b690a3de78703fa7a624cff2a038",
+      "sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tens": "6ad1e2f52ba3c91a9fd64f447a1c0476dabcb0fd",
+      "ookami-to-koushinryou-merchant-meets-the-wise-wo": "f614e203542e82186c81d37be4d199893cb2bcfd",
       "sakamoto-days-2nd-season": "042271b0d782e296f2768947d5bb87fb3e93e47c"
     },
     "onHold": {
