@@ -8,7 +8,7 @@ overrides:
   # Security fixes upstream packages pin past: Cloudflare's tooling (ws) and
   # satori (fflate). Drop each once its parent moves on.
   ws@>=8.0.0 <8.23.0: ^8.23.4
-  fflate@<0.7.5: ~0.7.5
+  fflate@<0.7.5: ~0.8.4
 peerDependencyRules:
   allowAny:
     - vite
