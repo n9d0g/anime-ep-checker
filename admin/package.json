@@ -1,6 +1,6 @@
 {
   "name": "anime-ep-checker-admin",
-  "version": "0.20.5",
+  "version": "0.20.6",
   "private": true,
   "scripts": {
     "dev": "vp dev --port 3001",
