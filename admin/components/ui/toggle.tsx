@@ -8,8 +8,8 @@ import { cn } from '@/components/ui/utils'
 /*
  * shadcn/ui's Toggle, in the look of the admin's old segmented control.
  * Changed from shadcn's:
- * - no fixed height: padding and the page's line height size it, and a long
- *   label can wrap;
+ * - no fixed height: it has the Input's padding and text size, so the two
+ *   line up in a form, and a long label can wrap;
  * - grey semibold text that turns white on hover; "on" is the raised panel
  *   with a hairline inset border (as the old `.segmented button.active`);
  * - the focus ring is drawn inside, so a joined group's edge doesn't clip it.
@@ -22,7 +22,7 @@ const toggleVariants = cva(
         default: 'bg-transparent',
       },
       size: {
-        default: 'px-3 py-[0.45rem] text-[0.8rem]',
+        default: 'px-3 py-[0.55rem] text-base min-[900px]:text-sm',
       },
     },
     defaultVariants: {

@@ -174,6 +174,8 @@ jobs:
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           # App badge push: the admin Worker's drop trigger (ADR 0003).
           PUSH_TRIGGER_SECRET: ${{ secrets.PUSH_TRIGGER_SECRET }}
+          # Platforms in Canada (ADR 0006).
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
         run: node --run episodes ${{ github.event.inputs.force == 'true' && '-- --force' || '' }}
 
       - name: Update Disney refresh token secret
@@ -203,7 +205,7 @@ jobs:
         # after state is saved, and dropping that state would re-send alerts.
         if: ${{ !cancelled() }}
         run: |
-          if git diff --quiet state.json; then
+          if git diff --quiet state.json platforms.json; then
             echo "No state changes to commit."
             exit 0
           fi
@@ -230,6 +232,13 @@ jobs:
           git show HEAD:state.json > "$BASE_STATE"
           cp state.json "$OURS_STATE"
 
+          # Only the checker writes platforms.json, so it needs no merge; it's
+          # left out when unchanged so an older copy is never committed back.
+          FILES=(state.json)
+          if ! git diff --quiet platforms.json; then
+            FILES+=(platforms.json)
+          fi
+
           for attempt in 1 2 3; do
             git fetch --depth=1 origin "$BRANCH"
             git show "origin/$BRANCH:state.json" > "$THEIRS_STATE"
@@ -238,7 +247,7 @@ jobs:
             # changed during the run (an admin edit to shows.json) are
             # committed back to their checkout-time contents.
             git reset "origin/$BRANCH"
-            git add state.json
+            git add "${FILES[@]}"
 
             if git diff --cached --quiet; then
               echo "No state changes to commit."

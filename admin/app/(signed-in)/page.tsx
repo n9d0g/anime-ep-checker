@@ -13,6 +13,8 @@ import { useHashScrollHighlight } from '@/app/components/useHashScrollHighlight'
 import { useWatchingShows } from '@/app/components/useWatchingShows'
 import { useToast } from '@/app/components/Toast'
 import { useAniListMedia } from '@/app/components/useAniListMedia'
+import { usePlatforms } from '@/app/components/usePlatforms'
+import { listPlatforms } from '@/lib/platforms'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -57,6 +59,7 @@ export default function AdminPage() {
   const shows = useWatchingShows()
   const progress = useEpisodeProgress(shows)
   const toast = useToast()
+  const platforms = usePlatforms()
   const aniList = useAniListMedia(
     shows.savedShows.map((show) => Number(show.malId)).filter(Boolean)
   )
@@ -209,6 +212,17 @@ export default function AdminPage() {
                   key={displayRow.row.key}
                   displayRow={displayRow}
                   art={aniList(displayRow.row.values.malId)}
+                  platforms={
+                    platforms.loaded && displayRow.row.values.id
+                      ? listPlatforms(
+                          platforms.shows[displayRow.row.values.malId] ?? null,
+                          {
+                            provider: displayRow.row.values.provider,
+                            url: null,
+                          }
+                        ).map((item) => item.platform)
+                      : []
+                  }
                   onOpen={() => setOpenSheet({ rowKey: displayRow.row.key })}
                 />
               ))}
@@ -222,6 +236,8 @@ export default function AdminPage() {
           key={openRow.row.key}
           displayRow={openRow}
           art={aniList(openRow.row.values.malId)}
+          platforms={platforms.shows[openRow.row.values.malId] ?? null}
+          platformsLoaded={platforms.loaded}
           episodeStatus={
             openRow.row.values.id
               ? (progress.episodeSaveStatus[openRow.row.values.id] ?? '')
@@ -315,6 +331,7 @@ export default function AdminPage() {
       {moveEntry ? (
         <MoveToWatchingSheet
           entry={moveEntry}
+          platforms={platforms.shows[moveEntry.malId] ?? null}
           submitting={moving}
           onClose={() => setMoveEntry(null)}
           onSubmit={(values) => void moveToWatching(moveEntry, values)}

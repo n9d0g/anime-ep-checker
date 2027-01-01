@@ -14,6 +14,7 @@ import {
   ListRowMetaText,
 } from '@/app/components/ListRow'
 import { MoveToWatchingSheet } from '@/app/components/MoveToWatchingSheet'
+import { PlatformFilter } from '@/app/components/PlatformFilter'
 import { SegmentedControl } from '@/app/components/SegmentedControl'
 import { SheetActions, SheetSection } from '@/app/components/Sheet'
 import { useCachedResource } from '@/app/components/useCachedResource'
@@ -26,7 +27,15 @@ import { matchSearchQuery } from '@/lib/search'
 import { searchIndex } from '@/lib/search-index-store'
 import { PtwListSkeleton } from '@/app/components/ListSkeleton'
 import { useToast } from '@/app/components/Toast'
+import { PlatformsSection } from '@/app/components/Platforms'
 import { useAniListMedia } from '@/app/components/useAniListMedia'
+import { usePlatforms } from '@/app/components/usePlatforms'
+import {
+  filterByPlatform,
+  PLATFORM_LABELS,
+  platformsAmong,
+} from '@/lib/platforms'
+import type { Platform, ShowPlatforms } from '@shared/platforms'
 import {
   cleanSynopsis,
   formatAirDates,
@@ -174,6 +183,8 @@ function PtwSheet({
   details,
   producers,
   fullCoverUrl,
+  platforms,
+  platformsLoaded,
   detailsLoading,
   onMove,
   onClose,
@@ -184,6 +195,9 @@ function PtwSheet({
   /** From AniList; empty until it answers. */
   producers: string[]
   fullCoverUrl: string | null | undefined
+  /** The platforms the checker found; null when not looked up. */
+  platforms: ShowPlatforms | null
+  platformsLoaded: boolean
   detailsLoading: boolean
   onMove: () => void
   onClose: () => void
@@ -255,6 +269,7 @@ function PtwSheet({
           </Button>
         </SheetActions>
       </SheetSection>
+      <PlatformsSection found={platforms} loaded={platformsLoaded} />
       <SheetSection title="About">
         <AnimeFacts
           malId={entry.malId}
@@ -306,6 +321,8 @@ export default function PlanToWatchPage() {
   const [openId, setOpenId] = useState<number | null>(null)
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<PtwSort>('start')
+  const [chosenPlatform, setChosenPlatform] = useState<Platform | null>(null)
+  const platforms = usePlatforms()
 
   // Open the show a search result links to.
   useHashScrollHighlight((elementId) => {
@@ -322,13 +339,27 @@ export default function PlanToWatchPage() {
 
   const allEntries = useMemo(() => snapshot?.entries ?? [], [snapshot])
   const aniList = useAniListMedia(allEntries.map((entry) => entry.malId))
-  const filtering = query.trim() !== ''
+  const platformChoices = useMemo(
+    () =>
+      platformsAmong(
+        platforms.shows,
+        allEntries.map((entry) => entry.malId)
+      ),
+    [platforms.shows, allEntries]
+  )
+  // A choice no show is on any more (after a refresh) no longer filters.
+  const platform =
+    chosenPlatform && platformChoices.includes(chosenPlatform)
+      ? chosenPlatform
+      : null
+  const filtering = query.trim() !== '' || platform !== null
   const sections = useMemo(() => {
-    const entries = filtering
-      ? allEntries.filter((entry) =>
+    const onPlatform = filterByPlatform(allEntries, platforms.shows, platform)
+    const entries = query.trim()
+      ? onPlatform.filter((entry) =>
           matchesFilter(entry, detailsById.get(entry.malId), query.trim())
         )
-      : allEntries
+      : onPlatform
     const section = (kind: PtwSectionKind, status: string) => ({
       kind,
       entries: sortSection(
@@ -343,7 +374,7 @@ export default function PlanToWatchPage() {
       section('upcoming', 'not_yet_aired'),
       section('aired', 'finished_airing'),
     ].filter((group) => group.entries.length > 0)
-  }, [allEntries, detailsById, filtering, query, sort])
+  }, [allEntries, detailsById, platforms.shows, platform, query, sort])
 
   const open = useMemo(() => {
     for (const section of sections) {
@@ -460,11 +491,19 @@ export default function PlanToWatchPage() {
                 }))}
                 onChange={setSort}
               />
+              {platformChoices.length > 0 ? (
+                <PlatformFilter
+                  value={platform}
+                  platforms={platformChoices}
+                  onChange={setChosenPlatform}
+                />
+              ) : null}
             </div>
 
             {sections.length === 0 ? (
               <Card className="px-0 py-6 text-center text-(--muted)">
-                No shows match “{query}”.
+                No shows match “{query}”
+                {platform ? ` on ${PLATFORM_LABELS[platform]}` : ''}.
               </Card>
             ) : (
               sections.map((section, index) => (
@@ -485,6 +524,9 @@ export default function PlanToWatchPage() {
                         titleEnglish={entry.titleEnglish}
                         bannerUrl={aniList(entry.malId)?.bannerUrl}
                         coverUrl={entry.coverUrl}
+                        platforms={platforms.shows[entry.malId]?.platforms.map(
+                          (item) => item.platform
+                        )}
                         meta={
                           <ListRowMetaText>
                             {formatTrailingMeta(entry, section.kind)}
@@ -519,6 +561,8 @@ export default function PlanToWatchPage() {
           details={detailsById.get(open.entry.malId)}
           producers={aniList(open.entry.malId)?.producers ?? []}
           fullCoverUrl={aniList(open.entry.malId)?.fullCoverUrl}
+          platforms={platforms.shows[open.entry.malId] ?? null}
+          platformsLoaded={platforms.loaded}
           detailsLoading={detailsLoading}
           onMove={() => setWatchEntry(open.entry)}
           onClose={() => setOpenId(null)}
@@ -528,6 +572,7 @@ export default function PlanToWatchPage() {
       {watchEntry ? (
         <MoveToWatchingSheet
           entry={watchEntry}
+          platforms={platforms.shows[watchEntry.malId] ?? null}
           submitting={moving}
           onClose={() => setWatchEntry(null)}
           onSubmit={(values) => void moveToWatching(values)}

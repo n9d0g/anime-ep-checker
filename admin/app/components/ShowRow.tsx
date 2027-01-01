@@ -7,20 +7,23 @@ import {
 } from '@/app/components/ListRow'
 import { ScheduleChipBadge } from '@/app/components/ScheduleChipBadge'
 import type { AniListMedia } from '@/lib/anilist'
+import type { Platform } from '@shared/platforms'
 import type { DisplayRow } from '@/app/components/useWatchingShows'
 import { MAL_DOWN_MESSAGE } from '@/lib/watching'
 
-// One show in the Watching list: the shared row with the provider dot, the
+// One show in the Watching list: the shared row with the
 // schedule chip and next drop, the latest episode's title while behind, and
 // the episode badge.
 export function ShowRow({
   displayRow,
   art,
+  platforms,
   onOpen,
 }: {
   displayRow: DisplayRow
   /** The show's AniList banner and cover, once known. */
   art: AniListMedia | null
+  platforms: Platform[]
   onOpen: () => void
 }) {
   const { row, index, view } = displayRow
@@ -32,7 +35,6 @@ export function ShowRow({
       id={show.id ? `show-${show.id}` : undefined}
       title={show.title || `Show ${index + 1}`}
       titleEnglish={show.titleEnglish}
-      providerClass={view.providerDotClass}
       bannerUrl={art?.bannerUrl}
       coverUrl={art?.coverUrl}
       meta={
@@ -45,6 +47,7 @@ export function ShowRow({
           </>
         ) : null
       }
+      platforms={platforms}
       secondaryMeta={view.behindEpisodeLine}
       trailing={
         <ListRowCount

@@ -1,3 +1,68 @@
 {
-  "shows": []
+  "shows": [
+    {
+      "id": "mashle-sanma-taisou-shinkakusha-saishuu-shiken-h",
+      "title": "Mashle: Sanma Taisou Shinkakusha Saishuu Shiken-hen",
+      "provider": "crunchyroll",
+      "schedule": {
+        "mode": "ongoing",
+        "startAt": "2027-01-09T16:00:00.000Z",
+        "startEpisode": 1,
+        "episodeCount": null,
+        "premiereBatchSize": 1
+      },
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GDKHZEP8W/mashle-magic-and-muscles",
+      "seriesId": "GDKHZEP8W",
+      "malId": 58934,
+      "titleEnglish": "Mashle: Magic and Muscles - The Tri-Magicathlon Divine Visionary Final Exam Arc"
+    },
+    {
+      "id": "sekai-saikou-no-ansatsusha-isekai-kizoku-ni-tens",
+      "title": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru Season 2",
+      "provider": "crunchyroll",
+      "schedule": {
+        "mode": "finite",
+        "startAt": "2027-01-13T14:30:00.000Z",
+        "startEpisode": 1,
+        "episodeCount": 12,
+        "premiereBatchSize": 1
+      },
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/GMEHME55K/the-worlds-finest-assassin-gets-reincarnated-in-another-world-as-an-aristocrat",
+      "seriesId": "GMEHME55K",
+      "malId": 56732,
+      "titleEnglish": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2"
+    },
+    {
+      "id": "ookami-to-koushinryou-merchant-meets-the-wise-wo",
+      "title": "Ookami to Koushinryou: Merchant Meets the Wise Wolf 2nd Season",
+      "provider": "crunchyroll",
+      "schedule": {
+        "mode": "ongoing",
+        "startAt": "2027-01-13T16:00:00.000Z",
+        "startEpisode": 1,
+        "episodeCount": null,
+        "premiereBatchSize": 1
+      },
+      "crunchyrollUrl": "https://www.crunchyroll.com/series/G1XHJV08M/spice-and-wolf-merchant-meets-the-wise-wolf",
+      "seriesId": "G1XHJV08M",
+      "malId": 59928,
+      "titleEnglish": "Spice and Wolf: Merchant Meets the Wise Wolf Season 2"
+    },
+    {
+      "id": "sakamoto-days-2nd-season",
+      "title": "Sakamoto Days 2nd Season",
+      "provider": "netflix",
+      "schedule": {
+        "mode": "ongoing",
+        "startAt": "2027-01-18T16:00:00.000Z",
+        "startEpisode": 1,
+        "episodeCount": null,
+        "premiereBatchSize": 1
+      },
+      "netflixUrl": "https://www.netflix.com/title/81663325",
+      "netflixId": "81663325",
+      "malId": 63139,
+      "titleEnglish": "Sakamoto Days Season 2"
+    }
+  ]
 }

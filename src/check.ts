@@ -32,11 +32,13 @@ import {
 import { writeStateCommitMessage } from './state-commit.ts'
 import { normalizeShowProvider, providerLabel } from '../shared/shows.ts'
 import type { EpisodeSnapshot } from './types.ts'
+import type { PlatformsFile } from '../shared/platforms.ts'
 import type { Show, ShowState, ShowsFile, StateFile } from '../shared/types.ts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SHOWS_PATH = resolve(ROOT, 'shows.json')
 const STATE_PATH = resolve(ROOT, 'state.json')
+const PLATFORMS_PATH = resolve(ROOT, 'platforms.json')
 
 async function readJson<T>(path: string, fallback?: T): Promise<T> {
   try {
@@ -68,6 +70,7 @@ interface AppBadgeRun {
 export interface CheckOptions {
   showsPath?: string
   statePath?: string
+  platformsPath?: string
   /** Where alerts go; defaults to Discord, or the logger on a dry run. */
   alerts?: Alerts
   calendar?: GoogleCalendarConfig
@@ -229,6 +232,7 @@ function logDecision(decision: ShowDecision, show: Show): void {
 export async function checkShows({
   showsPath = SHOWS_PATH,
   statePath = STATE_PATH,
+  platformsPath = PLATFORMS_PATH,
   calendar: calendarConfig = getGoogleCalendarConfigFromEnv(),
   providers = createProviderAdapters(),
   dryRun = false,
@@ -246,6 +250,8 @@ export async function checkShows({
 }> {
   const showsFile = await readJson<ShowsFile>(showsPath, { shows: [] })
   const state = await readJson<StateFile>(statePath, { shows: {} })
+  const platforms = await readJson<PlatformsFile>(platformsPath, { shows: {} })
+  const platformsBefore = JSON.stringify(platforms)
   const shows = (showsFile.shows ?? []).map(normalizeShowProvider)
   const now = new Date()
   let stateChanged = false
@@ -347,7 +353,16 @@ export async function checkShows({
   }
 
   const jobResult = await runJobs(
-    { shows, state, now, force, dryRun, alerts, calendar: calendarConfig },
+    {
+      shows,
+      state,
+      platforms,
+      now,
+      force,
+      dryRun,
+      alerts,
+      calendar: calendarConfig,
+    },
     jobs
   )
   if (jobResult.changed) {
@@ -355,6 +370,9 @@ export async function checkShows({
     stateChanged = true
   }
 
+  if (JSON.stringify(platforms) !== platformsBefore && !dryRun) {
+    await writeJson(platformsPath, platforms)
+  }
   if (stateChanged && !dryRun) {
     await writeJson(statePath, state)
     writeStateCommitMessage(stateChangeReasons)

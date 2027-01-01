@@ -11,7 +11,11 @@ import { useHashScrollHighlight } from '@/app/components/useHashScrollHighlight'
 import { PtwListSkeleton } from '@/app/components/ListSkeleton'
 import { useToast } from '@/app/components/Toast'
 import { useConfirm } from '@/app/components/Confirm'
+import { PlatformsSection } from '@/app/components/Platforms'
 import { useAniListMedia } from '@/app/components/useAniListMedia'
+import { usePlatforms } from '@/app/components/usePlatforms'
+import { listPlatforms } from '@/lib/platforms'
+import type { ShowPlatforms } from '@shared/platforms'
 import { apiErrorMessage, apiFetch } from '@/lib/api-fetch'
 import { formatReturn } from '@/lib/awaiting-return'
 import { cacheKeys, withoutOnHoldEntry } from '@/lib/client-cache'
@@ -26,7 +30,6 @@ import {
   formatShortDate,
   formatUpdatedAgo,
 } from '@/lib/time'
-import { providerDotClass } from '@/lib/watching'
 import { getShowWatchUrl } from '@shared/shows'
 import { Field, FieldDescription } from '@/components/ui/field'
 import { Button } from '@/components/ui/button'
@@ -47,6 +50,8 @@ function OnHoldSheet({
   announcement,
   coverUrl,
   fullCoverUrl,
+  platforms,
+  platformsLoaded,
   restoring,
   savingReturn,
   onRestore,
@@ -57,6 +62,9 @@ function OnHoldSheet({
   announcement: ReturnAnnouncement | null
   coverUrl: string | null
   fullCoverUrl: string | null | undefined
+  /** The platforms the checker found; null when not looked up. */
+  platforms: ShowPlatforms | null
+  platformsLoaded: boolean
   restoring: boolean
   savingReturn: boolean
   onRestore: () => void
@@ -101,6 +109,11 @@ function OnHoldSheet({
           </Button>
         </SheetActions>
       </SheetSection>
+      <PlatformsSection
+        found={platforms}
+        loaded={platformsLoaded}
+        own={{ provider, url: getShowWatchUrl(show) }}
+      />
       <SheetSection title="Return">
         <FieldDescription>
           {awaiting
@@ -239,6 +252,7 @@ function formatHeldMeta(
 
 export default function OnHoldPage() {
   const toast = useToast()
+  const platforms = usePlatforms()
   const confirm = useConfirm()
   const [openId, setOpenId] = useState<string | null>(null)
   // Open the show a search result links to.
@@ -356,15 +370,23 @@ export default function OnHoldPage() {
               id={`show-${entry.show.id}`}
               title={entry.show.title || entry.show.id}
               titleEnglish={entry.show.titleEnglish}
-              providerClass={providerDotClass(
-                entry.show.provider ?? 'crunchyroll'
-              )}
               bannerUrl={aniList(entry.show.malId)?.bannerUrl}
               coverUrl={aniList(entry.show.malId)?.coverUrl}
               meta={
                 <ListRowMetaText>
                   {formatHeldMeta(entry, announcementFor(entry))}
                 </ListRowMetaText>
+              }
+              platforms={
+                platforms.loaded
+                  ? listPlatforms(
+                      platforms.shows[entry.show.malId ?? 0] ?? null,
+                      {
+                        provider: entry.show.provider ?? 'crunchyroll',
+                        url: null,
+                      }
+                    ).map((item) => item.platform)
+                  : []
               }
               onOpen={() => setOpenId(entry.show.id)}
             />
@@ -385,6 +407,8 @@ export default function OnHoldPage() {
           announcement={announcementFor(openEntry)}
           coverUrl={aniList(openEntry.show.malId)?.coverUrl ?? null}
           fullCoverUrl={aniList(openEntry.show.malId)?.fullCoverUrl}
+          platforms={platforms.shows[openEntry.show.malId ?? 0] ?? null}
+          platformsLoaded={platforms.loaded}
           restoring={restoringId === openEntry.show.id}
           savingReturn={savingReturnId === openEntry.show.id}
           onSetAwaitingReturn={(awaiting, url) =>

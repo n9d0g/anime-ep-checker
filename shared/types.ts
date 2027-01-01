@@ -179,6 +179,8 @@ export interface StateFile {
     onHold?: OnHoldSnapshot
     /** Last daily check of the shows awaiting return. */
     returnCheckedAt?: string | null
+    /** Last daily platforms check (platforms.json), whether or not it worked. */
+    platformsCheckedAt?: string | null
     /** Show ID -> the last return announcement alerted. */
     returnAnnouncements?: Record<string, ReturnAnnouncement>
     /** The last weekly karma ranking sent (see shared/karma-ranking.ts). */

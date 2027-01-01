@@ -1,0 +1,3433 @@
+{
+  "shows": {
+    "20": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/naruto"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70205012"
+        },
+        {
+          "platform": "disney",
+          "url": null
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/46260/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "21": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/one-piece"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80107103"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/37854/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "30": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81033445"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/890/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "33": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/35935/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/43288/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "121": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/37863/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "164": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/28630857"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/128/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "199": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/60023642"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/129/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "205": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/series/G6WEK0026/samurai-champloo"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1063/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "226": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/42671/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "269": {
+      "platforms": [
+        {
+          "platform": "disney",
+          "url": "https://www.disneyplus.com/en-gb/series/bleach/6g48QKlgQdWK"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/30984/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "356": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/37858/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "431": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70028883"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/4935/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "457": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/26867/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "523": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/60032294"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/8392/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "578": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/557010"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/12477/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "889": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/12598/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "1535": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70204970"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/13916/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "1575": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/code-geass"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/31724/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "1689": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/movie/38142/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "1735": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/naruto-shippuden"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80000603"
+        },
+        {
+          "platform": "disney",
+          "url": null
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/31910/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "2001": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/gurren-lagann"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/21729/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "2251": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/34121/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "2904": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/code-geass"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/31724/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "5114": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/fullmetal-alchemist-brotherhood"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70204981"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/31911/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "6547": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/angel-beats"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/42942/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "6702": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/fairy-tail"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/46261/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "9253": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/steinsgate"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/42509/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "9756": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/puella-magi-madoka-magica"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70302572"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/39218/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "9989": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/anohana-the-flower-we-saw-that-day"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/39434/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "10087": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/fatezero"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45845/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "10620": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/the-future-diary"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/46671/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "11061": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/hunter-x-hunter"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70300472"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/46298/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "11741": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/fatezero"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45845/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "11757": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/sword-art-online"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70302573"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45782/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "14719": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/jojos-bizarre-adventure"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179831"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45790/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "14813": {
+      "platforms": [
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/my-teen-romantic-comedy-snafu"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65676/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "16498": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/attack-on-titan"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1429/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "18679": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/kill-la-kill"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/60728/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "19815": {
+      "platforms": [
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/60808/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "20583": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/haikyu"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80090673"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/60863/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "20899": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/jojos-bizarre-adventure"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179831"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45790/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "21881": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/sword-art-online"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80082107"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45782/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "22043": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/fairy-tail"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/46261/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "22297": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GY8V11X7Y/fatestay-night-unlimited-blade-works"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/61415/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "22319": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/en-gb/tokyo-ghoul"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/61374/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "22535": {
+      "platforms": [
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/season/19824"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/61459/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "23273": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/your-lie-in-april"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80041089"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/61663/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "23755": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80050063"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/62104/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "23847": {
+      "platforms": [
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/my-teen-romantic-comedy-snafu-too"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65676/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "25777": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/attack-on-titan"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1429/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "26055": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/jojo"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179831"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45790/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "28121": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon"
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/62745/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "28701": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GY8V11X7Y/fatestay-night-unlimited-blade-works"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/61415/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "28851": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/378064/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "28891": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/haikyu"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80090673"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/60863/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "29803": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/overlord"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80132110"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/64196/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "30276": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80117291"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/63926/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "30484": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/steinsgate-0"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/78102/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "30831": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/konosuba-gods-blessing-on-this-wonderful-world"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65844/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "31043": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/erased"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65249/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "31240": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/rezero-starting-life-in-another-world-"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65942/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "31933": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/jojos-bizarre-adventure"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179831"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45790/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "31964": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/my-hero-academia"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80135674"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65930/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "32182": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/mob-psycho-100"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179798"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/67075/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "32281": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/movie/372058/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "32729": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/orange"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/66958/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "32935": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/haikyu"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80090673"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/60863/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "32937": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/konosuba-gods-blessing-on-this-wonderful-world"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65844/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "33352": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80182123"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/75214/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "33486": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/my-hero-academia"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80135674"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65930/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "34134": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80117291"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/63926/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "34599": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        },
+        {
+          "platform": "prime",
+          "url": null
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/season/20003"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/72636/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "34798": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/laid-back-camp"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/76075/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "34933": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80175351"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/72305/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35073": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/overlord"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/64196/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35507": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/classroom-of-the-elite"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/72517/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35557": {
+      "platforms": [
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/74091/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35760": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/attack-on-titan"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1429/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35790": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/the-rising-of-the-shield-hero"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81058649"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83095/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35839": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/a-place-further-than-the-universe"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/76059/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35847": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/ssssgridman"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82895/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35849": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/darling-in-the-franxx"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/76121/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "35968": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/78457/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "36407": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/wise-mans-grandchild"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/85844/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "36456": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/my-hero-academia"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80135674"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65930/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "36474": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/sword-art-online"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70302573"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45782/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "36649": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81218604"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/80564/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "36862": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/movies/made-in-abyss-dawn-of-the-deep-soul"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/573730/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37055": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/saga-of-tanya-the-evil"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/553839/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37086": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80175351"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/72305/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37210": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/how-not-to-summon-a-demon-lord"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/80563/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37347": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon"
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon-ii"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/62745/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37349": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/goblin-slayer"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82591/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37430": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/that-time-i-got-reincarnated-as-a-slime"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82684/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37450": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYW4MG9G6/rascal-does-not-dream-series"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82739/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37510": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/mob-psycho-100"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179798"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/67075/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37521": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GEXH3WKK0/vinland-saga"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81249833"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/vinland-saga"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/88803/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37675": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/overlord"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/64196/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37682": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/movie/521296/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37779": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/the-promised-neverland"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83097/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37987": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81193214"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/533514/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37991": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/jojos-bizarre-adventure"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179831"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45790/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "37999": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/kaguya-sama-love-is-war"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83121/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38000": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/demon-slayer-kimetsu-no-yaiba"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81091393"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/85937/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38101": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/the-quintessential-quintuplets"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/84669/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38408": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/my-hero-academia"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80135674"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65930/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38524": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/attack-on-titan"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1429/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38594": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/movie/530079/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38656": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/darwins-game"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/85942/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38671": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/fire-force"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/88046/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38691": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/dr-stone"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81046193"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/86031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38816": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/movie/604605/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38826": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/movie/568160/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "38883": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/haikyu"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80090673"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/60863/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "39198": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/astra-lost-in-space"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/88041/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "39535": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/mushoku-tensei-jobless-reincarnation"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80987039"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/94664/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "39551": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/that-time-i-got-reincarnated-as-a-slime"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82684/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "39569": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://netflix.com/title/81427482"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/615165/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "39587": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/rezero-starting-life-in-another-world-"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65942/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "39597": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/sword-art-online"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70302573"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45782/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "39783": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/the-quintessential-quintuplets"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/84669/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "39938": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/movie/642538/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40010": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/96444/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40028": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/attack-on-titan"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1429/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40221": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/tower-of-god"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/97860/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40356": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/series/G6W4QKX0R/the-rising-of-the-shield-hero"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81058649"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83095/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40357": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G6W4QKX0R/the-rising-of-the-shield-hero"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83095/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40454": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon"
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon-iii"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/62745/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40456": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/demon-slayer-kimetsu-no-yaiba"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/635302/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40540": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/sword-art-online"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/70302573"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45782/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40586": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/ive-been-killing-slimes-for-300-years-and-maxed-out-my-level"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/99073/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40591": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/kaguya-sama-love-is-war"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83121/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40748": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/jujutsu-kaisen"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81278456"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/95479/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40776": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/haikyu"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80090673"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/60863/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40834": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/series/G79H23W70/ranking-of-kings"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/112613/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "40852": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/dr-stone"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81046193"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/86031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41025": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/to-your-eternity"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/97525/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41084": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/made-in-abyss-the-golden-city-of-the-scorching-sun"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/72636/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41353": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/the-god-of-high-school"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/99778/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41433": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/akudama-drive"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/100436/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41457": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GVDHX8DM5/86-eighty-six"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/100565/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41467": {
+      "platforms": [
+        {
+          "platform": "disney",
+          "url": "https://www.disneyplus.com/series/bleach-thousand-year-blood-war/4Afet1Q421gy"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/30984/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41487": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/that-time-i-got-reincarnated-as-a-slime"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82684/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41488": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/118541/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "41587": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/my-hero-academia/"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80135674"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65930/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "42203": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/rezero-starting-life-in-another-world-"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65942/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "42249": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/tokyo-revengers"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/105009/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "42310": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81054853"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/105248/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "42361": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/dont-toy-with-me-miss-nagatoro"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/105556/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "42897": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/horimiya"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81020819"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/110070/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "43608": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/kaguya-sama-love-is-war"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83121/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "44511": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/series/GVDHX8QNW"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/114410/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "45576": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/mushoku-tensei-jobless-reincarnation"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80987039"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/94664/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "46095": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/vivy-fluorite-eyes-song-"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://netflix.com/title/81511893"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/116725/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "46102": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/oddtaxi"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/116727/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "46569": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GJ0H7Q5ZJ/hells-paradise"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81574246"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/117465/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "47160": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G6VDMN306/goblin-slayer"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82591/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "47194": {
+      "platforms": [
+        {
+          "platform": "disney",
+          "url": "https://www.disneyplus.com/series/summer-time-rendering/3AHbeFV7Lqvn"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/117933/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "47778": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/series/GY5P48XEY/Demon-Slayer-Kimetsu-no-Yaiba"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/us/title/81091393"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/85937/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "47790": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/series/GMEHME55K"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/118821/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "47917": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://beta.crunchyroll.com/series/GXJHM3P19"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/119100/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48316": {
+      "platforms": [
+        {
+          "platform": "prime",
+          "url": "https://www.primevideo.com/detail/0PXZCO5NGDNH8OWTJIDTEB8IEF/ref=atv_dp_season_select_s1"
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/the-eminence-in-shadow"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/119495/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48483": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/mieruko-chan"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/121078/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48549": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYEXQKJG6/dr-stone"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81046193"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/86031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48556": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/takt-opdestiny"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/121787/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48561": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/jujutsu-kaisen"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81602834"
+        },
+        {
+          "platform": "disney",
+          "url": null
+        },
+        {
+          "platform": "prime",
+          "url": "https://www.primevideo.com/detail/Jujutsu-Kaisen-0/0GTVYMIYD1GSB85O4H2JZWZJK0"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/810693/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48569": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/100565/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48583": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/series/GR751KNZY"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1429/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48661": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179831"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/45790/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48736": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/series/GQWH0M9N8"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/watch/81569754"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/123249/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48895": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/overlord"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/64196/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "48926": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81228573"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/123876/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "49387": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GEXH3WKK0/vinland-saga"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81249833"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/88803/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "49458": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYE5K3GQR/konosuba--gods-blessing-on-this-wonderful-world"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65844/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "49596": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G4PH0WEKE/blue-lock"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81640753"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/131041/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "49877": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GMTE00256631/that-time-i-got-reincarnated-as-a-slime-the-movie-scarlet-bond"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/876792/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "49909": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81275353"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/134581/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "49918": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G6NQ5DWZ6/my-hero-academia"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65930/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "49926": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/us/title/81091393"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/85937/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50172": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GY190DKQR/mob-psycho-100"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80179798"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/67075/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50197": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GQWH0M455/dont-toy-with-me-miss-nagatoro"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/105556/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50265": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/spy-x-family"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81511410"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/120089/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50346": {
+      "platforms": [
+        {
+          "platform": "prime",
+          "url": "https://www.primevideo.com/detail/Call-of-the-Night/0KF5WYD9EMI7DIYOVTH56ANAN2"
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/call-of-the-night"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/138357/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50410": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://crunchyroll.com/watch/G8WUNGPZ8"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81700392"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/900667/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50602": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G4PH0WXVJ/spy-x-family"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81511410"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/120089/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50612": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYEXQKJG6/dr-stone"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/86031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50709": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/lycoris-recoil"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/154494/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "50738": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GW4HM79VM/ive-been-killing-slimes-for-300-years-and-maxed-out-my-level"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/99073/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51009": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GRDV0019R/jujutsu-kaisen"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81278456"
+        },
+        {
+          "platform": "disney",
+          "url": null
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/95479/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51019": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81091393"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/85937/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51096": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/classroom-of-the-elite"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/72517/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51122": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G1XHJV08M/spice-and-wolf-merchant-meets-the-wise-wolf"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/229676/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51179": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G24H1N3MP/mushoku-tensei-jobless-reincarnation"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80987039"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/94664/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51180": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GRVN8MNQY/classroom-of-the-elite"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/72517/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51535": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/watch/G8WUNMMMW/attack-on-titan-final-season-the-final-chapters-special-1"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/1429/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51552": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81564905"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/196944/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51553": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00258001/"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/196950/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "51958": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GJ0H7Q5V7/konosuba--an-explosion-on-this-wonderful-world"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/203040/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "52034": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00366791/oshi-no-ko"
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/oshi-no-ko"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/203737/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "52211": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GDKHZEP8W/mashle-magic-and-muscles"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/browse?jbv=81685164"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/204832/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "52299": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/solo-leveling"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/127532/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "52481": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G0XHWM190/days-with-my-stepsister"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/206629/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "52578": {
+      "platforms": [
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/the-dangers-in-my-heart"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207250/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "52588": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQ7D/kaiju-no-8"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207468/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "52701": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81564899"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207784/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "52991": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81726714"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/209867/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "53065": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GQWH0M9N8/my-dress-up-darling"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/123249/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "53393": {
+      "platforms": [
+        {
+          "platform": "disney",
+          "url": "https://www.disneyplus.com/series/tengoku-daimakyo/7hd7j6bmGOTg"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/208891/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "53580": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYZJ43JMR/that-time-i-got-reincarnated-as-a-slime"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82684/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "53887": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G4PH0WXVJ/spy-x-family"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/120089/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "53998": {
+      "platforms": [
+        {
+          "platform": "disney",
+          "url": "https://www.disneyplus.com/series/bleach-thousand-year-blood-war/4Afet1Q421gy"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/30984/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54112": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GJ0H7QGQK/zom-100-the-bucket-list-of-the-dead"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81680101"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/217766/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54463": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54492": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G3KHEVDJ7/the-apothecary-diaries"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81712068"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/220542/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54565": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/that-time-i-got-reincarnated-as-a-slime"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82684/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54595": {
+      "platforms": [
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/the-eminence-in-shadow/season-2"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/119495/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54714": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GNVHKN933/the-100-girlfriends-who-really-really-really-really-really-love-you"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/223564/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54744": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G1XHJV0XM/alya-sometimes-hides-her-feelings-in-russian"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/235758/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54789": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65930/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54839": {
+      "platforms": [
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/season/22309"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/222923/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54856": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/228663/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54857": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GRGG9798R/rezero--starting-life-in-another-world-"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65942/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "54865": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G4PH0WEKE/blue-lock"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/131041/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "55644": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYEXQKJG6/dr-stone"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81046193"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/86031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "55690": {
+      "platforms": [
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/tv/the-dangers-in-my-heart/season-2"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207250/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "55701": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81091393"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/85937/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "55791": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00366791/oshi-no-ko"
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/season/24567"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/203737/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "55813": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GDKHZEP8W/mashle-magic-and-muscles"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81685164"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/204832/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "55818": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "55825": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GJ0H7Q5ZJ/hells-paradise"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/117465/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "55888": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G24H1N3MP/mushoku-tensei-jobless-reincarnation"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/94664/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "56038": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/231003/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "56701": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81564905"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/196944/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "56732": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GMEHME55K/the-worlds-finest-assassin-gets-reincarnated-in-another-world-as-an-aristocrat"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/118821/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "56784": {
+      "platforms": [
+        {
+          "platform": "disney",
+          "url": "https://www.disneyplus.com/series/bleach-thousand-year-blood-war/4Afet1Q421gy"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/30984/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57181": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81663323"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207347/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57334": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQ0D/dan-da-dan"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81736884"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/240411/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57524": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GJ0H7QGXE/makeine-too-many-losing-heroines"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/241535/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57555": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GNVHKN92K/chainsaw-man--the-movie-reze-arc"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/1218925/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57584": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57592": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYEXQKJG6/dr-stone"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/86031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57616": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GNVHKN933/the-100-girlfriends-who-really-really-really-really-really-love-you"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/223564/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57658": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GRDV0019R/jujutsu-kaisen"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/95479/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "57907": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G6W4QKX0R/the-rising-of-the-shield-hero"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83095/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "58125": {
+      "platforms": [
+        {
+          "platform": "prime",
+          "url": "https://www.primevideo.com/detail/Look-Back/0SEK25JW9CENJH4OE9H2R27PQG"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/1244492/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "58224": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "58390": {
+      "platforms": [
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/season/31574"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/138357/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "58514": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G3KHEVDJ7/the-apothecary-diaries"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81712068"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/220542/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "58567": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GDKHZEJ0K/solo-leveling"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/127532/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "58592": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "58934": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GDKHZEP8W/mashle-magic-and-muscles"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/204832/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "58939": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81663325"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207332/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59027": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G4PH0WXVJ/spy-x-family"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/120089/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59068": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81564899"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207784/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59177": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQ7D/kaiju-no-8"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207468/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59192": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G8DHV7809/demon-slayer-kimetsu-no-yaiba-infinity-castle-i"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com//title/82723106"
+        },
+        {
+          "platform": "disney",
+          "url": null
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/1311031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59193": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G24H1N3MP/mushoku-tensei-jobless-reincarnation"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/80987039"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/94664/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59636": {
+      "platforms": [
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/262700/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59675": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GXJHM3G58/apocalypse-hotel"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/262929/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59708": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GRVN8MNQY/classroom-of-the-elite"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/72517/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59833": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYE5K3GQR/konosuba--gods-blessing-on-this-wonderful-world"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65844/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59845": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/82024665"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/271607/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59873": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/235758/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59928": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G1XHJV08M/spice-and-wolf-merchant-meets-the-wise-wolf"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/229676/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59970": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYZJ43JMR/that-time-i-got-reincarnated-as-a-slime"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/82684/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59971": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GMTE00374450/that-time-i-got-reincarnated-as-a-slime-the-movie-tears-of-the-azure-sea"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/movie/1363974/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "59978": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end"
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/209867/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "60058": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00366791/oshi-no-ko"
+        },
+        {
+          "platform": "hidive",
+          "url": "https://www.hidive.com/season/34391"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/203737/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "60098": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G6NQ5DWZ6/my-hero-academia"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65930/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "60285": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81663325"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207332/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "60489": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GKEH2G0X4/takopis-original-sin"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/284445/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "60543": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GG5H5XQ0D/dan-da-dan"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81736884"
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/240411/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "60636": {
+      "platforms": [
+        {
+          "platform": "disney",
+          "url": "https://www.disneyplus.com/series/bleach-thousand-year-blood-war/4Afet1Q421gy"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/30984/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61006": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61035": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/284751/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61203": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61316": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GRGG9798R"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/65942/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61322": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYEXQKJG6/dr-stone"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/86031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61323": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81663323"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207347/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61398": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61483": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00378078/jaadugar-a-witch-in-mongolia"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/288971/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61903": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/watch/GWDU78X9N/chika-fujiwara-wants-to-surprise--miyuki-shirogane-wants-to-talk--kaguya-shinomiyas-impossible-task"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/83121/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61930": {
+      "platforms": [
+        {
+          "platform": "prime",
+          "url": "https://www.primevideo.com/detail/0K6S3ADL4O8MDCRV79NL5OOMVD"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/262700/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61987": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G3KHEVDJ7/the-apothecary-diaries"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/us/title/81712068"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/220542/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "61990": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81744227"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/105248/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62076": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GT00378116/smoking-behind-the-supermarket-with-you"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/296286/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62392": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62516": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62546": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62568": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GYEXQKJG6/dr-stone"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/86031/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62589": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62811": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/GNVHKN933/the-100-girlfriends-who-really-really-really-really-really-love-you"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/223564/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62841": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/220542/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "62844": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/movie/1566920/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "63129": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "63136": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "63139": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/207332/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "63143": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "63735": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "63794": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        },
+        {
+          "platform": "hidive",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/203737/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "63816": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/209867/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "63824": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": null
+        },
+        {
+          "platform": "netflix",
+          "url": null
+        },
+        {
+          "platform": "prime",
+          "url": null
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/95479/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "64058": {
+      "platforms": [],
+      "tmdbUrl": "https://www.themoviedb.org/tv/320905/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "64459": {
+      "platforms": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81991076"
+        }
+      ],
+      "tmdbUrl": "https://www.themoviedb.org/tv/326247/watch?locale=CA",
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "64463": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "64516": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "64546": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "64858": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "64859": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65070": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65077": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65161": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65302": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65350": {
+      "platforms": [
+        {
+          "platform": "crunchyroll",
+          "url": "https://www.crunchyroll.com/series/G4PH0WXVJ/spy-x-family"
+        }
+      ],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65351": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65450": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65794": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65815": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    },
+    "65973": {
+      "platforms": [],
+      "tmdbUrl": null,
+      "checkedAt": "2026-12-30T14:41:02.832Z"
+    }
+  }
+}

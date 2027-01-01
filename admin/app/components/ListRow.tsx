@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/components/ui/utils'
+import { PlatformMarks } from '@/app/components/Platforms'
+import type { Platform } from '@shared/platforms'
 import {
   ROW_TITLE_CLASS,
   ShowTitleDisplay,
@@ -21,16 +23,6 @@ export const ROW_TRAILING_CLASS = 'flex shrink-0 items-center gap-2'
 // Light text with a shadow, readable over a banner.
 const ART_TEXT_CLASS =
   'text-[rgba(255,255,255,0.8)] [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]'
-
-/** A provider's coloured dot; `providerClass` is from providerDotClass. */
-export function ProviderDot({ providerClass }: { providerClass: string }) {
-  return (
-    <span
-      className={cn('size-2 shrink-0 rounded-full', providerClass)}
-      aria-hidden="true"
-    />
-  )
-}
 
 /** Text in a row's detail line, cut off with an ellipsis. */
 export function ListRowMetaText({
@@ -67,17 +59,16 @@ export function ListRowCount({
 // One show in any list: title, English title, a detail line (plus an
 // optional second one), and a trailing badge, over the show's AniList banner
 // when it has one. Without a banner the cover stands in, blurred; without
-// either the row is plain. The provider shows as a dot, or as a bar along the
-// left edge of a banner row. Tapping it opens the show's sheet; rows hold no
+// either the row is plain. Tapping it opens the show's sheet; rows hold no
 // other buttons.
 export function ListRow({
   id,
   title,
   titleEnglish,
-  providerClass,
   bannerUrl,
   coverUrl,
   meta,
+  platforms = [],
   secondaryMeta,
   trailing,
   onOpen,
@@ -86,11 +77,11 @@ export function ListRow({
   id?: string
   title: string
   titleEnglish?: string | null
-  /** From providerDotClass, for Watching and On hold rows. */
-  providerClass?: string
   bannerUrl?: string | null
   coverUrl?: string | null
   meta?: ReactNode
+  /** Shown as logos at the end of the `meta` line. */
+  platforms?: Platform[]
   /** A second, muted detail line under `meta`, cut off with an ellipsis. */
   secondaryMeta?: ReactNode
   trailing?: ReactNode
@@ -134,16 +125,7 @@ export function ListRow({
             />
           </>
         ) : null}
-        {providerClass && artUrl ? (
-          <span
-            className={cn('absolute inset-y-0 left-0 w-1', providerClass)}
-            aria-hidden="true"
-          />
-        ) : null}
         <div className={ROW_LEADING_CLASS}>
-          {providerClass && !artUrl ? (
-            <ProviderDot providerClass={providerClass} />
-          ) : null}
           <ShowTitleDisplay
             title={title}
             titleEnglish={titleEnglish}
@@ -154,9 +136,16 @@ export function ListRow({
             )}
             subtitleClassName={art ? ART_TEXT_CLASS : undefined}
             belowSubtitle={
-              meta || secondaryMeta ? (
+              meta || secondaryMeta || platforms.length > 0 ? (
                 <>
-                  {meta ? <span className={lineClass}>{meta}</span> : null}
+                  {meta || platforms.length > 0 ? (
+                    <span className={lineClass}>
+                      {meta}
+                      {platforms.length > 0 ? (
+                        <PlatformMarks platforms={platforms} />
+                      ) : null}
+                    </span>
+                  ) : null}
                   {secondaryMeta ? (
                     <span
                       className={cn(
